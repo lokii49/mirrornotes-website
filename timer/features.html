@@ -34,6 +34,7 @@
     --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { margin: 0; }
   body { background: var(--room); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   a { color: #ffd59e; }
@@ -132,7 +133,7 @@
   </div>
 </header>
 
-<section class="film wrap" aria-label="Video">
+<section class="film wrap" aria-label="Video" hidden>
   <video src="/timer/features.mp4" poster="/timer/features-poster.jpg" controls muted playsinline preload="none" width="420" height="525"></video>
   <p>One minute, every feature.</p>
 </section>
