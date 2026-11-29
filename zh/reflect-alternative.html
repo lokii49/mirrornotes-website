@@ -43,7 +43,7 @@
         "name": "Reflect 有设备端 AI 吗？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Reflect 的智能功能使用云端 AI，这意味着你的笔记会在外部服务器上被处理。MirrorNotes 完全在你的 iPhone 上运行：在支持 Apple Intelligence 的设备上使用苹果自家的 Foundation Models，在其他机型上则通过 CoreML 使用内置的 Gemma 3 模型。没有 API 调用，没有服务器，没有任何数据被传输，也没有 Apple 的 Private Cloud Compute。所有 AI 功能在飞行模式下也能使用。"
+          "text": "Reflect 的智能功能使用云端 AI，这意味着你的笔记会在外部服务器上被处理。MirrorNotes 完全在你的 iPhone 上运行：在支持 Apple Intelligence 的设备上使用苹果自家的 Foundation Models，在其他机型上则通过 llama.cpp 使用内置的 Gemma 3 模型。没有 API 调用，没有服务器，没有任何数据被传输，也没有 Apple 的 Private Cloud Compute。所有 AI 功能在飞行模式下也能使用。"
         }
       },
       {
@@ -199,7 +199,7 @@
     <div class="policy-section">
       <h2>隐私差异是架构层面的</h2>
       <p>包括 Reflect 在内的大多数 AI 日记应用都在服务器上处理你写的内容。这并不是在批评它们的隐私政策，而是运行云端 AI 的技术性后果：模型必须先看到文字才能处理它。</p>
-      <p>MirrorNotes 的 AI 直接运行在你 iPhone 自己的芯片上：在支持 Apple Intelligence 的设备上使用 Apple 的 Foundation Models，在其他机型上则通过 CoreML 使用内置的 Gemma 3 1B 模型。当你写下一篇日记时，AI 在你的芯片上读取它、生成洞察，文字内容始终留在你的设备上。不会被传输，不会被记录，也不会被存储在你自己的 iCloud 之外的任何地方。</p>
+      <p>MirrorNotes 的 AI 直接运行在你 iPhone 自己的芯片上：在支持 Apple Intelligence 的设备上使用 Apple 的 Foundation Models，在其他机型上则通过 llama.cpp 使用内置的 Gemma 3 1B 模型。当你写下一篇日记时，AI 在你的芯片上读取它、生成洞察，文字内容始终留在你的设备上。不会被传输，不会被记录，也不会被存储在你自己的 iCloud 之外的任何地方。</p>
       <div class="callout">
         <strong>这份隐私保证来自架构本身，而不是一项政策承诺。</strong> 应用中不存在任何云端代码路径。它无法把你的日记发送到服务器，因为根本就没有服务器可以发送。
       </div>

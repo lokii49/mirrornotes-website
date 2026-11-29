@@ -27,7 +27,7 @@
         "name": "아이폰에서 가장 프라이빗한 저널링 앱은 무엇인가요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MirrorNotes는 프라이버시 보장이 구조적이라는 점에서 아이폰용 저널링 앱 중 가장 프라이빗합니다: 일기 텍스트가 절대 기기를 벗어나지 않습니다. 서버도, 클라우드 AI 백엔드도, 계정도 필요 없습니다. 데일리 넛지, 감정 분석, 저널에게 물어보기, 위클리 다이제스트를 포함한 모든 AI가 CoreML을 통해 Gemma 3로 온디바이스에서 작동합니다. AI 모델조차 로컬에서 실행되므로 어디로도 전송되는 것이 없습니다."
+          "text": "MirrorNotes는 프라이버시 보장이 구조적이라는 점에서 아이폰용 저널링 앱 중 가장 프라이빗합니다: 일기 텍스트가 절대 기기를 벗어나지 않습니다. 서버도, 클라우드 AI 백엔드도, 계정도 필요 없습니다. 데일리 넛지, 감정 분석, 저널에게 물어보기, 위클리 다이제스트를 포함한 모든 AI가 Apple Foundation Models 또는 Gemma 3로 온디바이스에서 작동합니다. AI 모델조차 로컬에서 실행되므로 어디로도 전송되는 것이 없습니다."
         }
       },
       {
@@ -35,7 +35,7 @@
         "name": "저널링 앱이 내 일기를 읽나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "AI 기능을 갖춘 대부분의 저널링 앱은 처리를 위해 기록을 서버로 전송하며, 텍스트는 그들의 인프라에서 실행되는 AI 모델이 읽습니다. MirrorNotes는 다릅니다: AI 모델(Gemma 3)이 아이폰의 칩에서 실행되므로 전송 없이 기록을 로컬에서 읽습니다. 당신의 글은 어디로도 가지 않습니다."
+          "text": "AI 기능을 갖춘 대부분의 저널링 앱은 처리를 위해 기록을 서버로 전송하며, 텍스트는 그들의 인프라에서 실행되는 AI 모델이 읽습니다. MirrorNotes는 다릅니다: AI 모델(Apple Foundation Models 또는 Gemma 3)이 아이폰의 칩에서 실행되므로 전송 없이 기록을 로컬에서 읽습니다. 당신의 글은 어디로도 가지 않습니다."
         }
       },
       {
@@ -51,7 +51,7 @@
         "name": "오프라인에서 작동하는 프라이빗 저널링 앱이 있나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MirrorNotes는 모든 AI 기능을 포함해 완전히 오프라인으로 작동합니다. Gemma 3가 아이폰의 신경망 엔진에서 실행되기 때문에, 인터넷 연결 없이도 기록을 작성하고 AI 인사이트를 받을 수 있습니다. 비행기 안에서도, 지하에서도, 산속에서도, 신호가 전혀 없는 어디에서든 작동합니다."
+          "text": "MirrorNotes는 모든 AI 기능을 포함해 완전히 오프라인으로 작동합니다. AI가 아이폰의 칩에서 실행되기 때문에, 인터넷 연결 없이도 기록을 작성하고 AI 인사이트를 받을 수 있습니다. 비행기 안에서도, 지하에서도, 산속에서도, 신호가 전혀 없는 어디에서든 작동합니다."
         }
       }
     ]
@@ -168,7 +168,7 @@
       <h2>프라이버시 보장</h2>
       <ul>
         <li>일기 텍스트는 절대 전송되지 않음: 서버도, 클라우드 AI도, API 호출도 없음</li>
-        <li>모든 AI는 아이폰의 칩(CoreML 기반 Gemma 3)에서 실행, 타사 서버가 아님</li>
+        <li>모든 AI는 아이폰의 칩(Apple Foundation Models 또는 Gemma 3)에서 실행, 타사 서버가 아님</li>
         <li>계정도, 로그인도 필요 없음: 뚫릴 것이 없음</li>
         <li>iCloud 동기화는 본인의 Apple ID로 암호화됨: 저희는 읽을 수 없음</li>
         <li>비행기 모드에서도 작동: 어떤 기능도 네트워크가 필요 없음</li>
@@ -190,7 +190,7 @@
         <div class="privacy-item">
           <div class="icon">📱</div>
           <h3>온디바이스 AI</h3>
-          <p>Gemma 3 1B가 CoreML을 통해 아이폰의 신경망 엔진에서 실행됩니다. API 호출도, 소모되는 토큰도, 전송되는 데이터도 없습니다.</p>
+          <p>Apple Intelligence 지원 아이폰에서는 Apple의 Foundation Models가, 그 외 기종에서는 내장된 Gemma 3 1B가 아이폰의 칩에서 실행됩니다. API 호출도, 소모되는 토큰도, 전송되는 데이터도 없습니다.</p>
         </div>
         <div class="privacy-item">
           <div class="icon">🔒</div>
@@ -217,7 +217,7 @@
           <tr><th>앱</th><th>일기 기기 저장</th><th>온디바이스 AI</th><th>계정 필요</th><th>오프라인 작동</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>MirrorNotes</strong></td><td class="yes">예</td><td class="yes">예, Gemma 3</td><td class="yes">아니오</td><td class="yes">완전히</td></tr>
+          <tr><td><strong>MirrorNotes</strong></td><td class="yes">예</td><td class="yes">예, 기기에서만 (Foundation Models 또는 Gemma 3)</td><td class="yes">아니오</td><td class="yes">완전히</td></tr>
           <tr><td>Day One</td><td class="warn">iCloud + 자체 서버</td><td class="no">클라우드 AI</td><td class="no">필요</td><td class="warn">쓰기만</td></tr>
           <tr><td>Rosebud</td><td class="no">자체 서버</td><td class="no">클라우드 AI</td><td class="no">필요</td><td class="no">불가</td></tr>
           <tr><td>Reflect</td><td class="warn">자체 서버</td><td class="no">클라우드 AI</td><td class="no">필요</td><td class="warn">쓰기만</td></tr>

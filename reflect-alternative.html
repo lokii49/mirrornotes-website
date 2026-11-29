@@ -43,7 +43,7 @@
         "name": "Does Reflect have on-device AI?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Reflect uses cloud AI for its intelligence features, which means your notes are processed on external servers. MirrorNotes runs entirely on your iPhone: Apple's own Foundation Models on Apple Intelligence-eligible devices, or the bundled Gemma 3 model via CoreML otherwise. No API calls, no server, no data transmitted, no Private Cloud Compute. Every AI feature works in airplane mode."
+          "text": "Reflect uses cloud AI for its intelligence features, which means your notes are processed on external servers. MirrorNotes runs entirely on your iPhone: Apple's own Foundation Models on Apple Intelligence-eligible devices, or the bundled Gemma 3 model via llama.cpp otherwise. No API calls, no server, no data transmitted, no Private Cloud Compute. Every AI feature works in airplane mode."
         }
       },
       {
@@ -199,7 +199,7 @@
     <div class="policy-section">
       <h2>The privacy difference is architectural</h2>
       <p>Most AI journaling apps, including Reflect, process your writing on a server. That's not a criticism of their privacy policies; it's a technical consequence of running cloud AI. The model has to see the text to process it.</p>
-      <p>MirrorNotes runs its AI on your iPhone's own chip: Apple's Foundation Models on Apple Intelligence-eligible devices, or its own bundled Gemma 3 1B model via CoreML otherwise. When you write an entry, the AI reads it on your chip, generates an insight, and the text stays on your device. Not transmitted, not logged, not stored anywhere outside your iCloud.</p>
+      <p>MirrorNotes runs its AI on your iPhone's own chip: Apple's Foundation Models on Apple Intelligence-eligible devices, or its own bundled Gemma 3 1B model via llama.cpp otherwise. When you write an entry, the AI reads it on your chip, generates an insight, and the text stays on your device. Not transmitted, not logged, not stored anywhere outside your iCloud.</p>
       <div class="callout">
         <strong>The privacy guarantee is architectural, not a policy promise.</strong> There's no cloud code path in the app. It can't send your journal to a server because there's no server to send it to.
       </div>

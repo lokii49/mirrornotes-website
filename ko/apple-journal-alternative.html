@@ -27,7 +27,7 @@
         "name": "AI 기능을 갖춘 좋은 Apple Journal 대안은 무엇인가요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MirrorNotes는 수동적인 제안 대신 능동적인 AI 성찰을 중심으로 만들어진 Apple Journal 대안입니다. 매일 개인화된 질문을 생성하고, 감정 변화 추이를 추적하며, 한 주를 요약하고, 자신의 기록에 대한 자연어 질문에 답합니다. 모든 AI는 아이폰에서 로컬로 실행되므로(Gemma 3), 일기 텍스트가 서버로 전송되는 일은 없습니다."
+          "text": "MirrorNotes는 수동적인 제안 대신 능동적인 AI 성찰을 중심으로 만들어진 Apple Journal 대안입니다. 매일 개인화된 질문을 생성하고, 감정 변화 추이를 추적하며, 한 주를 요약하고, 자신의 기록에 대한 자연어 질문에 답합니다. 모든 AI는 아이폰에서 로컬로 실행되므로(Apple Foundation Models 또는 Gemma 3), 일기 텍스트가 서버로 전송되는 일은 없습니다."
         }
       },
       {
@@ -43,7 +43,7 @@
         "name": "Apple Journal에는 기록을 읽는 AI가 있나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Apple Journal은 온디바이스 제안(사진, 장소, 운동, 연락처)으로 글쓰기를 유도하며, 지원 기기에서는 Apple Intelligence의 작문 도구도 제공합니다. 다만 기록을 분석해 감정 추이를 보여주거나 자신의 글에 대해 질문하게 해주지는 않습니다. MirrorNotes는 자체 로컬 모델(CoreML 기반 Gemma 3)을 탑재해 정확히 그 일을 합니다: 질문, 감정 분석, 위클리 다이제스트, 그리고 저널에게 물어보기까지, 모두 실제로 쓴 내용을 바탕으로 완전히 온디바이스에서 생성됩니다."
+          "text": "Apple Journal은 온디바이스 제안(사진, 장소, 운동, 연락처)으로 글쓰기를 유도하며, 지원 기기에서는 Apple Intelligence의 작문 도구도 제공합니다. 다만 기록을 분석해 감정 추이를 보여주거나 자신의 글에 대해 질문하게 해주지는 않습니다. MirrorNotes는 자체 로컬 모델(Apple Foundation Models 또는 Gemma 3)을 탑재해 정확히 그 일을 합니다: 질문, 감정 분석, 위클리 다이제스트, 그리고 저널에게 물어보기까지, 모두 실제로 쓴 내용을 바탕으로 완전히 온디바이스에서 생성됩니다."
         }
       }
     ]
@@ -161,7 +161,7 @@
       <ul>
         <li>Apple Journal = 가장 단순한 내장 일기. MirrorNotes = 당신이 실제로 쓴 내용을 읽어주는 일기.</li>
         <li>Apple Journal은 쓸 만한 순간을 제안합니다(사진, 장소, 운동). MirrorNotes는 이미 쓴 내용을 분석해 질문, 무드 타임라인, "저널에게 물어보기"로 되돌려줍니다.</li>
-        <li>둘 다 온디바이스로 동작하고 둘 다 무료로 쓰기 시작할 수 있습니다. MirrorNotes의 AI 레이어(Gemma 3)는 부가 기능이 아니라 제품 전체입니다.</li>
+        <li>둘 다 온디바이스로 동작하고 둘 다 무료로 쓰기 시작할 수 있습니다. MirrorNotes의 AI 레이어(Apple Foundation Models 또는 Gemma 3)는 부가 기능이 아니라 제품 전체입니다.</li>
         <li>설정 없이 바로 쓸 수 있는 기본 앱을 원하시나요? Apple Journal이 바로 거기 있습니다. 자신의 기록에 실제로 반응하는 모델을 원하시나요? MirrorNotes를 써보세요.</li>
       </ul>
     </div>
@@ -179,7 +179,7 @@
           <tr><td><strong>무드 타임라인 &amp; 추이</strong></td><td class="yes">지원, 자신의 글쓰기에서 생성</td><td class="no">감정 분석 기능 없음</td></tr>
           <tr><td><strong>위클리 다이제스트/요약</strong></td><td class="yes">매주 일요일, 온디바이스로</td><td class="no">없음</td></tr>
           <tr><td><strong>사진, 동영상, 오디오 기록</strong></td><td class="no">텍스트와 음성-텍스트 변환 중심, 글쓰기 우선</td><td class="yes">풍부한 미디어 첨부</td></tr>
-          <tr><td><strong>AI가 실행되는 위치</strong></td><td class="yes">당신의 아이폰에서 Gemma 3 (Neural Engine)</td><td class="yes">온디바이스 제안; 지원 기기에서는 Apple Intelligence 작문 도구</td></tr>
+          <tr><td><strong>AI가 실행되는 위치</strong></td><td class="yes">당신의 아이폰에서: 지원 기기는 Apple Foundation Models, 그 외는 Gemma 3</td><td class="yes">온디바이스 제안; 지원 기기에서는 Apple Intelligence 작문 도구</td></tr>
           <tr><td><strong>지원 플랫폼</strong></td><td class="no">아이폰 전용</td><td class="yes">아이폰(Apple 생태계를 통한 iPad/Mac 지원)</td></tr>
           <tr><td><strong>종단 간 암호화</strong></td><td class="yes">기록은 기기를 벗어나지 않음; iCloud 동기화는 본인 Apple ID로</td><td class="yes">Face ID/Touch ID로 잠금; 종단 간 암호화된 iCloud 동기화</td></tr>
           <tr><td><strong>가격</strong></td><td class="yes">글쓰기 무료, AI는 미국 기준 월 $7.99부터</td><td class="yes">무료, iOS 내장</td></tr>

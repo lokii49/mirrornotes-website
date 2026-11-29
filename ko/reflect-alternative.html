@@ -43,7 +43,7 @@
         "name": "Reflect에는 온디바이스 AI가 있나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Reflect는 지능형 기능에 클라우드 AI를 사용하므로 기록이 외부 서버에서 처리됩니다. MirrorNotes는 당신의 아이폰 안에서만 완전히 실행됩니다: Apple Intelligence 지원 아이폰에서는 Apple 자체의 Foundation Models를, 그 외 기종에서는 CoreML을 통한 내장 Gemma 3 모델을 사용합니다. API 호출도, 서버도, 전송되는 데이터도, Apple의 Private Cloud Compute도 전혀 없습니다. 모든 AI 기능이 비행기 모드에서도 작동합니다."
+          "text": "Reflect는 지능형 기능에 클라우드 AI를 사용하므로 기록이 외부 서버에서 처리됩니다. MirrorNotes는 당신의 아이폰 안에서만 완전히 실행됩니다: Apple Intelligence 지원 아이폰에서는 Apple 자체의 Foundation Models를, 그 외 기종에서는 llama.cpp를 통한 내장 Gemma 3 모델을 사용합니다. API 호출도, 서버도, 전송되는 데이터도, Apple의 Private Cloud Compute도 전혀 없습니다. 모든 AI 기능이 비행기 모드에서도 작동합니다."
         }
       },
       {
@@ -199,7 +199,7 @@
     <div class="policy-section">
       <h2>프라이버시의 차이는 구조에서 나옵니다</h2>
       <p>Reflect를 포함한 대부분의 AI 저널링 앱은 당신의 글을 서버에서 처리합니다. 이는 그들의 개인정보 정책을 비판하려는 것이 아니라, 클라우드 AI를 실행하는 데 따르는 기술적 결과입니다. 모델이 텍스트를 처리하려면 텍스트를 봐야만 하기 때문입니다.</p>
-      <p>MirrorNotes는 당신의 아이폰 안에서 AI를 실행합니다. Apple Intelligence 지원 아이폰에서는 Apple 자체의 Foundation Models가, 그 외 기종에서는 내장된 Gemma 3 1B 모델이 CoreML을 통해 아이폰의 Neural Engine에서 실행됩니다. 기록을 작성하면 AI가 당신의 칩에서 이를 읽고 인사이트를 생성하며, 텍스트는 당신의 기기에 머뭅니다. 전송되지도, 기록되지도, iCloud 밖 어디에도 저장되지 않습니다.</p>
+      <p>MirrorNotes는 당신의 아이폰 안에서 AI를 실행합니다. Apple Intelligence 지원 아이폰에서는 Apple 자체의 Foundation Models가, 그 외 기종에서는 내장된 Gemma 3 1B 모델이 아이폰의 칩에서 실행됩니다. 기록을 작성하면 AI가 당신의 칩에서 이를 읽고 인사이트를 생성하며, 텍스트는 당신의 기기에 머뭅니다. 전송되지도, 기록되지도, iCloud 밖 어디에도 저장되지 않습니다.</p>
       <div class="callout">
         <strong>프라이버시 보장은 정책상의 약속이 아니라 구조적인 사실입니다.</strong> 앱에는 클라우드로 향하는 코드 경로 자체가 없습니다. 보낼 서버가 없으니 일기를 서버로 전송할 수도 없습니다.
       </div>

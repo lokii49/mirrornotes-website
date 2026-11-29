@@ -160,7 +160,7 @@
       <h2>TL;DR</h2>
       <ul>
         <li>Ogni funzione funziona offline: scrittura, trascrizione vocale e tutta l'IA.</li>
-        <li>Il modello vive sul tuo iPhone — i Foundation Models di Apple sugli iPhone compatibili con Apple Intelligence, oppure il modello Gemma 3 1B integrato tramite CoreML sugli altri. Nessuna chiamata API, mai.</li>
+        <li>Il modello vive sul tuo iPhone — i Foundation Models di Apple sugli iPhone compatibili con Apple Intelligence, oppure il modello Gemma 3 1B integrato tramite llama.cpp sugli altri. Nessuna chiamata API, mai.</li>
         <li>L'IA offline funge anche da garanzia di privacy: un testo che non ha mai bisogno di internet non lo attraversa mai.</li>
         <li>Sincronizzazione iCloud opzionale sul tuo Apple ID quando torni online. Nessun account, nessun accesso.</li>
       </ul>
@@ -190,7 +190,7 @@
       <p>Queste due proprietà sono la stessa decisione ingegneristica. Un'IA che funziona in modalità aereo è un'IA che dimostrabilmente non invia le tue parole da nessuna parte. Puoi verificarlo tu stesso attivando la modalità aereo e osservando che ogni funzione continua a funzionare.</p>
       <ul>
         <li>Le voci sono salvate in SwiftData sul tuo iPhone.</li>
-        <li>L'inferenza IA avviene nella memoria del tuo telefono tramite il Neural Engine. Il modello legge la tua voce, genera l'intuizione, e nulla viene trasmesso.</li>
+        <li>L'inferenza IA avviene nella memoria del tuo telefono, sul suo chip. Il modello legge la tua voce, genera l'intuizione, e nulla viene trasmesso.</li>
         <li>Non esiste alcun account. Non c'è nulla in cui accedere e nessun profilo lato server su di te.</li>
         <li>Quando torni online, la sincronizzazione CloudKit opzionale copia le voci sul tuo iCloud, sotto il tuo Apple ID, inaccessibile a noi.</li>
       </ul>
@@ -213,7 +213,7 @@
     <div class="policy-section">
       <h2>Domande frequenti</h2>
       <h3>Quanto è grande il modello IA? Consuma spazio o batteria?</h3>
-      <p>Sugli iPhone compatibili con Apple Intelligence, MirrorNotes usa i Foundation Models di Apple, già integrati in iOS. Su tutti gli altri, passa a Gemma 3 1B, un modello piccolo per gli standard moderni, progettato esattamente per questo tipo di uso on-device. In entrambi i casi, l'inferenza gira sul Neural Engine, genera una breve intuizione e si ferma; nulla resta in esecuzione in background. Le intuizioni vengono messe in cache così nulla viene rigenerato entro 24 ore.</p>
+      <p>Sugli iPhone compatibili con Apple Intelligence, MirrorNotes usa i Foundation Models di Apple, già integrati in iOS. Su tutti gli altri, passa a Gemma 3 1B, un modello piccolo per gli standard moderni, progettato esattamente per questo tipo di uso on-device. In entrambi i casi, l'inferenza gira sul chip del telefono, genera una breve intuizione e si ferma; nulla resta in esecuzione in background. Le intuizioni vengono messe in cache così nulla viene rigenerato entro 24 ore.</p>
       <h3>Di quale iPhone ho bisogno?</h3>
       <p>MirrorNotes richiede iOS 17 o successivo. Sugli iPhone che supportano anche Apple Intelligence (iOS 26+, Apple Intelligence attivata), MirrorNotes usa il modello Apple integrato sul dispositivo; ogni altro iPhone supportato usa il modello Gemma 3 integrato. Gli iPhone recenti eseguono entrambi i modelli senza difficoltà; i chip più nuovi sono semplicemente più veloci.</p>
       <h3>Se perdo il telefono, le mie voci sono perse?</h3>

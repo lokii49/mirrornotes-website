@@ -27,7 +27,7 @@
         "name": "Was ist die privateste Journaling-App für iPhone?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MirrorNotes ist die privateste Journaling-App für iPhone, weil die Datenschutzgarantie architektonisch verankert ist: Dein Journaltext verlässt dein Gerät nie. Es gibt keinen Server, kein Cloud-KI-Backend und kein erforderliches Konto. Alle KI-Funktionen, tägliche Prompts, Stimmungsanalyse, Frag dein Journal, wöchentliche Zusammenfassungen, laufen on-device mit Gemma 3 über CoreML. Sogar das KI-Modell läuft lokal, sodass nichts irgendwohin übertragen wird."
+          "text": "MirrorNotes ist die privateste Journaling-App für iPhone, weil die Datenschutzgarantie architektonisch verankert ist: Dein Journaltext verlässt dein Gerät nie. Es gibt keinen Server, kein Cloud-KI-Backend und kein erforderliches Konto. Alle KI-Funktionen, tägliche Prompts, Stimmungsanalyse, Frag dein Journal, wöchentliche Zusammenfassungen, laufen on-device mit Apple Foundation Models oder Gemma 3. Sogar das KI-Modell läuft lokal, sodass nichts irgendwohin übertragen wird."
         }
       },
       {
@@ -35,7 +35,7 @@
         "name": "Lesen Journaling-Apps dein Tagebuch mit?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Die meisten Journaling-Apps mit KI-Funktionen senden deine Einträge zur Verarbeitung an einen Server, dein Text wird von einem KI-Modell auf fremder Infrastruktur gelesen. MirrorNotes ist anders: Das KI-Modell (Gemma 3) läuft auf dem Chip deines iPhones, liest deine Einträge also lokal, ohne sie je zu übertragen. Deine Worte gehen nirgendwohin."
+          "text": "Die meisten Journaling-Apps mit KI-Funktionen senden deine Einträge zur Verarbeitung an einen Server, dein Text wird von einem KI-Modell auf fremder Infrastruktur gelesen. MirrorNotes ist anders: Das KI-Modell (Apple Foundation Models oder Gemma 3) läuft auf dem Chip deines iPhones, liest deine Einträge also lokal, ohne sie je zu übertragen. Deine Worte gehen nirgendwohin."
         }
       },
       {
@@ -51,7 +51,7 @@
         "name": "Welche private Journaling-App funktioniert offline?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MirrorNotes funktioniert vollständig offline, einschließlich aller KI-Funktionen. Weil Gemma 3 auf der Neural Engine deines iPhones läuft, kannst du Einträge schreiben und KI-Einblicke erhalten, ganz ohne Internetverbindung. Es funktioniert im Flugzeug, unter der Erde, in den Bergen oder überall ohne Empfang."
+          "text": "MirrorNotes funktioniert vollständig offline, einschließlich aller KI-Funktionen. Weil die KI auf dem Chip deines iPhones läuft, kannst du Einträge schreiben und KI-Einblicke erhalten, ganz ohne Internetverbindung. Es funktioniert im Flugzeug, unter der Erde, in den Bergen oder überall ohne Empfang."
         }
       }
     ]
@@ -168,7 +168,7 @@
       <h2>Datenschutzgarantien</h2>
       <ul>
         <li>Journaltext wird nie übertragen: kein Server, keine Cloud-KI, keine API-Aufrufe</li>
-        <li>Alle KI läuft auf dem Chip deines iPhones (Gemma 3 über CoreML), nicht auf einem fremden Server</li>
+        <li>Alle KI läuft auf dem Chip deines iPhones (Apple Foundation Models oder Gemma 3), nicht auf einem fremden Server</li>
         <li>Kein Konto, keine Anmeldung nötig: nichts zu kompromittieren</li>
         <li>iCloud-Synchronisierung verschlüsselt unter deiner Apple-ID: wir können sie nicht lesen</li>
         <li>Funktioniert im Flugmodus: keine Netzwerkverbindung für irgendeine Funktion nötig</li>
@@ -190,7 +190,7 @@
         <div class="privacy-item">
           <div class="icon">📱</div>
           <h3>On-Device-KI</h3>
-          <p>Gemma 3 1B läuft über CoreML auf der Neural Engine deines iPhones. Keine API-Aufrufe, keine verbrauchten Tokens, keine gesendeten Daten.</p>
+          <p>Apples Foundation Models auf Apple-Intelligence-fähigen iPhones, sonst das mitgelieferte Gemma-3-1B-Modell, direkt auf dem Chip deines iPhones. Keine API-Aufrufe, keine verbrauchten Tokens, keine gesendeten Daten.</p>
         </div>
         <div class="privacy-item">
           <div class="icon">🔒</div>
@@ -217,7 +217,7 @@
           <tr><th>App</th><th>Journal on-device gespeichert</th><th>KI on-device</th><th>Konto erforderlich</th><th>Funktioniert offline</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>MirrorNotes</strong></td><td class="yes">Ja</td><td class="yes">Ja, Gemma 3</td><td class="yes">Nein</td><td class="yes">Vollständig</td></tr>
+          <tr><td><strong>MirrorNotes</strong></td><td class="yes">Ja</td><td class="yes">Ja, nur auf dem Gerät (Foundation Models oder Gemma 3)</td><td class="yes">Nein</td><td class="yes">Vollständig</td></tr>
           <tr><td>Day One</td><td class="warn">iCloud + deren Server</td><td class="no">Cloud-KI</td><td class="no">Erforderlich</td><td class="warn">Nur Schreiben</td></tr>
           <tr><td>Rosebud</td><td class="no">Deren Server</td><td class="no">Cloud-KI</td><td class="no">Erforderlich</td><td class="no">Nein</td></tr>
           <tr><td>Reflect</td><td class="warn">Deren Server</td><td class="no">Cloud-KI</td><td class="no">Erforderlich</td><td class="warn">Nur Schreiben</td></tr>

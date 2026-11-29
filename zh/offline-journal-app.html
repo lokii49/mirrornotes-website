@@ -160,7 +160,7 @@
       <h2>核心要点</h2>
       <ul>
         <li>所有功能都能离线使用：书写、语音转写，以及全部 AI 功能。</li>
-        <li>模型就在你的 iPhone 上——在支持 Apple Intelligence 的 iPhone 上使用苹果自家的 Foundation Models，在其他机型上则通过 CoreML 使用内置的 Gemma 3 1B 模型。没有任何 API 调用。</li>
+        <li>模型就在你的 iPhone 上——在支持 Apple Intelligence 的 iPhone 上使用苹果自家的 Foundation Models，在其他机型上则通过 llama.cpp 使用内置的 Gemma 3 1B 模型。没有任何 API 调用。</li>
         <li>离线 AI 同时也是一份隐私保证：从不需要联网的文字，自然也不会经过网络。</li>
         <li>重新联网后可选择同步到你自己的 iCloud。无需账户，无需登录。</li>
       </ul>
@@ -190,7 +190,7 @@
       <p>这两个特性其实是同一个工程决策。一个能在飞行模式下运行的 AI，就是一个可以被证明从不把你的文字发送到任何地方的 AI。你可以亲自验证：打开飞行模式，看每一个功能是否照常运行。</p>
       <ul>
         <li>日记内容存储在你 iPhone 上的 SwiftData 中。</li>
-        <li>AI 推理通过神经网络引擎，在你手机的内存中完成。模型读取你的日记，生成洞察，不发送任何数据。</li>
+        <li>AI 推理在你手机的芯片上、在内存中完成。模型读取你的日记，生成洞察，不发送任何数据。</li>
         <li>不存在账户体系。没有需要登录的地方，也没有服务器端的用户画像。</li>
         <li>重新联网后，可选的 CloudKit 同步会把日记复制到你自己的 iCloud、你自己的 Apple ID 下，开发者无法访问。</li>
       </ul>
@@ -213,7 +213,7 @@
     <div class="policy-section">
       <h2>常见问题</h2>
       <h3>AI 模型有多大？会不会占用很多存储或耗电？</h3>
-      <p>在支持 Apple Intelligence 的 iPhone 上，MirrorNotes 使用苹果已经内置在 iOS 中的 Foundation Models。在其他机型上则会回退到 Gemma 3 1B——按现在的标准来看是一个小模型，专为这类设备端场景设计。无论使用哪种模型，推理都在神经网络引擎上运行，生成一条简短的洞察后就停止，不会在后台持续运行。洞察结果会被缓存，因此 24 小时内不会重复生成。</p>
+      <p>在支持 Apple Intelligence 的 iPhone 上，MirrorNotes 使用苹果已经内置在 iOS 中的 Foundation Models。在其他机型上则会回退到 Gemma 3 1B——按现在的标准来看是一个小模型，专为这类设备端场景设计。无论使用哪种模型，推理都在手机芯片上运行，生成一条简短的洞察后就停止，不会在后台持续运行。洞察结果会被缓存，因此 24 小时内不会重复生成。</p>
       <h3>需要什么样的 iPhone？</h3>
       <p>MirrorNotes 需要 iOS 17 或更高版本。在同时支持 Apple Intelligence 的 iPhone 上（iOS 26 及以上，并开启 Apple Intelligence），MirrorNotes 使用苹果自家的设备端模型；其他所有受支持的 iPhone 则使用内置的 Gemma 3 模型。近几年的 iPhone 都能流畅运行这两种模型；芯片越新，速度自然越快。</p>
       <h3>如果手机丢了，日记会跟着丢失吗？</h3>

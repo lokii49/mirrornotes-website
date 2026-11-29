@@ -27,7 +27,7 @@
         "name": "AI機能を備えたApple Journalの良い代替アプリはありますか?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MirrorNotesは、受動的な提案の代わりに能動的なAIによる内省を軸に設計されたApple Journalの代替アプリです。毎日パーソナライズされたプロンプトを生成し、気分の傾向を追跡し、1週間をまとめ、自分のエントリーについて自然な言葉での質問に答えます。すべてのAIはあなたのiPhone上でローカルに動作するため(Gemma 3)、日記のテキストがサーバーに送信されることは一切ありません。"
+          "text": "MirrorNotesは、受動的な提案の代わりに能動的なAIによる内省を軸に設計されたApple Journalの代替アプリです。毎日パーソナライズされたプロンプトを生成し、気分の傾向を追跡し、1週間をまとめ、自分のエントリーについて自然な言葉での質問に答えます。すべてのAIはあなたのiPhone上でローカルに動作するため(Apple Foundation ModelsまたはGemma 3)、日記のテキストがサーバーに送信されることは一切ありません。"
         }
       },
       {
@@ -43,7 +43,7 @@
         "name": "Apple Journalにはエントリーを読み取るAIがありますか?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Apple Journalはオンデバイスの提案(写真、場所、ワークアウト、連絡先)を使って執筆を促し、対応端末ではApple Intelligenceのライティング機能も利用できます。ただし、気分の傾向を分析したり、自分の文章について質問したりすることはできません。MirrorNotesは独自のローカルモデル(CoreML経由のGemma 3)を搭載しており、まさにそれを行います:プロンプト、気分分析、ウィークリーダイジェスト、Askのすべてが、実際に書いた内容から、完全にオンデバイスで生成されます。"
+          "text": "Apple Journalはオンデバイスの提案(写真、場所、ワークアウト、連絡先)を使って執筆を促し、対応端末ではApple Intelligenceのライティング機能も利用できます。ただし、気分の傾向を分析したり、自分の文章について質問したりすることはできません。MirrorNotesは独自のローカルモデル(Apple Foundation ModelsまたはGemma 3)を搭載しており、まさにそれを行います:プロンプト、気分分析、ウィークリーダイジェスト、Askのすべてが、実際に書いた内容から、完全にオンデバイスで生成されます。"
         }
       }
     ]
@@ -161,7 +161,7 @@
       <ul>
         <li>Apple Journal = 可能な限りシンプルな内蔵日記。MirrorNotes = あなたが実際に書いた内容を読んでくれる日記。</li>
         <li>Apple Journalは書くべき瞬間を提案します(写真、場所、ワークアウト)。MirrorNotesはすでに書いた内容を分析し、プロンプト、気分タイムライン、「日記に問いかける」という形で返してくれます。</li>
-        <li>どちらもオンデバイスで動作し、どちらも無料で書き始められます。MirrorNotesのAIレイヤー(Gemma 3)はプロダクトそのものであり、執筆プロンプトのおまけ機能ではありません。</li>
+        <li>どちらもオンデバイスで動作し、どちらも無料で書き始められます。MirrorNotesのAIレイヤー(Apple Foundation ModelsまたはGemma 3)はプロダクトそのものであり、執筆プロンプトのおまけ機能ではありません。</li>
         <li>セットアップ不要の内蔵標準アプリが欲しいなら、Apple Journalがすぐそこにあります。自分のエントリーに実際に働きかけてくれるモデルが欲しいなら、MirrorNotesを試してみてください。</li>
       </ul>
     </div>
@@ -179,7 +179,7 @@
           <tr><td><strong>気分タイムライン&amp;傾向分析</strong></td><td class="yes">あり、あなたの文章から生成</td><td class="no">気分分析なし</td></tr>
           <tr><td><strong>ウィークリーダイジェスト/要約</strong></td><td class="yes">毎週日曜日、オンデバイスで</td><td class="no">なし</td></tr>
           <tr><td><strong>エントリー内の写真・動画・音声</strong></td><td class="no">テキストと音声入力、書くことが中心</td><td class="yes">優れたメディア対応</td></tr>
-          <tr><td><strong>AIの実行場所</strong></td><td class="yes">あなたのiPhone上のGemma 3(Neural Engine)</td><td class="yes">オンデバイス提案。対応端末ではApple Intelligenceのライティング機能も</td></tr>
+          <tr><td><strong>AIの実行場所</strong></td><td class="yes">あなたのiPhone上:対応端末ではApple Foundation Models、それ以外ではGemma 3</td><td class="yes">オンデバイス提案。対応端末ではApple Intelligenceのライティング機能も</td></tr>
           <tr><td><strong>対応プラットフォーム</strong></td><td class="no">iPhoneのみ</td><td class="yes">iPhone(Apple製品連携によるiPad/Macサポートあり)</td></tr>
           <tr><td><strong>エンドツーエンド暗号化</strong></td><td class="yes">エントリーは端末から出ません。あなたのApple IDでiCloud同期</td><td class="yes">Face ID/Touch IDでロック。エンドツーエンド暗号化されたiCloud同期</td></tr>
           <tr><td><strong>料金</strong></td><td class="yes">書くのは無料、AIは米国で月額$7.99〜</td><td class="yes">無料、iOSに標準搭載</td></tr>

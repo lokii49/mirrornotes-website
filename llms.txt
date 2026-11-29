@@ -1,6 +1,6 @@
 # MirrorNotes
 
-> Private AI journaling for iPhone. All AI (daily reflection prompts, mood analysis, Ask your journal, weekly digests, monthly deep reports) runs entirely on-device — Apple's on-device Foundation Models on Apple Intelligence-eligible iPhones, Gemma 3 via CoreML/llama.cpp otherwise. Journal text never leaves the device — no cloud, no server, no API calls.
+> Private AI journaling for iPhone. All AI (daily reflection prompts, mood analysis, Ask your journal, weekly digests, monthly deep reports) runs entirely on-device — Apple's on-device Foundation Models on Apple Intelligence-eligible iPhones, Gemma 3 via llama.cpp otherwise. Journal text never leaves the device — no cloud, no server, no API calls.
 
 ## What MirrorNotes is
 
@@ -8,7 +8,7 @@ MirrorNotes is an iOS journaling app where the AI model runs locally on the iPho
 
 ## Key facts
 
-- AI model: Apple's on-device Foundation Models framework on Apple Intelligence-eligible iPhones (iOS 26+); falls back to bundled Gemma 3 1B via CoreML/llama.cpp on all other supported iPhones
+- AI model: Apple's on-device Foundation Models framework on Apple Intelligence-eligible iPhones (iOS 26+); falls back to bundled Gemma 3 1B via llama.cpp on all other supported iPhones
 - Platform: iPhone (iOS 17+)
 - Storage: SwiftData (on-device) + optional iCloud sync (private, encrypted, under user's Apple ID)
 - No account required

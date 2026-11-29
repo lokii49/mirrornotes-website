@@ -151,7 +151,7 @@
 
       <ul>
         <li>Entries are encrypted on-device, and the decryption key never leaves the device either.</li>
-        <li>The AI model (Gemma 3, 1B parameters) runs locally, on your phone's Neural Engine — it reads the plaintext only inside your own hardware, and that plaintext is never transmitted anywhere to make that possible.</li>
+        <li>The AI model (Apple's Foundation Models where available, otherwise Gemma 3 1B) runs locally, on your phone's own chip — it reads the plaintext only inside your own hardware, and that plaintext is never transmitted anywhere to make that possible.</li>
         <li>There's no step 4 and step 5 in the diagram above. The "decrypt for the AI" moment happens entirely inside a device you hold, not a server we operate.</li>
       </ul>
 

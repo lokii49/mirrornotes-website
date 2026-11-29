@@ -27,7 +27,7 @@
         "name": "iPhone向けの最もプライベートな日記アプリは何ですか?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MirrorNotesがiPhone向けの最もプライベートな日記アプリである理由は、そのプライバシー保証がアーキテクチャそのものに組み込まれているからです:あなたの日記のテキストは端末から一切出ません。サーバーもクラウドAIバックエンドもなく、アカウント登録も不要です。デイリーナッジ、気分分析、日記に問いかける、ウィークリーダイジェストなど、すべてのAIはGemma 3をCoreML経由でオンデバイスで実行します。AIモデル自体もローカルで動作するため、どこにも送信されません。"
+          "text": "MirrorNotesがiPhone向けの最もプライベートな日記アプリである理由は、そのプライバシー保証がアーキテクチャそのものに組み込まれているからです:あなたの日記のテキストは端末から一切出ません。サーバーもクラウドAIバックエンドもなく、アカウント登録も不要です。デイリーナッジ、気分分析、日記に問いかける、ウィークリーダイジェストなど、すべてのAIはApple Foundation ModelsまたはGemma 3でオンデバイス実行されます。AIモデル自体もローカルで動作するため、どこにも送信されません。"
         }
       },
       {
@@ -35,7 +35,7 @@
         "name": "日記アプリはあなたの日記を読んでいますか?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "AI機能を備えたほとんどの日記アプリは、あなたの記入内容を処理のためにサーバーへ送信します。つまり、あなたのテキストは彼らのインフラ上で動くAIモデルによって読まれます。MirrorNotesは違います:AIモデル(Gemma 3)はあなたのiPhoneのチップ上で動作するため、送信することなくローカルで記入内容を読み取ります。あなたの言葉はどこにも行きません。"
+          "text": "AI機能を備えたほとんどの日記アプリは、あなたの記入内容を処理のためにサーバーへ送信します。つまり、あなたのテキストは彼らのインフラ上で動くAIモデルによって読まれます。MirrorNotesは違います:AIモデル(Apple Foundation ModelsまたはGemma 3)はあなたのiPhoneのチップ上で動作するため、送信することなくローカルで記入内容を読み取ります。あなたの言葉はどこにも行きません。"
         }
       },
       {
@@ -51,7 +51,7 @@
         "name": "オフラインで使えるプライベートな日記アプリはありますか?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "MirrorNotesはAI機能を含めて完全にオフラインで動作します。Gemma 3はあなたのiPhoneのNeural Engine上で動作するため、インターネット接続がなくても記入し、AIによるインサイトを受け取ることができます。飛行機の中でも、地下でも、山の中でも、電波のない場所ならどこでも使えます。"
+          "text": "MirrorNotesはAI機能を含めて完全にオフラインで動作します。AIはあなたのiPhoneのチップ上で動作するため、インターネット接続がなくても記入し、AIによるインサイトを受け取ることができます。飛行機の中でも、地下でも、山の中でも、電波のない場所ならどこでも使えます。"
         }
       }
     ]
@@ -168,7 +168,7 @@
       <h2>プライバシーの保証</h2>
       <ul>
         <li>日記のテキストは一切送信されません:サーバーなし、クラウドAIなし、API呼び出しなし</li>
-        <li>すべてのAIはあなたのiPhoneのチップ上(Gemma 3、CoreML経由)で動作し、他人のサーバー上では動作しません</li>
+        <li>すべてのAIはあなたのiPhoneのチップ上(Apple Foundation ModelsまたはGemma 3)で動作し、他人のサーバー上では動作しません</li>
         <li>アカウント登録・サインイン不要:破られるものが存在しません</li>
         <li>iCloud同期はあなたのApple IDの下で暗号化:私たちには読めません</li>
         <li>機内モードでも動作:どの機能にもネットワークは不要です</li>
@@ -190,7 +190,7 @@
         <div class="privacy-item">
           <div class="icon">📱</div>
           <h3>オンデバイスAI</h3>
-          <p>Gemma 3 1BはCoreML経由であなたのiPhoneのNeural Engine上で動作します。API呼び出しなし、消費されるトークンなし、送信されるデータなし。</p>
+          <p>Apple Intelligence対応のiPhoneではApple純正のFoundation Models、それ以外では同梱のGemma 3 1Bが、あなたのiPhoneのチップ上で動作します。API呼び出しなし、消費されるトークンなし、送信されるデータなし。</p>
         </div>
         <div class="privacy-item">
           <div class="icon">🔒</div>
@@ -217,7 +217,7 @@
           <tr><th>アプリ</th><th>日記をオンデバイス保存</th><th>AIがオンデバイス</th><th>アカウント登録</th><th>オフライン対応</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>MirrorNotes</strong></td><td class="yes">Yes</td><td class="yes">Yes、Gemma 3</td><td class="yes">不要</td><td class="yes">完全対応</td></tr>
+          <tr><td><strong>MirrorNotes</strong></td><td class="yes">Yes</td><td class="yes">はい、端末上のみ(Foundation ModelsまたはGemma 3)</td><td class="yes">不要</td><td class="yes">完全対応</td></tr>
           <tr><td>Day One</td><td class="warn">iCloud+自社サーバー</td><td class="no">クラウドAI</td><td class="no">必須</td><td class="warn">執筆のみ</td></tr>
           <tr><td>Rosebud</td><td class="no">自社サーバー</td><td class="no">クラウドAI</td><td class="no">必須</td><td class="no">非対応</td></tr>
           <tr><td>Reflect</td><td class="warn">自社サーバー</td><td class="no">クラウドAI</td><td class="no">必須</td><td class="warn">執筆のみ</td></tr>

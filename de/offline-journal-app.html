@@ -160,7 +160,7 @@
       <h2>Kurz gesagt</h2>
       <ul>
         <li>Jede Funktion funktioniert offline: Schreiben, Sprachtranskription und die gesamte KI.</li>
-        <li>Das Modell lebt auf deinem iPhone — Apples eigene Foundation Models auf Apple-Intelligence-fähigen iPhones, oder sonst das mitgelieferte Gemma-3-1B-Modell über CoreML. Keine API-Aufrufe, niemals.</li>
+        <li>Das Modell lebt auf deinem iPhone — Apples eigene Foundation Models auf Apple-Intelligence-fähigen iPhones, oder sonst das mitgelieferte Gemma-3-1B-Modell über llama.cpp. Keine API-Aufrufe, niemals.</li>
         <li>Offline-KI ist zugleich eine Datenschutzgarantie: Text, der nie ins Internet muss, gelangt auch nie dorthin.</li>
         <li>Optionale iCloud-Synchronisierung mit deiner eigenen Apple-ID, sobald du wieder online bist. Kein Konto, kein Login.</li>
       </ul>
@@ -190,7 +190,7 @@
       <p>Diese beiden Eigenschaften sind dieselbe technische Entscheidung. Eine KI, die im Flugmodus funktioniert, ist eine KI, die nachweislich deine Worte nirgendwohin sendet. Du kannst es selbst überprüfen: Schalter umlegen und zusehen, wie jede Funktion weiterhin funktioniert.</p>
       <ul>
         <li>Einträge werden in SwiftData auf deinem iPhone gespeichert.</li>
-        <li>KI-Inferenz läuft im Speicher deines Telefons über die Neural Engine. Das Modell liest deinen Eintrag, erzeugt den Einblick, und nichts wird übertragen.</li>
+        <li>KI-Inferenz läuft im Speicher deines Telefons, auf seinem eigenen Chip. Das Modell liest deinen Eintrag, erzeugt den Einblick, und nichts wird übertragen.</li>
         <li>Es gibt kein Konto. Es gibt nichts, in das man sich einloggen könnte, und kein serverseitiges Profil von dir.</li>
         <li>Sobald du wieder online bist, kopiert die optionale CloudKit-Synchronisierung Einträge in deine eigene iCloud, unter deiner Apple-ID, für uns nicht zugänglich.</li>
       </ul>
@@ -213,7 +213,7 @@
     <div class="policy-section">
       <h2>Häufig gestellte Fragen</h2>
       <h3>Wie groß ist das KI-Modell? Belastet es Speicherplatz oder Akku?</h3>
-      <p>Auf Apple-Intelligence-fähigen iPhones verwendet MirrorNotes Apples Foundation Models, die bereits in iOS integriert sind. Auf allen anderen Geräten greift es auf Gemma 3 1B zurück, ein für heutige Verhältnisse kleines Modell, genau für diese Art der On-Device-Nutzung entwickelt. In beiden Fällen läuft die Inferenz auf der Neural Engine, erzeugt einen kurzen Einblick und stoppt; nichts läuft im Hintergrund. Einblicke werden zwischengespeichert, sodass innerhalb von 24 Stunden nichts neu erzeugt wird.</p>
+      <p>Auf Apple-Intelligence-fähigen iPhones verwendet MirrorNotes Apples Foundation Models, die bereits in iOS integriert sind. Auf allen anderen Geräten greift es auf Gemma 3 1B zurück, ein für heutige Verhältnisse kleines Modell, genau für diese Art der On-Device-Nutzung entwickelt. In beiden Fällen läuft die Inferenz auf dem Chip des iPhones, erzeugt einen kurzen Einblick und stoppt; nichts läuft im Hintergrund. Einblicke werden zwischengespeichert, sodass innerhalb von 24 Stunden nichts neu erzeugt wird.</p>
       <h3>Welches iPhone brauche ich?</h3>
       <p>MirrorNotes erfordert iOS 17 oder neuer. Auf iPhones, die zusätzlich Apple Intelligence unterstützen (iOS 26+, Apple Intelligence aktiviert), verwendet MirrorNotes Apples eigenes On-Device-Modell; jedes andere unterstützte iPhone verwendet das mitgelieferte Gemma-3-Modell. Aktuelle iPhones betreiben beide Modelle problemlos; neuere Chips sind einfach schneller.</p>
       <h3>Wenn ich mein Telefon verliere, sind meine Einträge dann weg?</h3>

@@ -27,7 +27,7 @@
         "name": "Qual é o app de diário mais privado para iPhone?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "O MirrorNotes é o app de diário mais privado para iPhone porque a garantia de privacidade é arquitetural: o texto do seu diário nunca sai do dispositivo. Não há servidor, não há IA na nuvem e nenhuma conta é necessária. Toda a IA, os estímulos diários, a análise de humor, o Pergunte ao seu diário, os resumos semanais, roda on-device usando Gemma 3 via CoreML. Até o modelo de IA roda localmente, então nada é transmitido para lugar nenhum."
+          "text": "O MirrorNotes é o app de diário mais privado para iPhone porque a garantia de privacidade é arquitetural: o texto do seu diário nunca sai do dispositivo. Não há servidor, não há IA na nuvem e nenhuma conta é necessária. Toda a IA, os estímulos diários, a análise de humor, o Pergunte ao seu diário, os resumos semanais, roda on-device usando Apple Foundation Models ou Gemma 3. Até o modelo de IA roda localmente, então nada é transmitido para lugar nenhum."
         }
       },
       {
@@ -35,7 +35,7 @@
         "name": "Os apps de diário leem o seu diário?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A maioria dos apps de diário com funções de IA envia suas entradas para um servidor para processamento: seu texto é lido por um modelo de IA rodando na infraestrutura deles. O MirrorNotes é diferente: o modelo de IA (Gemma 3) roda no chip do seu iPhone, então lê suas entradas localmente sem nunca transmiti-las. Suas palavras não vão para lugar nenhum."
+          "text": "A maioria dos apps de diário com funções de IA envia suas entradas para um servidor para processamento: seu texto é lido por um modelo de IA rodando na infraestrutura deles. O MirrorNotes é diferente: o modelo de IA (Apple Foundation Models ou Gemma 3) roda no chip do seu iPhone, então lê suas entradas localmente sem nunca transmiti-las. Suas palavras não vão para lugar nenhum."
         }
       },
       {
@@ -51,7 +51,7 @@
         "name": "Qual app de diário privado funciona offline?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "O MirrorNotes funciona totalmente offline, incluindo todas as funções de IA. Como o Gemma 3 roda no Neural Engine do seu iPhone, você pode escrever entradas e receber percepções de IA sem nenhuma conexão com a internet. Funciona no avião, no metrô, na montanha, ou em qualquer lugar sem sinal."
+          "text": "O MirrorNotes funciona totalmente offline, incluindo todas as funções de IA. Como a IA roda no chip do seu iPhone, você pode escrever entradas e receber percepções de IA sem nenhuma conexão com a internet. Funciona no avião, no metrô, na montanha, ou em qualquer lugar sem sinal."
         }
       }
     ]
@@ -168,7 +168,7 @@
       <h2>Garantias de privacidade</h2>
       <ul>
         <li>O texto do diário nunca é transmitido: sem servidor, sem IA na nuvem, sem chamadas de API</li>
-        <li>Toda a IA roda no chip do seu iPhone (Gemma 3 via CoreML), não no servidor de outra pessoa</li>
+        <li>Toda a IA roda no chip do seu iPhone (Apple Foundation Models ou Gemma 3), não no servidor de outra pessoa</li>
         <li>Sem conta, sem login necessário: nada a ser violado</li>
         <li>Sincronização iCloud criptografada com o seu Apple ID: não conseguimos lê-la</li>
         <li>Funciona no modo avião: nenhuma função precisa de rede</li>
@@ -190,7 +190,7 @@
         <div class="privacy-item">
           <div class="icon">📱</div>
           <h3>IA on-device</h3>
-          <p>O Gemma 3 1B roda via CoreML no Neural Engine do seu iPhone. Sem chamadas de API, sem tokens consumidos, sem dados enviados.</p>
+          <p>O Foundation Models da Apple em iPhones compatíveis com Apple Intelligence, ou o modelo Gemma 3 1B incluso nos demais, roda no chip do seu iPhone. Sem chamadas de API, sem tokens consumidos, sem dados enviados.</p>
         </div>
         <div class="privacy-item">
           <div class="icon">🔒</div>
@@ -217,7 +217,7 @@
           <tr><th>App</th><th>Diário armazenado on-device</th><th>IA on-device</th><th>Conta necessária</th><th>Funciona offline</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>MirrorNotes</strong></td><td class="yes">Sim</td><td class="yes">Sim, Gemma 3</td><td class="yes">Não</td><td class="yes">Totalmente</td></tr>
+          <tr><td><strong>MirrorNotes</strong></td><td class="yes">Sim</td><td class="yes">Sim, só no dispositivo (Foundation Models ou Gemma 3)</td><td class="yes">Não</td><td class="yes">Totalmente</td></tr>
           <tr><td>Day One</td><td class="warn">iCloud + servidores deles</td><td class="no">IA na nuvem</td><td class="no">Obrigatória</td><td class="warn">Só escrita</td></tr>
           <tr><td>Rosebud</td><td class="no">Servidores deles</td><td class="no">IA na nuvem</td><td class="no">Obrigatória</td><td class="no">Não</td></tr>
           <tr><td>Reflect</td><td class="warn">Servidores deles</td><td class="no">IA na nuvem</td><td class="no">Obrigatória</td><td class="warn">Só escrita</td></tr>
