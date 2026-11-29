@@ -369,7 +369,7 @@
     @media (max-width: 680px) { body::after { display: none; } }
 
     /* subpage chrome: the homepage's top bar, comparison tables as cards on phones, tappable footer links. Added by tools/subpage_chrome.py */
-    nav { justify-content: space-between; }
+    nav { justify-content: space-between; padding-inline: max(20px, calc((100% - 1080px) / 2)); }
     .nav-home { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif, ui-serif, 'New York', Georgia, serif); font-weight: 600; font-size: 19px; color: var(--text); text-decoration: none; white-space: nowrap; }
     .nav-home img { width: 28px; height: 28px; border-radius: 7px; }
     .nav-home:hover { text-decoration: none; }
@@ -406,7 +406,7 @@
   <div class="page-wrap">
 
     <div class="page-header">
-      <div class="label">法的情報 · プライバシーポリシー</div>
+      <div class="label">法的情報</div>
       <h1>プライバシーポリシー</h1>
       <p>あなたの日記は、あなただけのものです。本ポリシーでは、MirrorNotesが収集するデータと収集しないデータ、そしてその理由について、平易な言葉で正確に説明します。</p>
       <div class="meta">

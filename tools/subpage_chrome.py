@@ -4,6 +4,7 @@ phone-sized comparison tables and tappable footer links.
 
 - nav: "← MirrorNotes / Page" becomes the wordmark (same home link) plus a "Get the app" button.
   The page name moves into the page's own label: "Comparison · Rosebud Alternative"; blog posts read "Blog · Engineering".
+  A page name that only repeats the label or the h1 (the legal pages) is dropped.
 - tables (.data-table): every cell after the first gets data-label="<its column header>" and its content wrapped
   in a <span>, so tools/subpage-chrome.css can show each row as a card below 600px. Desktop keeps the table.
 - CSS: tools/subpage-chrome.css goes at the end of each page's first <style> block (apply_altpage_css.py appends
@@ -26,6 +27,11 @@ APPLE = '<svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.
 GET_APP = {"en": "Get the app", "de": "App laden", "es": "Descargar la app", "fr": "Télécharger l'app", "it": "Scarica l'app",
            "pt": "Baixar o app", "ja": "アプリを入手", "ko": "앱 받기", "ru": "Скачать приложение", "zh": "获取应用"}
 NAV = re.compile(r'<nav>\s*<a href="([^"]*)" class="nav-back">← MirrorNotes</a>\s*<span class="nav-sep">/</span>\s*<span class="nav-title">([^<]*)</span>\s*</nav>')
+
+
+def h1_text(s):
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip().lower() if m else ""
 
 
 def label_cells(table):
@@ -73,7 +79,7 @@ def main():
             assert lab, f
             if f.parent.name == "blog" and f.name != "index.html":
                 crumb = f'<a href="/blog/">{title}</a> · {lab.group(1)}'
-            elif html.unescape(title).lower() == html.unescape(lab.group(1)).lower():
+            elif html.unescape(title).lower() in (html.unescape(lab.group(1)).lower(), h1_text(s)):
                 crumb = lab.group(1)
             else:
                 crumb = f"{lab.group(1)} · {title}"

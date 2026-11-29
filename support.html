@@ -80,7 +80,7 @@
     @media (max-width: 680px) { body::after { display: none; } }
 
     /* subpage chrome: the homepage's top bar, comparison tables as cards on phones, tappable footer links. Added by tools/subpage_chrome.py */
-    nav { justify-content: space-between; }
+    nav { justify-content: space-between; padding-inline: max(20px, calc((100% - 1080px) / 2)); }
     .nav-home { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif, ui-serif, 'New York', Georgia, serif); font-weight: 600; font-size: 19px; color: var(--text); text-decoration: none; white-space: nowrap; }
     .nav-home img { width: 28px; height: 28px; border-radius: 7px; }
     .nav-home:hover { text-decoration: none; }
@@ -117,7 +117,7 @@
   <div class="page-wrap">
 
     <div class="page-header">
-      <div class="label">Help · Support</div>
+      <div class="label">Help</div>
       <h1>Support</h1>
       <p>Can't find what you need? Email us, we read everything and respond within 24 hours.</p>
       <a href="mailto:hello@mirrornotes.org" class="contact-cta">Email support →</a>
