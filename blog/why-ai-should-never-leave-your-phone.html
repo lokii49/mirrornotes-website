@@ -146,7 +146,7 @@
 
       <p>That meant shipping the model itself inside the app: <strong>Gemma 3, 1B parameters</strong>, running on-device via llama.cpp, doing inference on the phone's own chip. No network call, no account, works in airplane mode.</p>
 
-      <p>A 1B model is small. It's not going to out-argue GPT-4 on an open-ended prompt. Getting it to produce something a person actually wants to read — a daily reflection prompt that feels specific instead of generic, a mood read that isn't a coin flip, a monthly report that finds a real pattern instead of restating the month — took most of the actual engineering effort. Three things mattered more than model size:</p>
+      <p>A 1B model is small. It's not going to out-argue GPT-4 on an open-ended prompt. Getting it to produce something a person actually wants to read — a daily reflection that feels specific instead of generic, a mood read that isn't a coin flip, a monthly report that finds a real pattern instead of restating the month — took most of the actual engineering effort. Three things mattered more than model size:</p>
 
       <ul>
         <li><strong>Context selection, not context dumping.</strong> Feeding a small model your entire journal history produces mush. MirrorNotes caps what it sends per generation (max 10,000 characters, truncating oldest entries first) and is deliberate about which entries are relevant to which insight — recent entries for a daily reflection, the full week for a digest, mood-tagged entries for a mood alert.</li>
