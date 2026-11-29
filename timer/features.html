@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timer Countdown &amp; Share — Features</title>
+<meta name="description" content="Share a live timer or countdown in Messages. Full-screen alarms, sequences, repeating countdowns, Live Activities, Siri, iPhone and iPad. No ads, no accounts, no tracking.">
+<meta property="og:title" content="Timer Countdown &amp; Share">
+<meta property="og:description" content="One countdown. Everyone sees it. Share a live timer in Messages — it rings like an alarm, runs sequences, and lives on your Lock Screen.">
+<meta property="og:image" content="https://mirrornotes.org/timer-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://mirrornotes.org/timer/features">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6804558361">
+<link rel="canonical" href="https://mirrornotes.org/timer/features">
+<link rel="apple-touch-icon" href="/timer/icon.png">
+<style>
+  /* No web fonts, scripts or trackers from anywhere else: the App Store label is "Data Not Collected". */
+  :root {
+    color-scheme: dark;
+    --room: #0a0a0e;
+    --ink: #ffffff;
+    --soft: rgba(255,255,255,.78);
+    --faint: rgba(255,255,255,.55);
+    --line: rgba(255,255,255,.12);
+    --glass: rgba(255,255,255,.10);
+    --over: rgb(255,153,82);
+    --ember: linear-gradient(160deg, rgb(51,18,89), rgb(166,48,87) 55%, rgb(255,153,82));
+    --dusk: linear-gradient(160deg, rgb(13,31,79), rgb(51,84,156) 55%, rgb(107,158,204));
+    --night: linear-gradient(160deg, rgb(8,13,46), rgb(28,46,110) 55%, rgb(64,84,156));
+    --dawn: linear-gradient(160deg, rgb(122,46,99), rgb(224,107,87) 55%, rgb(255,209,138));
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+    --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--room); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: #ffd59e; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #ffd59e; outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+
+  /* Hero: a live timer whose sky drains toward sunrise, like the app. */
+  .hero { position: relative; overflow: hidden; padding-block: calc(env(safe-area-inset-top) + 56px) 64px; }
+  .hero-sky { position: absolute; inset: 0; background: var(--ember); }
+  .hero-sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), transparent 35%, transparent 60%, var(--room)); }
+  .hero .wrap { position: relative; display: grid; gap: 28px; justify-items: center; text-align: center; }
+  .app { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 17px; }
+  .app img { width: 44px; height: 44px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+  .clock-label { font-size: 15px; font-weight: 600; letter-spacing: .35em; text-transform: uppercase; opacity: .85; margin-bottom: 4px; }
+  .clock { font-family: var(--display); font-weight: 100; font-size: clamp(88px, 22vw, 200px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-shadow: 0 0 60px rgba(255,255,255,.25); }
+  .clock.over { color: var(--over); text-shadow: 0 0 60px rgba(255,153,82,.35); }
+  h1 { font-family: var(--display); font-size: clamp(36px, 7vw, 64px); line-height: 1.05; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+  .lede { font-size: clamp(18px, 2.4vw, 21px); color: var(--soft); max-width: 36em; margin: 0; text-wrap: balance; }
+  .store { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; background: #fff; color: #1a1030; font-weight: 600; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .store span { white-space: nowrap; }
+  .store small { font-weight: 500; opacity: .65; white-space: nowrap; }
+  .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; color: var(--soft); font-size: 15px; margin: 0; padding: 0; list-style: none; }
+
+  /* Video */
+  .film { display: grid; justify-items: center; gap: 12px; padding-block: 8px 48px; }
+  .film video { width: min(420px, 100%); aspect-ratio: 4 / 5; border-radius: 28px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .film p { color: var(--faint); font-size: 14px; margin: 0; }
+
+  /* Features: each one sits on its own sky, the way each timer does in the app. */
+  .features { display: grid; gap: 22px; padding-block: 24px 40px; }
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: center; padding: 28px; border-radius: 32px; background: #121218; border: 1px solid var(--line); }
+  .feature:nth-child(even) .scene { order: 2; }
+  .scene { position: relative; border-radius: 22px; min-height: 230px; padding: 22px; display: grid; align-content: center; justify-items: center; gap: 12px; overflow: hidden; text-align: center; }
+  .scene .mini { font-family: var(--display); font-weight: 200; font-size: 58px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .scene .cap { font-size: 12px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; opacity: .85; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .chip { padding: 7px 14px; border-radius: 999px; background: var(--glass); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.15); font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .chip.on { background: rgba(255,255,255,.94); color: #25163f; box-shadow: none; }
+  .bubble { background: rgb(10,132,255); border-radius: 20px 20px 6px 20px; padding: 10px 16px; font-weight: 500; justify-self: end; }
+  .copy { min-width: 0; }
+  .copy h2 { font-family: var(--display); font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; letter-spacing: -.01em; margin: 0 0 10px; text-wrap: balance; }
+  .copy > p { color: var(--soft); margin: 0 0 14px; }
+  .copy ul { margin: 0; padding-left: 20px; color: var(--soft); }
+  .copy li { margin: 5px 0; }
+  .copy li strong { color: var(--ink); font-weight: 600; }
+
+  /* Private */
+  .private { text-align: center; padding-block: 40px 56px; display: grid; gap: 14px; justify-items: center; }
+  .private h2 { font-family: var(--display); font-size: clamp(28px, 4vw, 40px); margin: 0; }
+  .private p { color: var(--soft); max-width: 38em; margin: 0; }
+  .label-card { display: inline-grid; gap: 4px; padding: 16px 26px; border-radius: 18px; border: 1px solid var(--line); background: #121218; }
+  .label-card b { font-size: 19px; }
+  .label-card span { color: var(--faint); font-size: 14px; }
+
+  /* FAQ */
+  .faq { max-width: 720px; margin: 0 auto; padding-block: 8px 48px; }
+  .faq h2 { font-family: var(--display); font-size: 28px; margin: 0 0 12px; }
+  details { border-top: 1px solid var(--line); padding: 16px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 18px; }
+  details p { color: var(--soft); margin: 10px 0 0; }
+
+  .closing { position: relative; overflow: hidden; text-align: center; padding-block: 64px calc(env(safe-area-inset-bottom) + 40px); }
+  .closing::before { content: ""; position: absolute; inset: 0; background: var(--dawn); opacity: .9; }
+  .closing::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--room), transparent 45%); }
+  .closing .wrap { position: relative; display: grid; gap: 18px; justify-items: center; }
+  .closing h2 { font-family: var(--display); font-size: clamp(30px, 5vw, 48px); margin: 0; text-wrap: balance; }
+  footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; font-size: 14px; margin-top: 18px; }
+  footer a { color: rgba(255,255,255,.85); }
+
+  @media (max-width: 760px) {
+    .feature { grid-template-columns: 1fr; padding: 18px; gap: 18px; border-radius: 26px; }
+    .feature:nth-child(even) .scene { order: 0; }
+    .scene { min-height: 190px; }
+    .store { flex-direction: column; gap: 2px; padding: 12px 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-sky { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-sky" id="sky"></div>
+  <div class="wrap">
+    <div class="app"><img src="/timer/icon.png" alt="" width="44" height="44">Timer Countdown &amp; Share</div>
+    <div>
+      <div class="clock-label" id="clockLabel">Pasta</div>
+      <div class="clock" id="clock" aria-hidden="true">08:00</div>
+    </div>
+    <h1>One countdown. Everyone sees it.</h1>
+    <p class="lede">Set a timer or a countdown and share it in Messages. Pause it, add a minute, and everyone watching sees the change. When it ends, it rings like an alarm.</p>
+    <a class="store" href="https://apps.apple.com/app/id6804558361"><span>Download on the App Store</span> <small>iPhone and iPad</small></a>
+    <ul class="facts">
+      <li>Free</li><li>No ads</li><li>No accounts</li><li>No tracking</li><li>10 languages</li>
+    </ul>
+  </div>
+</header>
+
+<section class="film wrap" aria-label="Video">
+  <video src="/timer/features.mp4" poster="/timer/features-poster.jpg" controls muted playsinline preload="none" width="420" height="525"></video>
+  <p>One minute, every feature.</p>
+</section>
+
+<main class="features wrap">
+
+  <article class="feature">
+    <div class="scene" style="background: var(--ember)">
+      <div class="bubble">⏱️ Pasta — 8 min timer</div>
+      <div class="cap">Pasta</div>
+      <div class="mini">07:57</div>
+      <div class="chips"><span class="chip">Sam paused</span></div>
+    </div>
+    <div class="copy">
+      <h2>Share it live</h2>
+      <p>Send a timer in Messages and it stays in sync for everyone you shared it with.</p>
+      <ul>
+        <li><strong>Pause, resume or add time</strong> and everyone else sees the change, with a note saying who made it.</li>
+        <li><strong>View only or can make changes.</strong> You decide who can touch it.</li>
+        <li><strong>No app needed to watch.</strong> The link opens a live countdown in any browser, with Add to Calendar for dates.</li>
+        <li>Share as a QR code, or start one together on FaceTime with SharePlay.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="scene" style="background: var(--night)">
+      <div class="cap">Wake up</div>
+      <div class="mini">00:00</div>
+      <div class="chips"><span class="chip on">Stop</span><span class="chip">Repeat</span></div>
+      <div class="chips"><span class="chip">Classic</span><span class="chip on">Glass</span><span class="chip">Chime</span><span class="chip">Marimba</span></div>
+    </div>
+    <div class="copy">
+      <h2>It actually rings</h2>
+      <p>Timers ring like a real alarm: full screen, through silent mode and Focus, even when your phone is locked.</p>
+      <ul>
+        <li><strong>Eight alarm tones</strong>, or vibrate only.</li>
+        <li><strong>Heads-up reminders</strong> at halfway, 5 minutes or 1 minute left, or a day or an hour before a countdown.</li>
+        <li><strong>Test my alarm</strong> rings a real alarm in five seconds, and shows what to change if it doesn't get through.</li>
+        <li>After the end it counts up in orange, like +2:13. Tap <strong>Done</strong> to clear it.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="scene" style="background: var(--ember)">
+      <div class="cap">Break</div>
+      <div class="mini">04:58</div>
+      <div style="font-size:14px;opacity:.9">Phase 2 of 2 · Loop 1 of 4</div>
+      <div class="chips"><span class="chip">Focus · 25 min</span><span class="chip on">Break · 5 min</span><span class="chip">Next</span></div>
+    </div>
+    <div class="copy">
+      <h2>Sequences that run themselves</h2>
+      <p>Chain phases together and loop them. Each phase rings as it ends, and with the phone locked Timer keeps the next eight phases armed.</p>
+      <ul>
+        <li><strong>Start from Pomodoro or intermittent fasting</strong>, or build your own phases.</li>
+        <li><strong>Start later</strong> at a time you pick.</li>
+        <li><strong>Next</strong> skips ahead right from the alarm or the Lock Screen.</li>
+        <li>Save your sequences and start them again in a tap, in the app or in Messages.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="scene" style="background: var(--dusk)">
+      <div class="cap">Standup</div>
+      <div class="mini">3:12:01</div>
+      <div class="chips"><span class="chip">Daily</span><span class="chip on">Weekly</span><span class="chip">Monthly</span><span class="chip">Yearly</span></div>
+    </div>
+    <div class="copy">
+      <h2>Countdowns that come back</h2>
+      <p>Count down to a date and time, and let it roll on to the next one by itself.</p>
+      <ul>
+        <li><strong>Repeat daily, weekly, monthly or yearly.</strong> Leap-day birthdays and daylight saving are handled.</li>
+        <li><strong>Bring birthdays and events in from Calendar.</strong></li>
+        <li>Far-off dates read like 3d 04:12:09, close ones like 12:09.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="scene" style="background: var(--dawn)">
+      <div style="width:100%;max-width:340px;border-radius:24px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;background:radial-gradient(circle at 25% 40%,rgba(96,150,92,.9),transparent 45%),radial-gradient(circle at 75% 30%,rgba(236,206,150,.9),transparent 45%),rgb(80,74,70);box-shadow:0 14px 40px rgba(0,0,0,.35)">
+        <div style="text-align:left"><div style="font-size:14px;font-weight:600;opacity:.9">Laundry</div><div class="mini" style="font-size:44px">42:14</div></div>
+        <div class="chips"><span class="chip">Pause</span><span class="chip">Next</span></div>
+      </div>
+    </div>
+    <div class="copy">
+      <h2>Always on screen</h2>
+      <p>See the time without opening the app, and control it from where you are.</p>
+      <ul>
+        <li><strong>Live Activities</strong> on the Lock Screen and in the Dynamic Island, with Pause and Next.</li>
+        <li><strong>Home Screen and Lock Screen widgets</strong>, with Pause and Repeat buttons.</li>
+        <li><strong>A Control Center and Action button control</strong> that starts your last timer.</li>
+        <li>Your timer's photo behind its Lock Screen card, blurred so it stays private.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="scene" style="background: var(--dusk)">
+      <div class="chips"><span class="chip">All</span><span class="chip">Kitchen</span><span class="chip on">Work</span></div>
+      <div class="chips"><span class="chip">Days since · 12 days</span><span class="chip">Lap 3 · 01:12.40</span></div>
+    </div>
+    <div class="copy">
+      <h2>Yours to organize</h2>
+      <p>Timer remembers how you use it.</p>
+      <ul>
+        <li><strong>Tags, notes and photos.</strong> They come back the next time you start the same timer.</li>
+        <li><strong>History and Stats</strong>: your week, month and streaks, exportable as a spreadsheet.</li>
+        <li><strong>Days since</strong> something happened, and a <strong>stopwatch</strong> with laps.</li>
+        <li>Recent timers one tap away, and Home Screen quick actions.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="scene" style="background: var(--ember)">
+      <div style="font-style:italic;font-size:19px">“How long is left on Pasta?”</div>
+      <div class="mini">04:08</div>
+      <div class="chips"><span class="chip">+1:00</span><span class="chip">Pause</span></div>
+    </div>
+    <div class="copy">
+      <h2>Just ask</h2>
+      <p>Start, pause, add time or check what's left without touching the screen.</p>
+      <ul>
+        <li><strong>Siri and Shortcuts</strong> for every timer, by name.</li>
+        <li><strong>Describe a sequence</strong> in your own words and Timer builds it, with Apple Intelligence on supported devices.</li>
+        <li><strong>Spotlight</strong> finds your timers, and <strong>Focus filters</strong> can quiet reminders and shared-timer updates.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="scene" style="background: var(--night)">
+      <div style="display:flex;gap:10px;width:100%;max-width:330px;height:140px;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)">
+        <div style="width:90px;background:rgba(0,0,0,.35);padding:10px;display:grid;gap:7px"><div style="border-radius:8px;background:var(--ember)"></div><div style="border-radius:8px;background:var(--dusk);box-shadow:inset 0 0 0 2px #fff"></div><div style="border-radius:8px;background:var(--night)"></div></div>
+        <div style="flex:1;display:grid;place-items:center;background:var(--dusk)" class="mini">3:12:05</div>
+      </div>
+      <div class="chips"><span class="chip">iCloud</span><span class="chip">SharePlay</span></div>
+    </div>
+    <div class="copy">
+      <h2>On iPhone and iPad</h2>
+      <p>Your timers follow you, and the people you share with can watch from anywhere.</p>
+      <ul>
+        <li><strong>iPad</strong> keeps your timers in a sidebar with the live sky beside them.</li>
+        <li><strong>Sync with iCloud</strong> keeps your own timers on all your devices.</li>
+        <li><strong>In Messages</strong>, start, edit and share timers without leaving the chat.</li>
+        <li>In English, Chinese, Hindi, Spanish, Arabic, French, Bengali, Portuguese, Russian and Indonesian.</li>
+      </ul>
+    </div>
+  </article>
+</main>
+
+<section class="private wrap">
+  <h2>Private by design</h2>
+  <p>No ads, no accounts and no tracking. Your timers stay on your devices. A timer you share goes through your own iCloud, and only the people you share it with can see it.</p>
+  <div class="label-card"><b>Data Not Collected</b><span>App Store privacy label</span></div>
+</section>
+
+<section class="faq wrap">
+  <h2>Questions</h2>
+  <details>
+    <summary>Do the people I share with need the app?</summary>
+    <p>No. The link opens a live countdown in any browser. With Timer installed, they can also pause it, add time and get the alarm, if you let them make changes.</p>
+  </details>
+  <details>
+    <summary>Will it ring when my phone is on silent?</summary>
+    <p>Yes. With Alarm or Vibrate turned on, Timer uses iOS's full-screen alarms, which ring through silent mode and Focus, even on a locked phone. Settings has Test my alarm to check.</p>
+  </details>
+  <details>
+    <summary>Is my data uploaded anywhere?</summary>
+    <p>Only what you choose to share or sync, and only to your own iCloud. There's no Timer server holding your timers, and nothing is collected about you.</p>
+  </details>
+  <details>
+    <summary>What does it cost?</summary>
+    <p>Timer is free, with no ads and no in-app purchases.</p>
+  </details>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>Start a timer someone else can watch.</h2>
+    <a class="store" href="https://apps.apple.com/app/id6804558361"><span>Download on the App Store</span> <small>iPhone and iPad</small></a>
+    <footer>
+      <a href="/timer/support">Support</a>
+      <a href="/timer/privacy">Privacy</a>
+      <a href="/timer/status">Status</a>
+      <a href="/">Mirror Notes</a>
+    </footer>
+  </div>
+</section>
+
+<script>
+// The hero clock: an 8-minute timer shown fast (one second per frame tick), its sky
+// draining from night-purple toward sunrise, then a short overtime in orange. Pure
+// presentation; nothing is stored or sent.
+(function () {
+  var clock = document.getElementById('clock'), sky = document.getElementById('sky');
+  var from = [[51,18,89],[166,48,87],[255,153,82]], to = [[122,46,99],[224,107,87],[255,209,138]];
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = 480, left = total, over = 0;
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  function paint() {
+    var k = 1 - left / total, e = k * k;
+    var stops = from.map(function (c, i) { return 'rgb(' + c.map(function (v, j) { return Math.round(v + (to[i][j] - v) * e); }).join(',') + ')'; });
+    sky.style.background = 'linear-gradient(160deg,' + stops[0] + ',' + stops[1] + ' 55%,' + stops[2] + ')';
+    if (left > 0) { clock.textContent = two(Math.floor(left / 60)) + ':' + two(left % 60); clock.classList.remove('over'); }
+    else { clock.textContent = '+' + two(Math.floor(over / 60)) + ':' + two(over % 60); clock.classList.add('over'); }
+  }
+  paint();
+  if (reduce) return;
+  setInterval(function () {
+    if (left > 0) left = Math.max(0, left - 4);
+    else if (++over > 6) { left = total; over = 0; }
+    paint();
+  }, 250);
+})();
+</script>
+</body>
+</html>
