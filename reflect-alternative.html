@@ -89,10 +89,6 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
     nav { position: sticky; top: 0; z-index: 40; height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--glass); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid var(--border); }
-    .nav-back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--text); text-decoration: none; }
-    .nav-back::before { content: ''; width: 24px; height: 24px; border-radius: 6px; background: url('/icon-192.png') center / cover; }
-    .nav-sep { color: var(--text-3); }
-    .nav-title { font-size: 14px; font-weight: 500; color: var(--text-2); }
 
     .page-wrap { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
     .page-header { margin-bottom: 40px; }
@@ -146,20 +142,46 @@
     .footer-nav a:hover { color: var(--text); }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* subpage chrome: the homepage's top bar, comparison tables as cards on phones, tappable footer links. Added by tools/subpage_chrome.py */
+    nav { justify-content: space-between; }
+    .nav-home { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif, ui-serif, 'New York', Georgia, serif); font-weight: 600; font-size: 19px; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .nav-home img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-home:hover { text-decoration: none; }
+    .nav-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 100px; background: var(--accent-btn, #8E3A6E); color: #fff; font-family: var(--sans, -apple-system, BlinkMacSystemFont, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+    .nav-cta:hover { background: var(--accent-btn-hover, #9A4478); text-decoration: none; }
+    .label a { color: inherit; }
+    .nav-cta svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+    @media (max-width: 420px) { .nav-cta { white-space: normal; padding: 8px 14px; } .nav-home { font-size: 17px; } }
+    @media (max-width: 900px) { .data-table th { white-space: normal; } }
+    @media (max-width: 600px) {
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: auto; }
+      .data-table { overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; }
+      .data-table thead { display: none; }
+      .data-table tr { margin-bottom: 10px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-card, none); }
+      .data-table td, .data-table tr:last-child td { padding: 0; border: 0; }
+      .data-table td:first-child { font-size: 15px; font-weight: 600; color: var(--text); }
+      .data-table td[data-label] { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; margin-top: 8px; font-size: 14px; }
+      .data-table td[data-label]::before { content: attr(data-label); padding-top: 1px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+      .page-footer { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+      .footer-nav { flex-direction: column; gap: 0; }
+      .footer-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); }
+      .footer-nav a::after { content: "›"; font-size: 18px; color: var(--text-3); }
+    }
+    /* end subpage chrome */
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="index.html" class="nav-back">← MirrorNotes</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-title">Reflect Alternative</span>
+  <nav aria-label="Main">
+    <a href="index.html" class="nav-home"><img src="/icon-192.png" alt="" width="28" height="28">MirrorNotes</a>
+    <a class="nav-cta" href="https://apps.apple.com/app/id6769007201"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.5c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.8zM14 5.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>Get the app</a>
   </nav>
 
   <main class="page-wrap">
 
     <div class="page-header">
-      <div class="label">Comparison</div>
+      <div class="label">Comparison · Reflect Alternative</div>
       <h1>A Reflect alternative where the AI stays on your phone</h1>
       <p>Reflect is a capable note-taking and journaling tool. The catch: its AI features send your notes to a cloud for processing. MirrorNotes takes the opposite approach. AI runs locally on your iPhone — Apple's own Foundation Models where available, Gemma 3 as a fallback — so daily prompts, mood analysis, and journal queries work offline, with no text ever reaching a server.</p>
     </div>
@@ -181,17 +203,17 @@
           <tr><th>Feature</th><th>MirrorNotes</th><th>Reflect</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Where AI runs</strong></td><td class="yes">On your iPhone (Apple Foundation Models or Gemma 3)</td><td class="warn">Cloud servers</td></tr>
-          <tr><td><strong>Journal text leaves device</strong></td><td class="yes">Never</td><td class="warn">Yes, for AI processing</td></tr>
-          <tr><td><strong>Works offline</strong></td><td class="yes">Fully, including all AI features</td><td class="no">AI requires internet</td></tr>
-          <tr><td><strong>Daily AI reflection prompts</strong></td><td class="yes">Yes, personalized to your recent entries</td><td class="no">No</td></tr>
-          <tr><td><strong>Ask your journal</strong></td><td class="yes">"What stresses me out?" answered on-device</td><td class="warn">AI chat, cloud-processed</td></tr>
-          <tr><td><strong>Mood tracking & timeline</strong></td><td class="yes">Yes, on-device detection</td><td class="no">No mood analytics</td></tr>
-          <tr><td><strong>Weekly & monthly AI summaries</strong></td><td class="yes">Weekly Digest + Monthly Deep Report</td><td class="no">No</td></tr>
-          <tr><td><strong>Account required</strong></td><td class="yes">No account, no sign-in</td><td class="warn">Account required</td></tr>
-          <tr><td><strong>Free tier</strong></td><td class="yes">Writing, history, search and iCloud backup free forever; AI features in Core from $7.99/mo (US), 7-day free trial</td><td class="no">Limited free tier</td></tr>
-          <tr><td><strong>Price</strong></td><td class="yes">Writing free; AI from $7.99/mo (US)</td><td class="warn">~$10&ndash;15/mo</td></tr>
-          <tr><td><strong>Platforms</strong></td><td class="no">iPhone only</td><td class="yes">iOS, Mac, web</td></tr>
+          <tr><td><strong>Where AI runs</strong></td><td class="yes" data-label="MirrorNotes"><span>On your iPhone (Apple Foundation Models or Gemma 3)</span></td><td class="warn" data-label="Reflect"><span>Cloud servers</span></td></tr>
+          <tr><td><strong>Journal text leaves device</strong></td><td class="yes" data-label="MirrorNotes"><span>Never</span></td><td class="warn" data-label="Reflect"><span>Yes, for AI processing</span></td></tr>
+          <tr><td><strong>Works offline</strong></td><td class="yes" data-label="MirrorNotes"><span>Fully, including all AI features</span></td><td class="no" data-label="Reflect"><span>AI requires internet</span></td></tr>
+          <tr><td><strong>Daily AI reflection prompts</strong></td><td class="yes" data-label="MirrorNotes"><span>Yes, personalized to your recent entries</span></td><td class="no" data-label="Reflect"><span>No</span></td></tr>
+          <tr><td><strong>Ask your journal</strong></td><td class="yes" data-label="MirrorNotes"><span>"What stresses me out?" answered on-device</span></td><td class="warn" data-label="Reflect"><span>AI chat, cloud-processed</span></td></tr>
+          <tr><td><strong>Mood tracking & timeline</strong></td><td class="yes" data-label="MirrorNotes"><span>Yes, on-device detection</span></td><td class="no" data-label="Reflect"><span>No mood analytics</span></td></tr>
+          <tr><td><strong>Weekly & monthly AI summaries</strong></td><td class="yes" data-label="MirrorNotes"><span>Weekly Digest + Monthly Deep Report</span></td><td class="no" data-label="Reflect"><span>No</span></td></tr>
+          <tr><td><strong>Account required</strong></td><td class="yes" data-label="MirrorNotes"><span>No account, no sign-in</span></td><td class="warn" data-label="Reflect"><span>Account required</span></td></tr>
+          <tr><td><strong>Free tier</strong></td><td class="yes" data-label="MirrorNotes"><span>Writing, history, search and iCloud backup free forever; AI features in Core from $7.99/mo (US), 7-day free trial</span></td><td class="no" data-label="Reflect"><span>Limited free tier</span></td></tr>
+          <tr><td><strong>Price</strong></td><td class="yes" data-label="MirrorNotes"><span>Writing free; AI from $7.99/mo (US)</span></td><td class="warn" data-label="Reflect"><span>~$10&ndash;15/mo</span></td></tr>
+          <tr><td><strong>Platforms</strong></td><td class="no" data-label="MirrorNotes"><span>iPhone only</span></td><td class="yes" data-label="Reflect"><span>iOS, Mac, web</span></td></tr>
         </tbody>
       </table>
     </div>

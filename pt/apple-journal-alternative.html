@@ -81,10 +81,6 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
     nav { position: sticky; top: 0; z-index: 40; height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--glass); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid var(--border); }
-    .nav-back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--text); text-decoration: none; }
-    .nav-back::before { content: ''; width: 24px; height: 24px; border-radius: 6px; background: url('/icon-192.png') center / cover; }
-    .nav-sep { color: var(--text-3); }
-    .nav-title { font-size: 14px; font-weight: 500; color: var(--text-2); }
 
     .page-wrap { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
     .page-header { margin-bottom: 40px; }
@@ -138,20 +134,46 @@
     .footer-nav a:hover { color: var(--text); }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* subpage chrome: the homepage's top bar, comparison tables as cards on phones, tappable footer links. Added by tools/subpage_chrome.py */
+    nav { justify-content: space-between; }
+    .nav-home { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif, ui-serif, 'New York', Georgia, serif); font-weight: 600; font-size: 19px; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .nav-home img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-home:hover { text-decoration: none; }
+    .nav-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 100px; background: var(--accent-btn, #8E3A6E); color: #fff; font-family: var(--sans, -apple-system, BlinkMacSystemFont, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+    .nav-cta:hover { background: var(--accent-btn-hover, #9A4478); text-decoration: none; }
+    .label a { color: inherit; }
+    .nav-cta svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+    @media (max-width: 420px) { .nav-cta { white-space: normal; padding: 8px 14px; } .nav-home { font-size: 17px; } }
+    @media (max-width: 900px) { .data-table th { white-space: normal; } }
+    @media (max-width: 600px) {
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: auto; }
+      .data-table { overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; }
+      .data-table thead { display: none; }
+      .data-table tr { margin-bottom: 10px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-card, none); }
+      .data-table td, .data-table tr:last-child td { padding: 0; border: 0; }
+      .data-table td:first-child { font-size: 15px; font-weight: 600; color: var(--text); }
+      .data-table td[data-label] { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; margin-top: 8px; font-size: 14px; }
+      .data-table td[data-label]::before { content: attr(data-label); padding-top: 1px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+      .page-footer { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+      .footer-nav { flex-direction: column; gap: 0; }
+      .footer-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); }
+      .footer-nav a::after { content: "›"; font-size: 18px; color: var(--text-3); }
+    }
+    /* end subpage chrome */
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="index.html" class="nav-back">← MirrorNotes</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-title">Alternativa ao Apple Journal</span>
+  <nav aria-label="Main">
+    <a href="index.html" class="nav-home"><img src="/icon-192.png" alt="" width="28" height="28">MirrorNotes</a>
+    <a class="nav-cta" href="https://apps.apple.com/app/id6769007201"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.5c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.8zM14 5.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>Baixar o app</a>
   </nav>
 
   <main class="page-wrap">
 
     <div class="page-header">
-      <div class="label">Comparação</div>
+      <div class="label">Comparação · Alternativa ao Apple Journal</div>
       <h1>Uma alternativa ao Apple Journal que lê o que você escreve</h1>
       <p>O Apple Journal é gratuito, simples e genuinamente privado: ele vive no seu iPhone e te incentiva a escrever usando sugestões no dispositivo a partir de fotos, lugares e atividades. O que ele não faz é interagir com o que você escreveu depois que está registrado. O MirrorNotes faz isso: prompts diários gerados a partir dos seus próprios padrões, análise de humor, resumos semanais e um diário para o qual você pode fazer perguntas, tudo no dispositivo e grátis para começar: escrever é grátis para sempre, e os recursos de IA têm teste grátis de 7 dias para novos assinantes.</p>
     </div>
@@ -173,17 +195,17 @@
           <tr><th>Recurso</th><th>MirrorNotes</th><th>Apple Journal</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Insights de IA integrados</strong></td><td class="yes">Recurso principal: prompts diários, resumos, análise de humor, Perguntar</td><td class="no">Sem análise do que você escreve</td></tr>
-          <tr><td><strong>Sugestões de escrita</strong></td><td class="warn">Prompts gerados a partir das suas próprias anotações anteriores</td><td class="yes">Sugere momentos a partir de Fotos, lugares, treinos, contatos</td></tr>
-          <tr><td><strong>Fazer perguntas sobre suas anotações</strong></td><td class="yes">"O que me estressa?" respondido no dispositivo</td><td class="no">Não</td></tr>
-          <tr><td><strong>Linha do tempo e tendências de humor</strong></td><td class="yes">Sim, gerada a partir do que você escreve</td><td class="no">Sem análise de humor</td></tr>
-          <tr><td><strong>Resumo semanal</strong></td><td class="yes">Todo domingo, no dispositivo</td><td class="no">Não</td></tr>
-          <tr><td><strong>Fotos, vídeo, áudio nas anotações</strong></td><td class="no">Texto e voz para texto, focado em escrita</td><td class="yes">Anexos de mídia ricos</td></tr>
-          <tr><td><strong>Onde a IA roda</strong></td><td class="yes">No seu iPhone: Apple Foundation Models onde disponível, Gemma 3 nos demais</td><td class="yes">Sugestões no dispositivo; ferramentas de escrita da Apple Intelligence em aparelhos compatíveis</td></tr>
-          <tr><td><strong>Plataformas</strong></td><td class="no">Somente iPhone</td><td class="yes">iPhone (com suporte a iPad/Mac via ecossistema Apple)</td></tr>
-          <tr><td><strong>Criptografia de ponta a ponta</strong></td><td class="yes">Anotações nunca saem do aparelho; sincronização iCloud sob seu Apple ID</td><td class="yes">Bloqueado com Face ID/Touch ID; sincronização iCloud criptografada de ponta a ponta</td></tr>
-          <tr><td><strong>Preço</strong></td><td class="yes">Escrita grátis; IA a partir de US$ 7,99/mês (EUA)</td><td class="yes">Grátis, integrado ao iOS</td></tr>
-          <tr><td><strong>Conta necessária</strong></td><td class="yes">Sem conta, sem login</td><td class="yes">Sem conta separada (usa seu Apple ID para sincronizar)</td></tr>
+          <tr><td><strong>Insights de IA integrados</strong></td><td class="yes" data-label="MirrorNotes"><span>Recurso principal: prompts diários, resumos, análise de humor, Perguntar</span></td><td class="no" data-label="Apple Journal"><span>Sem análise do que você escreve</span></td></tr>
+          <tr><td><strong>Sugestões de escrita</strong></td><td class="warn" data-label="MirrorNotes"><span>Prompts gerados a partir das suas próprias anotações anteriores</span></td><td class="yes" data-label="Apple Journal"><span>Sugere momentos a partir de Fotos, lugares, treinos, contatos</span></td></tr>
+          <tr><td><strong>Fazer perguntas sobre suas anotações</strong></td><td class="yes" data-label="MirrorNotes"><span>"O que me estressa?" respondido no dispositivo</span></td><td class="no" data-label="Apple Journal"><span>Não</span></td></tr>
+          <tr><td><strong>Linha do tempo e tendências de humor</strong></td><td class="yes" data-label="MirrorNotes"><span>Sim, gerada a partir do que você escreve</span></td><td class="no" data-label="Apple Journal"><span>Sem análise de humor</span></td></tr>
+          <tr><td><strong>Resumo semanal</strong></td><td class="yes" data-label="MirrorNotes"><span>Todo domingo, no dispositivo</span></td><td class="no" data-label="Apple Journal"><span>Não</span></td></tr>
+          <tr><td><strong>Fotos, vídeo, áudio nas anotações</strong></td><td class="no" data-label="MirrorNotes"><span>Texto e voz para texto, focado em escrita</span></td><td class="yes" data-label="Apple Journal"><span>Anexos de mídia ricos</span></td></tr>
+          <tr><td><strong>Onde a IA roda</strong></td><td class="yes" data-label="MirrorNotes"><span>No seu iPhone: Apple Foundation Models onde disponível, Gemma 3 nos demais</span></td><td class="yes" data-label="Apple Journal"><span>Sugestões no dispositivo; ferramentas de escrita da Apple Intelligence em aparelhos compatíveis</span></td></tr>
+          <tr><td><strong>Plataformas</strong></td><td class="no" data-label="MirrorNotes"><span>Somente iPhone</span></td><td class="yes" data-label="Apple Journal"><span>iPhone (com suporte a iPad/Mac via ecossistema Apple)</span></td></tr>
+          <tr><td><strong>Criptografia de ponta a ponta</strong></td><td class="yes" data-label="MirrorNotes"><span>Anotações nunca saem do aparelho; sincronização iCloud sob seu Apple ID</span></td><td class="yes" data-label="Apple Journal"><span>Bloqueado com Face ID/Touch ID; sincronização iCloud criptografada de ponta a ponta</span></td></tr>
+          <tr><td><strong>Preço</strong></td><td class="yes" data-label="MirrorNotes"><span>Escrita grátis; IA a partir de US$ 7,99/mês (EUA)</span></td><td class="yes" data-label="Apple Journal"><span>Grátis, integrado ao iOS</span></td></tr>
+          <tr><td><strong>Conta necessária</strong></td><td class="yes" data-label="MirrorNotes"><span>Sem conta, sem login</span></td><td class="yes" data-label="Apple Journal"><span>Sem conta separada (usa seu Apple ID para sincronizar)</span></td></tr>
         </tbody>
       </table>
     </div>

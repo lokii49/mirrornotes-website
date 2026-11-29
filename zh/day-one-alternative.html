@@ -81,10 +81,6 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
     nav { position: sticky; top: 0; z-index: 40; height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--glass); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid var(--border); }
-    .nav-back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--text); text-decoration: none; }
-    .nav-back::before { content: ''; width: 24px; height: 24px; border-radius: 6px; background: url('/icon-192.png') center / cover; }
-    .nav-sep { color: var(--text-3); }
-    .nav-title { font-size: 14px; font-weight: 500; color: var(--text-2); }
 
     .page-wrap { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
     .page-header { margin-bottom: 40px; }
@@ -138,20 +134,46 @@
     .footer-nav a:hover { color: var(--text); }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* subpage chrome: the homepage's top bar, comparison tables as cards on phones, tappable footer links. Added by tools/subpage_chrome.py */
+    nav { justify-content: space-between; }
+    .nav-home { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif, ui-serif, 'New York', Georgia, serif); font-weight: 600; font-size: 19px; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .nav-home img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-home:hover { text-decoration: none; }
+    .nav-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 100px; background: var(--accent-btn, #8E3A6E); color: #fff; font-family: var(--sans, -apple-system, BlinkMacSystemFont, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+    .nav-cta:hover { background: var(--accent-btn-hover, #9A4478); text-decoration: none; }
+    .label a { color: inherit; }
+    .nav-cta svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+    @media (max-width: 420px) { .nav-cta { white-space: normal; padding: 8px 14px; } .nav-home { font-size: 17px; } }
+    @media (max-width: 900px) { .data-table th { white-space: normal; } }
+    @media (max-width: 600px) {
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: auto; }
+      .data-table { overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; }
+      .data-table thead { display: none; }
+      .data-table tr { margin-bottom: 10px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-card, none); }
+      .data-table td, .data-table tr:last-child td { padding: 0; border: 0; }
+      .data-table td:first-child { font-size: 15px; font-weight: 600; color: var(--text); }
+      .data-table td[data-label] { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; margin-top: 8px; font-size: 14px; }
+      .data-table td[data-label]::before { content: attr(data-label); padding-top: 1px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+      .page-footer { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+      .footer-nav { flex-direction: column; gap: 0; }
+      .footer-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); }
+      .footer-nav a::after { content: "›"; font-size: 18px; color: var(--text-3); }
+    }
+    /* end subpage chrome */
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="index.html" class="nav-back">← MirrorNotes</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-title">Day One 替代品</span>
+  <nav aria-label="Main">
+    <a href="index.html" class="nav-home"><img src="/icon-192.png" alt="" width="28" height="28">MirrorNotes</a>
+    <a class="nav-cta" href="https://apps.apple.com/app/id6769007201"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.5c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.8zM14 5.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>获取应用</a>
   </nav>
 
   <main class="page-wrap">
 
     <div class="page-header">
-      <div class="label">对比</div>
+      <div class="label">对比 · Day One 替代品</div>
       <h1>一款围绕 AI 打造的 Day One 替代品</h1>
       <p>Day One 是 iOS 上最精致的日记应用：十年的打磨、出色的多媒体支持、多平台同步。但它并不是围绕 AI 打造的。MirrorNotes 恰恰相反：每日个性化提示、情绪分析、每周摘要，以及一本你可以提问的日记，一切都在你的 iPhone 上运行，从不上传云端，免费即可开始：写日记永远免费，AI 功能为新订阅者提供 7 天免费试用。</p>
     </div>
@@ -173,16 +195,16 @@
           <tr><th>功能</th><th>MirrorNotes</th><th>Day One</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>内置 AI 洞察</strong></td><td class="yes">核心功能：每日提示、摘要、情绪分析、提问</td><td class="no">有限；智能功能依赖云端/Apple 服务</td></tr>
-          <tr><td><strong>AI 运行位置</strong></td><td class="yes">你的 iPhone 上（Apple Foundation Models 或 Gemma 3），绝不使用 Apple 云端的 Private Cloud Compute</td><td class="warn">有相关功能时依赖云端</td></tr>
-          <tr><td><strong>对日记内容提问</strong></td><td class="yes">「是什么让我感到压力？」在设备端即可获得答案</td><td class="no">不支持</td></tr>
-          <tr><td><strong>情绪时间线与提醒</strong></td><td class="yes">支持</td><td class="no">没有情绪分析功能</td></tr>
-          <tr><td><strong>日记中的照片、视频、音频</strong></td><td class="no">文字与语音转文字，以书写为主</td><td class="yes">出色的多媒体支持</td></tr>
-          <tr><td><strong>支持平台</strong></td><td class="no">仅限 iPhone</td><td class="yes">iOS、Mac、Android、网页</td></tr>
-          <tr><td><strong>端到端加密</strong></td><td class="yes">日记从不离开设备；iCloud 同步归属于你自己的 Apple ID</td><td class="yes">提供端到端加密</td></tr>
-          <tr><td><strong>免费版</strong></td><td class="yes">书写、完整历史、搜索和 iCloud 备份永远免费；AI 功能在 Core 方案中，美国每月 7.99 美元起，7 天免费试用</td><td>一本日记，一台设备，照片数量有限</td></tr>
-          <tr><td><strong>价格</strong></td><td class="yes">写日记免费，AI 在美国每月 7.99 美元起</td><td>Premium 约 34.99 美元/年</td></tr>
-          <tr><td><strong>是否需要账户</strong></td><td class="yes">无需账户，无需登录</td><td>同步需要账户</td></tr>
+          <tr><td><strong>内置 AI 洞察</strong></td><td class="yes" data-label="MirrorNotes"><span>核心功能：每日提示、摘要、情绪分析、提问</span></td><td class="no" data-label="Day One"><span>有限；智能功能依赖云端/Apple 服务</span></td></tr>
+          <tr><td><strong>AI 运行位置</strong></td><td class="yes" data-label="MirrorNotes"><span>你的 iPhone 上（Apple Foundation Models 或 Gemma 3），绝不使用 Apple 云端的 Private Cloud Compute</span></td><td class="warn" data-label="Day One"><span>有相关功能时依赖云端</span></td></tr>
+          <tr><td><strong>对日记内容提问</strong></td><td class="yes" data-label="MirrorNotes"><span>「是什么让我感到压力？」在设备端即可获得答案</span></td><td class="no" data-label="Day One"><span>不支持</span></td></tr>
+          <tr><td><strong>情绪时间线与提醒</strong></td><td class="yes" data-label="MirrorNotes"><span>支持</span></td><td class="no" data-label="Day One"><span>没有情绪分析功能</span></td></tr>
+          <tr><td><strong>日记中的照片、视频、音频</strong></td><td class="no" data-label="MirrorNotes"><span>文字与语音转文字，以书写为主</span></td><td class="yes" data-label="Day One"><span>出色的多媒体支持</span></td></tr>
+          <tr><td><strong>支持平台</strong></td><td class="no" data-label="MirrorNotes"><span>仅限 iPhone</span></td><td class="yes" data-label="Day One"><span>iOS、Mac、Android、网页</span></td></tr>
+          <tr><td><strong>端到端加密</strong></td><td class="yes" data-label="MirrorNotes"><span>日记从不离开设备；iCloud 同步归属于你自己的 Apple ID</span></td><td class="yes" data-label="Day One"><span>提供端到端加密</span></td></tr>
+          <tr><td><strong>免费版</strong></td><td class="yes" data-label="MirrorNotes"><span>书写、完整历史、搜索和 iCloud 备份永远免费；AI 功能在 Core 方案中，美国每月 7.99 美元起，7 天免费试用</span></td><td data-label="Day One"><span>一本日记，一台设备，照片数量有限</span></td></tr>
+          <tr><td><strong>价格</strong></td><td class="yes" data-label="MirrorNotes"><span>写日记免费，AI 在美国每月 7.99 美元起</span></td><td data-label="Day One"><span>Premium 约 34.99 美元/年</span></td></tr>
+          <tr><td><strong>是否需要账户</strong></td><td class="yes" data-label="MirrorNotes"><span>无需账户，无需登录</span></td><td data-label="Day One"><span>同步需要账户</span></td></tr>
         </tbody>
       </table>
     </div>

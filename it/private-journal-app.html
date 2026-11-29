@@ -89,10 +89,6 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
     nav { position: sticky; top: 0; z-index: 40; height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--glass); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid var(--border); }
-    .nav-back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--text); text-decoration: none; }
-    .nav-back::before { content: ''; width: 24px; height: 24px; border-radius: 6px; background: url('/icon-192.png') center / cover; }
-    .nav-sep { color: var(--text-3); }
-    .nav-title { font-size: 14px; font-weight: 500; color: var(--text-2); }
 
     .page-wrap { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
     .page-header { margin-bottom: 40px; }
@@ -146,20 +142,46 @@
     .footer-nav a:hover { color: var(--text); }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* subpage chrome: the homepage's top bar, comparison tables as cards on phones, tappable footer links. Added by tools/subpage_chrome.py */
+    nav { justify-content: space-between; }
+    .nav-home { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif, ui-serif, 'New York', Georgia, serif); font-weight: 600; font-size: 19px; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .nav-home img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-home:hover { text-decoration: none; }
+    .nav-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 100px; background: var(--accent-btn, #8E3A6E); color: #fff; font-family: var(--sans, -apple-system, BlinkMacSystemFont, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+    .nav-cta:hover { background: var(--accent-btn-hover, #9A4478); text-decoration: none; }
+    .label a { color: inherit; }
+    .nav-cta svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+    @media (max-width: 420px) { .nav-cta { white-space: normal; padding: 8px 14px; } .nav-home { font-size: 17px; } }
+    @media (max-width: 900px) { .data-table th { white-space: normal; } }
+    @media (max-width: 600px) {
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: auto; }
+      .data-table { overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; }
+      .data-table thead { display: none; }
+      .data-table tr { margin-bottom: 10px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-card, none); }
+      .data-table td, .data-table tr:last-child td { padding: 0; border: 0; }
+      .data-table td:first-child { font-size: 15px; font-weight: 600; color: var(--text); }
+      .data-table td[data-label] { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; margin-top: 8px; font-size: 14px; }
+      .data-table td[data-label]::before { content: attr(data-label); padding-top: 1px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+      .page-footer { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+      .footer-nav { flex-direction: column; gap: 0; }
+      .footer-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); }
+      .footer-nav a::after { content: "›"; font-size: 18px; color: var(--text-3); }
+    }
+    /* end subpage chrome */
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="index.html" class="nav-back">← MirrorNotes</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-title">Diario Privato</span>
+  <nav aria-label="Main">
+    <a href="index.html" class="nav-home"><img src="/icon-192.png" alt="" width="28" height="28">MirrorNotes</a>
+    <a class="nav-cta" href="https://apps.apple.com/app/id6769007201"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.5c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.8zM14 5.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>Scarica l'app</a>
   </nav>
 
   <main class="page-wrap">
 
     <div class="page-header">
-      <div class="label">Privacy</div>
+      <div class="label">Privacy · Diario Privato</div>
       <h1>L'app di diario più privata per iPhone</h1>
       <p>La maggior parte delle app di diario salva le tue voci su un server. La maggior parte delle app di diario con IA invia i tuoi pensieri privati a OpenAI o al proprio cloud. MirrorNotes non fa nessuna delle due cose. L'IA gira sul tuo iPhone. Il testo del tuo diario non va da nessuna parte.</p>
     </div>
@@ -217,11 +239,11 @@
           <tr><th>App</th><th>Diario salvato on-device</th><th>IA on-device</th><th>Account richiesto</th><th>Funziona offline</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>MirrorNotes</strong></td><td class="yes">Sì</td><td class="yes">Sì, solo sul dispositivo (Foundation Models o Gemma 3)</td><td class="yes">No</td><td class="yes">Completamente</td></tr>
-          <tr><td>Day One</td><td class="warn">iCloud + i loro server</td><td class="no">IA nel cloud</td><td class="no">Richiesto</td><td class="warn">Solo scrittura</td></tr>
-          <tr><td>Rosebud</td><td class="no">I loro server</td><td class="no">IA nel cloud</td><td class="no">Richiesto</td><td class="no">No</td></tr>
-          <tr><td>Reflect</td><td class="warn">I loro server</td><td class="no">IA nel cloud</td><td class="no">Richiesto</td><td class="warn">Solo scrittura</td></tr>
-          <tr><td>Apple Journal</td><td class="yes">On-device</td><td class="warn">Apple Intelligence (cloud)</td><td class="no">Apple ID</td><td class="warn">Solo scrittura</td></tr>
+          <tr><td><strong>MirrorNotes</strong></td><td class="yes" data-label="Diario salvato on-device"><span>Sì</span></td><td class="yes" data-label="IA on-device"><span>Sì, solo sul dispositivo (Foundation Models o Gemma 3)</span></td><td class="yes" data-label="Account richiesto"><span>No</span></td><td class="yes" data-label="Funziona offline"><span>Completamente</span></td></tr>
+          <tr><td>Day One</td><td class="warn" data-label="Diario salvato on-device"><span>iCloud + i loro server</span></td><td class="no" data-label="IA on-device"><span>IA nel cloud</span></td><td class="no" data-label="Account richiesto"><span>Richiesto</span></td><td class="warn" data-label="Funziona offline"><span>Solo scrittura</span></td></tr>
+          <tr><td>Rosebud</td><td class="no" data-label="Diario salvato on-device"><span>I loro server</span></td><td class="no" data-label="IA on-device"><span>IA nel cloud</span></td><td class="no" data-label="Account richiesto"><span>Richiesto</span></td><td class="no" data-label="Funziona offline"><span>No</span></td></tr>
+          <tr><td>Reflect</td><td class="warn" data-label="Diario salvato on-device"><span>I loro server</span></td><td class="no" data-label="IA on-device"><span>IA nel cloud</span></td><td class="no" data-label="Account richiesto"><span>Richiesto</span></td><td class="warn" data-label="Funziona offline"><span>Solo scrittura</span></td></tr>
+          <tr><td>Apple Journal</td><td class="yes" data-label="Diario salvato on-device"><span>On-device</span></td><td class="warn" data-label="IA on-device"><span>Apple Intelligence (cloud)</span></td><td class="no" data-label="Account richiesto"><span>Apple ID</span></td><td class="warn" data-label="Funziona offline"><span>Solo scrittura</span></td></tr>
         </tbody>
       </table>
     </div>

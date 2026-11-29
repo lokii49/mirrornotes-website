@@ -81,10 +81,6 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
     nav { position: sticky; top: 0; z-index: 40; height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--glass); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid var(--border); }
-    .nav-back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--text); text-decoration: none; }
-    .nav-back::before { content: ''; width: 24px; height: 24px; border-radius: 6px; background: url('/icon-192.png') center / cover; }
-    .nav-sep { color: var(--text-3); }
-    .nav-title { font-size: 14px; font-weight: 500; color: var(--text-2); }
 
     .page-wrap { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
     .page-header { margin-bottom: 40px; }
@@ -138,20 +134,46 @@
     .footer-nav a:hover { color: var(--text); }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* subpage chrome: the homepage's top bar, comparison tables as cards on phones, tappable footer links. Added by tools/subpage_chrome.py */
+    nav { justify-content: space-between; }
+    .nav-home { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif, ui-serif, 'New York', Georgia, serif); font-weight: 600; font-size: 19px; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .nav-home img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-home:hover { text-decoration: none; }
+    .nav-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 100px; background: var(--accent-btn, #8E3A6E); color: #fff; font-family: var(--sans, -apple-system, BlinkMacSystemFont, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+    .nav-cta:hover { background: var(--accent-btn-hover, #9A4478); text-decoration: none; }
+    .label a { color: inherit; }
+    .nav-cta svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+    @media (max-width: 420px) { .nav-cta { white-space: normal; padding: 8px 14px; } .nav-home { font-size: 17px; } }
+    @media (max-width: 900px) { .data-table th { white-space: normal; } }
+    @media (max-width: 600px) {
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: auto; }
+      .data-table { overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; }
+      .data-table thead { display: none; }
+      .data-table tr { margin-bottom: 10px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-card, none); }
+      .data-table td, .data-table tr:last-child td { padding: 0; border: 0; }
+      .data-table td:first-child { font-size: 15px; font-weight: 600; color: var(--text); }
+      .data-table td[data-label] { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; margin-top: 8px; font-size: 14px; }
+      .data-table td[data-label]::before { content: attr(data-label); padding-top: 1px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+      .page-footer { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+      .footer-nav { flex-direction: column; gap: 0; }
+      .footer-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); }
+      .footer-nav a::after { content: "›"; font-size: 18px; color: var(--text-3); }
+    }
+    /* end subpage chrome */
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="index.html" class="nav-back">← MirrorNotes</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-title">Day One 대안</span>
+  <nav aria-label="Main">
+    <a href="index.html" class="nav-home"><img src="/icon-192.png" alt="" width="28" height="28">MirrorNotes</a>
+    <a class="nav-cta" href="https://apps.apple.com/app/id6769007201"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.5c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.8zM14 5.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>앱 받기</a>
   </nav>
 
   <main class="page-wrap">
 
     <div class="page-header">
-      <div class="label">비교</div>
+      <div class="label">비교 · Day One 대안</div>
       <h1>AI를 중심으로 만든 Day One 대안</h1>
       <p>Day One은 iOS에서 가장 정교하게 다듬어진 일기 앱입니다: 10년간의 개선, 뛰어난 미디어 지원, 멀티 플랫폼 동기화. 다만 AI를 중심으로 설계되지는 않았습니다. MirrorNotes는 다릅니다: 매일 개인화된 질문, 감정 분석, 위클리 다이제스트, 그리고 질문할 수 있는 일기까지, 모두 아이폰에서 실행되며 클라우드로 전송되지 않고, 무료로 시작할 수 있습니다: 글쓰기는 언제까지나 무료이고, AI 기능은 새 구독자에게 7일 무료 체험이 있습니다.</p>
     </div>
@@ -173,16 +195,16 @@
           <tr><th>기능</th><th>MirrorNotes</th><th>Day One</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>내장 AI 인사이트</strong></td><td class="yes">핵심 기능: 매일의 질문, 다이제스트, 감정 분석, 저널에게 물어보기</td><td class="no">제한적; 지능형 기능은 클라우드/Apple 서비스에 의존</td></tr>
-          <tr><td><strong>AI가 실행되는 위치</strong></td><td class="yes">당신의 아이폰에서 (Apple Foundation Models 또는 Gemma 3), Apple의 클라우드 Private Cloud Compute는 사용하지 않음</td><td class="warn">제공되는 경우 클라우드 지원</td></tr>
-          <tr><td><strong>기록에 대해 질문하기</strong></td><td class="yes">"무엇이 나를 스트레스 받게 하나요?" 같은 질문에 온디바이스로 답변</td><td class="no">없음</td></tr>
-          <tr><td><strong>무드 타임라인 &amp; 알림</strong></td><td class="yes">지원</td><td class="no">감정 분석 기능 없음</td></tr>
-          <tr><td><strong>사진, 동영상, 오디오 기록</strong></td><td class="no">텍스트와 음성-텍스트 변환 중심, 글쓰기 우선</td><td class="yes">뛰어난 미디어 지원</td></tr>
-          <tr><td><strong>지원 플랫폼</strong></td><td class="no">아이폰 전용</td><td class="yes">iOS, Mac, Android, 웹</td></tr>
-          <tr><td><strong>종단 간 암호화</strong></td><td class="yes">기록은 기기를 벗어나지 않음; iCloud 동기화는 본인 Apple ID로</td><td class="yes">종단 간 암호화 제공</td></tr>
-          <tr><td><strong>무료 등급</strong></td><td class="yes">글쓰기, 전체 기록 열람, 검색, iCloud 백업은 언제까지나 무료. AI 기능은 Core 월 $7.99부터(미국), 7일 무료 체험</td><td>일기 1개, 기기 1대, 사진 제한</td></tr>
-          <tr><td><strong>가격</strong></td><td class="yes">글쓰기 무료, AI는 미국 기준 월 $7.99부터</td><td>Premium 약 $34.99/년</td></tr>
-          <tr><td><strong>계정 필요 여부</strong></td><td class="yes">계정 불필요, 로그인 불필요</td><td>동기화를 위한 계정 필요</td></tr>
+          <tr><td><strong>내장 AI 인사이트</strong></td><td class="yes" data-label="MirrorNotes"><span>핵심 기능: 매일의 질문, 다이제스트, 감정 분석, 저널에게 물어보기</span></td><td class="no" data-label="Day One"><span>제한적; 지능형 기능은 클라우드/Apple 서비스에 의존</span></td></tr>
+          <tr><td><strong>AI가 실행되는 위치</strong></td><td class="yes" data-label="MirrorNotes"><span>당신의 아이폰에서 (Apple Foundation Models 또는 Gemma 3), Apple의 클라우드 Private Cloud Compute는 사용하지 않음</span></td><td class="warn" data-label="Day One"><span>제공되는 경우 클라우드 지원</span></td></tr>
+          <tr><td><strong>기록에 대해 질문하기</strong></td><td class="yes" data-label="MirrorNotes"><span>"무엇이 나를 스트레스 받게 하나요?" 같은 질문에 온디바이스로 답변</span></td><td class="no" data-label="Day One"><span>없음</span></td></tr>
+          <tr><td><strong>무드 타임라인 &amp; 알림</strong></td><td class="yes" data-label="MirrorNotes"><span>지원</span></td><td class="no" data-label="Day One"><span>감정 분석 기능 없음</span></td></tr>
+          <tr><td><strong>사진, 동영상, 오디오 기록</strong></td><td class="no" data-label="MirrorNotes"><span>텍스트와 음성-텍스트 변환 중심, 글쓰기 우선</span></td><td class="yes" data-label="Day One"><span>뛰어난 미디어 지원</span></td></tr>
+          <tr><td><strong>지원 플랫폼</strong></td><td class="no" data-label="MirrorNotes"><span>아이폰 전용</span></td><td class="yes" data-label="Day One"><span>iOS, Mac, Android, 웹</span></td></tr>
+          <tr><td><strong>종단 간 암호화</strong></td><td class="yes" data-label="MirrorNotes"><span>기록은 기기를 벗어나지 않음; iCloud 동기화는 본인 Apple ID로</span></td><td class="yes" data-label="Day One"><span>종단 간 암호화 제공</span></td></tr>
+          <tr><td><strong>무료 등급</strong></td><td class="yes" data-label="MirrorNotes"><span>글쓰기, 전체 기록 열람, 검색, iCloud 백업은 언제까지나 무료. AI 기능은 Core 월 $7.99부터(미국), 7일 무료 체험</span></td><td data-label="Day One"><span>일기 1개, 기기 1대, 사진 제한</span></td></tr>
+          <tr><td><strong>가격</strong></td><td class="yes" data-label="MirrorNotes"><span>글쓰기 무료, AI는 미국 기준 월 $7.99부터</span></td><td data-label="Day One"><span>Premium 약 $34.99/년</span></td></tr>
+          <tr><td><strong>계정 필요 여부</strong></td><td class="yes" data-label="MirrorNotes"><span>계정 불필요, 로그인 불필요</span></td><td data-label="Day One"><span>동기화를 위한 계정 필요</span></td></tr>
         </tbody>
       </table>
     </div>

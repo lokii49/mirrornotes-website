@@ -81,10 +81,6 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
     nav { position: sticky; top: 0; z-index: 40; height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--glass); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid var(--border); }
-    .nav-back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--text); text-decoration: none; }
-    .nav-back::before { content: ''; width: 24px; height: 24px; border-radius: 6px; background: url('/icon-192.png') center / cover; }
-    .nav-sep { color: var(--text-3); }
-    .nav-title { font-size: 14px; font-weight: 500; color: var(--text-2); }
 
     .page-wrap { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
     .page-header { margin-bottom: 40px; }
@@ -138,20 +134,46 @@
     .footer-nav a:hover { color: var(--text); }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* subpage chrome: the homepage's top bar, comparison tables as cards on phones, tappable footer links. Added by tools/subpage_chrome.py */
+    nav { justify-content: space-between; }
+    .nav-home { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif, ui-serif, 'New York', Georgia, serif); font-weight: 600; font-size: 19px; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .nav-home img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-home:hover { text-decoration: none; }
+    .nav-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 100px; background: var(--accent-btn, #8E3A6E); color: #fff; font-family: var(--sans, -apple-system, BlinkMacSystemFont, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+    .nav-cta:hover { background: var(--accent-btn-hover, #9A4478); text-decoration: none; }
+    .label a { color: inherit; }
+    .nav-cta svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+    @media (max-width: 420px) { .nav-cta { white-space: normal; padding: 8px 14px; } .nav-home { font-size: 17px; } }
+    @media (max-width: 900px) { .data-table th { white-space: normal; } }
+    @media (max-width: 600px) {
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: auto; }
+      .data-table { overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; }
+      .data-table thead { display: none; }
+      .data-table tr { margin-bottom: 10px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-card, none); }
+      .data-table td, .data-table tr:last-child td { padding: 0; border: 0; }
+      .data-table td:first-child { font-size: 15px; font-weight: 600; color: var(--text); }
+      .data-table td[data-label] { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; margin-top: 8px; font-size: 14px; }
+      .data-table td[data-label]::before { content: attr(data-label); padding-top: 1px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+      .page-footer { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+      .footer-nav { flex-direction: column; gap: 0; }
+      .footer-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); }
+      .footer-nav a::after { content: "›"; font-size: 18px; color: var(--text-3); }
+    }
+    /* end subpage chrome */
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="index.html" class="nav-back">← MirrorNotes</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-title">Alternative à Rosebud</span>
+  <nav aria-label="Main">
+    <a href="index.html" class="nav-home"><img src="/icon-192.png" alt="" width="28" height="28">MirrorNotes</a>
+    <a class="nav-cta" href="https://apps.apple.com/app/id6769007201"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.5c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.8zM14 5.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>Télécharger l'app</a>
   </nav>
 
   <main class="page-wrap">
 
     <div class="page-header">
-      <div class="label">Comparatif</div>
+      <div class="label">Comparatif · Alternative à Rosebud</div>
       <h1>Vous cherchez une alternative à Rosebud ?</h1>
       <p>Rosebud est un journal IA capable, mais il coûte 12,99 $/mois et son IA fonctionne dans le cloud. MirrorNotes vous propose le journaling par IA dès 7,99 $/mois aux États-Unis (l'écriture reste gratuite, et les nouveaux abonnés ont 7 jours d'essai gratuit), avec le modèle qui fonctionne sur votre iPhone afin que vos entrées n'atteignent jamais un serveur. Voici une comparaison honnête.</p>
     </div>
@@ -173,17 +195,17 @@
           <tr><th>Fonctionnalité</th><th>MirrorNotes</th><th>Rosebud</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Prix de l'IA</strong></td><td class="yes">Dès 7,99 $/mois (États-Unis), essai gratuit de 7 jours</td><td>12,99 $/mois</td></tr>
-          <tr><td><strong>Où l'IA s'exécute</strong></td><td class="yes">Sur votre iPhone (Foundation Models d'Apple ou Gemma 3)</td><td class="warn">Serveurs cloud</td></tr>
-          <tr><td><strong>Le texte du journal quitte votre appareil</strong></td><td class="yes">Jamais, aucun chemin réseau n'existe</td><td class="warn">Oui, pour le traitement par IA</td></tr>
-          <tr><td><strong>Fonctionne hors ligne</strong></td><td class="yes">Entièrement, y compris toutes les fonctionnalités d'IA</td><td class="no">Nécessite internet pour l'IA</td></tr>
-          <tr><td><strong>Offre gratuite</strong></td><td class="yes">Écriture, historique, recherche et sauvegarde iCloud gratuits pour toujours ; fonctionnalités d'IA dans Core dès 7,99 $/mois (États-Unis), essai gratuit de 7 jours</td><td>Entrées/fonctionnalités gratuites limitées</td></tr>
-          <tr><td><strong>Prompts quotidiens par IA</strong></td><td class="yes">Rappel quotidien, personnalisé à partir de vos entrées</td><td class="yes">Oui, conversationnel</td></tr>
-          <tr><td><strong>Poser des questions sur vos entrées</strong></td><td class="yes">« Posez une question à votre journal », répondu sur l'appareil</td><td class="yes">Oui, via IA cloud</td></tr>
-          <tr><td><strong>Suivi de l'humeur</strong></td><td class="yes">Tags d'humeur + Chronologie de l'humeur + alertes</td><td class="yes">Oui</td></tr>
-          <tr><td><strong>Dialogues de coaching guidés</strong></td><td class="no">Non, centré sur le journal, pas sur le chat</td><td class="yes">Oui, sessions interactives</td></tr>
-          <tr><td><strong>Plateformes</strong></td><td class="no">iPhone uniquement</td><td class="yes">iOS, Android, web</td></tr>
-          <tr><td><strong>Compte requis</strong></td><td class="yes">Aucun compte, aucune connexion</td><td>Compte requis</td></tr>
+          <tr><td><strong>Prix de l'IA</strong></td><td class="yes" data-label="MirrorNotes"><span>Dès 7,99 $/mois (États-Unis), essai gratuit de 7 jours</span></td><td data-label="Rosebud"><span>12,99 $/mois</span></td></tr>
+          <tr><td><strong>Où l'IA s'exécute</strong></td><td class="yes" data-label="MirrorNotes"><span>Sur votre iPhone (Foundation Models d'Apple ou Gemma 3)</span></td><td class="warn" data-label="Rosebud"><span>Serveurs cloud</span></td></tr>
+          <tr><td><strong>Le texte du journal quitte votre appareil</strong></td><td class="yes" data-label="MirrorNotes"><span>Jamais, aucun chemin réseau n'existe</span></td><td class="warn" data-label="Rosebud"><span>Oui, pour le traitement par IA</span></td></tr>
+          <tr><td><strong>Fonctionne hors ligne</strong></td><td class="yes" data-label="MirrorNotes"><span>Entièrement, y compris toutes les fonctionnalités d'IA</span></td><td class="no" data-label="Rosebud"><span>Nécessite internet pour l'IA</span></td></tr>
+          <tr><td><strong>Offre gratuite</strong></td><td class="yes" data-label="MirrorNotes"><span>Écriture, historique, recherche et sauvegarde iCloud gratuits pour toujours ; fonctionnalités d'IA dans Core dès 7,99 $/mois (États-Unis), essai gratuit de 7 jours</span></td><td data-label="Rosebud"><span>Entrées/fonctionnalités gratuites limitées</span></td></tr>
+          <tr><td><strong>Prompts quotidiens par IA</strong></td><td class="yes" data-label="MirrorNotes"><span>Rappel quotidien, personnalisé à partir de vos entrées</span></td><td class="yes" data-label="Rosebud"><span>Oui, conversationnel</span></td></tr>
+          <tr><td><strong>Poser des questions sur vos entrées</strong></td><td class="yes" data-label="MirrorNotes"><span>« Posez une question à votre journal », répondu sur l'appareil</span></td><td class="yes" data-label="Rosebud"><span>Oui, via IA cloud</span></td></tr>
+          <tr><td><strong>Suivi de l'humeur</strong></td><td class="yes" data-label="MirrorNotes"><span>Tags d'humeur + Chronologie de l'humeur + alertes</span></td><td class="yes" data-label="Rosebud"><span>Oui</span></td></tr>
+          <tr><td><strong>Dialogues de coaching guidés</strong></td><td class="no" data-label="MirrorNotes"><span>Non, centré sur le journal, pas sur le chat</span></td><td class="yes" data-label="Rosebud"><span>Oui, sessions interactives</span></td></tr>
+          <tr><td><strong>Plateformes</strong></td><td class="no" data-label="MirrorNotes"><span>iPhone uniquement</span></td><td class="yes" data-label="Rosebud"><span>iOS, Android, web</span></td></tr>
+          <tr><td><strong>Compte requis</strong></td><td class="yes" data-label="MirrorNotes"><span>Aucun compte, aucune connexion</span></td><td data-label="Rosebud"><span>Compte requis</span></td></tr>
         </tbody>
       </table>
     </div>

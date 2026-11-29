@@ -81,10 +81,6 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
     nav { position: sticky; top: 0; z-index: 40; height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--glass); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid var(--border); }
-    .nav-back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--text); text-decoration: none; }
-    .nav-back::before { content: ''; width: 24px; height: 24px; border-radius: 6px; background: url('/icon-192.png') center / cover; }
-    .nav-sep { color: var(--text-3); }
-    .nav-title { font-size: 14px; font-weight: 500; color: var(--text-2); }
 
     .page-wrap { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
     .page-header { margin-bottom: 40px; }
@@ -138,20 +134,46 @@
     .footer-nav a:hover { color: var(--text); }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* subpage chrome: the homepage's top bar, comparison tables as cards on phones, tappable footer links. Added by tools/subpage_chrome.py */
+    nav { justify-content: space-between; }
+    .nav-home { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif, ui-serif, 'New York', Georgia, serif); font-weight: 600; font-size: 19px; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .nav-home img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-home:hover { text-decoration: none; }
+    .nav-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 100px; background: var(--accent-btn, #8E3A6E); color: #fff; font-family: var(--sans, -apple-system, BlinkMacSystemFont, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+    .nav-cta:hover { background: var(--accent-btn-hover, #9A4478); text-decoration: none; }
+    .label a { color: inherit; }
+    .nav-cta svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+    @media (max-width: 420px) { .nav-cta { white-space: normal; padding: 8px 14px; } .nav-home { font-size: 17px; } }
+    @media (max-width: 900px) { .data-table th { white-space: normal; } }
+    @media (max-width: 600px) {
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: auto; }
+      .data-table { overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; }
+      .data-table thead { display: none; }
+      .data-table tr { margin-bottom: 10px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-card, none); }
+      .data-table td, .data-table tr:last-child td { padding: 0; border: 0; }
+      .data-table td:first-child { font-size: 15px; font-weight: 600; color: var(--text); }
+      .data-table td[data-label] { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; margin-top: 8px; font-size: 14px; }
+      .data-table td[data-label]::before { content: attr(data-label); padding-top: 1px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+      .page-footer { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+      .footer-nav { flex-direction: column; gap: 0; }
+      .footer-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); }
+      .footer-nav a::after { content: "›"; font-size: 18px; color: var(--text-3); }
+    }
+    /* end subpage chrome */
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="index.html" class="nav-back">← MirrorNotes</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-title">Apple Journal の代替アプリ</span>
+  <nav aria-label="Main">
+    <a href="index.html" class="nav-home"><img src="/icon-192.png" alt="" width="28" height="28">MirrorNotes</a>
+    <a class="nav-cta" href="https://apps.apple.com/app/id6769007201"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.5c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.8zM14 5.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>アプリを入手</a>
   </nav>
 
   <main class="page-wrap">
 
     <div class="page-header">
-      <div class="label">比較</div>
+      <div class="label">比較 · Apple Journal の代替アプリ</div>
       <h1>書いた内容を読んでくれるApple Journal代替アプリ</h1>
       <p>Apple Journalは無料でシンプル、そして本当にプライベートです:あなたのiPhoneの中で完結し、写真・場所・行動からのオンデバイス提案を使って執筆を促してくれます。ただし、書き終えた後にその内容に働きかけることはありません。MirrorNotesはそこが違います:自分自身のパターンから引き出されたデイリープロンプト、気分分析、ウィークリーダイジェスト、そして日記に問いかけられる機能。すべてオンデバイスで、無料で始められます:書くのはずっと無料、AI機能には新規のご契約なら7日間の無料トライアルがつきます。</p>
     </div>
@@ -173,17 +195,17 @@
           <tr><th>機能</th><th>MirrorNotes</th><th>Apple Journal</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>内蔵AIインサイト</strong></td><td class="yes">コア機能:デイリープロンプト、ダイジェスト、気分分析、Ask</td><td class="no">文章の分析なし</td></tr>
-          <tr><td><strong>執筆の提案</strong></td><td class="warn">あなた自身の過去のエントリーから生成されるプロンプト</td><td class="yes">写真、場所、ワークアウト、連絡先からの瞬間を提案</td></tr>
-          <tr><td><strong>エントリーへの質問</strong></td><td class="yes">「何にストレスを感じている?」にオンデバイスで回答</td><td class="no">なし</td></tr>
-          <tr><td><strong>気分タイムライン&amp;傾向分析</strong></td><td class="yes">あり、あなたの文章から生成</td><td class="no">気分分析なし</td></tr>
-          <tr><td><strong>ウィークリーダイジェスト/要約</strong></td><td class="yes">毎週日曜日、オンデバイスで</td><td class="no">なし</td></tr>
-          <tr><td><strong>エントリー内の写真・動画・音声</strong></td><td class="no">テキストと音声入力、書くことが中心</td><td class="yes">優れたメディア対応</td></tr>
-          <tr><td><strong>AIの実行場所</strong></td><td class="yes">あなたのiPhone上:対応端末ではApple Foundation Models、それ以外ではGemma 3</td><td class="yes">オンデバイス提案。対応端末ではApple Intelligenceのライティング機能も</td></tr>
-          <tr><td><strong>対応プラットフォーム</strong></td><td class="no">iPhoneのみ</td><td class="yes">iPhone(Apple製品連携によるiPad/Macサポートあり)</td></tr>
-          <tr><td><strong>エンドツーエンド暗号化</strong></td><td class="yes">エントリーは端末から出ません。あなたのApple IDでiCloud同期</td><td class="yes">Face ID/Touch IDでロック。エンドツーエンド暗号化されたiCloud同期</td></tr>
-          <tr><td><strong>料金</strong></td><td class="yes">書くのは無料、AIは米国で月額$7.99〜</td><td class="yes">無料、iOSに標準搭載</td></tr>
-          <tr><td><strong>アカウント</strong></td><td class="yes">アカウント登録・サインイン不要</td><td class="yes">個別アカウント不要(同期にはあなたのApple IDを使用)</td></tr>
+          <tr><td><strong>内蔵AIインサイト</strong></td><td class="yes" data-label="MirrorNotes"><span>コア機能:デイリープロンプト、ダイジェスト、気分分析、Ask</span></td><td class="no" data-label="Apple Journal"><span>文章の分析なし</span></td></tr>
+          <tr><td><strong>執筆の提案</strong></td><td class="warn" data-label="MirrorNotes"><span>あなた自身の過去のエントリーから生成されるプロンプト</span></td><td class="yes" data-label="Apple Journal"><span>写真、場所、ワークアウト、連絡先からの瞬間を提案</span></td></tr>
+          <tr><td><strong>エントリーへの質問</strong></td><td class="yes" data-label="MirrorNotes"><span>「何にストレスを感じている?」にオンデバイスで回答</span></td><td class="no" data-label="Apple Journal"><span>なし</span></td></tr>
+          <tr><td><strong>気分タイムライン&amp;傾向分析</strong></td><td class="yes" data-label="MirrorNotes"><span>あり、あなたの文章から生成</span></td><td class="no" data-label="Apple Journal"><span>気分分析なし</span></td></tr>
+          <tr><td><strong>ウィークリーダイジェスト/要約</strong></td><td class="yes" data-label="MirrorNotes"><span>毎週日曜日、オンデバイスで</span></td><td class="no" data-label="Apple Journal"><span>なし</span></td></tr>
+          <tr><td><strong>エントリー内の写真・動画・音声</strong></td><td class="no" data-label="MirrorNotes"><span>テキストと音声入力、書くことが中心</span></td><td class="yes" data-label="Apple Journal"><span>優れたメディア対応</span></td></tr>
+          <tr><td><strong>AIの実行場所</strong></td><td class="yes" data-label="MirrorNotes"><span>あなたのiPhone上:対応端末ではApple Foundation Models、それ以外ではGemma 3</span></td><td class="yes" data-label="Apple Journal"><span>オンデバイス提案。対応端末ではApple Intelligenceのライティング機能も</span></td></tr>
+          <tr><td><strong>対応プラットフォーム</strong></td><td class="no" data-label="MirrorNotes"><span>iPhoneのみ</span></td><td class="yes" data-label="Apple Journal"><span>iPhone(Apple製品連携によるiPad/Macサポートあり)</span></td></tr>
+          <tr><td><strong>エンドツーエンド暗号化</strong></td><td class="yes" data-label="MirrorNotes"><span>エントリーは端末から出ません。あなたのApple IDでiCloud同期</span></td><td class="yes" data-label="Apple Journal"><span>Face ID/Touch IDでロック。エンドツーエンド暗号化されたiCloud同期</span></td></tr>
+          <tr><td><strong>料金</strong></td><td class="yes" data-label="MirrorNotes"><span>書くのは無料、AIは米国で月額$7.99〜</span></td><td class="yes" data-label="Apple Journal"><span>無料、iOSに標準搭載</span></td></tr>
+          <tr><td><strong>アカウント</strong></td><td class="yes" data-label="MirrorNotes"><span>アカウント登録・サインイン不要</span></td><td class="yes" data-label="Apple Journal"><span>個別アカウント不要(同期にはあなたのApple IDを使用)</span></td></tr>
         </tbody>
       </table>
     </div>

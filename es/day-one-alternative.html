@@ -81,10 +81,6 @@
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
     nav { position: sticky; top: 0; z-index: 40; height: 60px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--glass); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); border-bottom: 1px solid var(--border); }
-    .nav-back { display: inline-flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 18px; color: var(--text); text-decoration: none; }
-    .nav-back::before { content: ''; width: 24px; height: 24px; border-radius: 6px; background: url('/icon-192.png') center / cover; }
-    .nav-sep { color: var(--text-3); }
-    .nav-title { font-size: 14px; font-weight: 500; color: var(--text-2); }
 
     .page-wrap { max-width: 760px; margin: 0 auto; padding: 56px 20px 96px; }
     .page-header { margin-bottom: 40px; }
@@ -138,20 +134,46 @@
     .footer-nav a:hover { color: var(--text); }
 
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* subpage chrome: the homepage's top bar, comparison tables as cards on phones, tappable footer links. Added by tools/subpage_chrome.py */
+    nav { justify-content: space-between; }
+    .nav-home { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif, ui-serif, 'New York', Georgia, serif); font-weight: 600; font-size: 19px; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .nav-home img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-home:hover { text-decoration: none; }
+    .nav-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 100px; background: var(--accent-btn, #8E3A6E); color: #fff; font-family: var(--sans, -apple-system, BlinkMacSystemFont, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+    .nav-cta:hover { background: var(--accent-btn-hover, #9A4478); text-decoration: none; }
+    .label a { color: inherit; }
+    .nav-cta svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+    @media (max-width: 420px) { .nav-cta { white-space: normal; padding: 8px 14px; } .nav-home { font-size: 17px; } }
+    @media (max-width: 900px) { .data-table th { white-space: normal; } }
+    @media (max-width: 600px) {
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: auto; }
+      .data-table { overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; }
+      .data-table thead { display: none; }
+      .data-table tr { margin-bottom: 10px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-card, none); }
+      .data-table td, .data-table tr:last-child td { padding: 0; border: 0; }
+      .data-table td:first-child { font-size: 15px; font-weight: 600; color: var(--text); }
+      .data-table td[data-label] { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; margin-top: 8px; font-size: 14px; }
+      .data-table td[data-label]::before { content: attr(data-label); padding-top: 1px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+      .page-footer { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+      .footer-nav { flex-direction: column; gap: 0; }
+      .footer-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); }
+      .footer-nav a::after { content: "›"; font-size: 18px; color: var(--text-3); }
+    }
+    /* end subpage chrome */
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="index.html" class="nav-back">← MirrorNotes</a>
-    <span class="nav-sep">/</span>
-    <span class="nav-title">Alternativa a Day One</span>
+  <nav aria-label="Main">
+    <a href="index.html" class="nav-home"><img src="/icon-192.png" alt="" width="28" height="28">MirrorNotes</a>
+    <a class="nav-cta" href="https://apps.apple.com/app/id6769007201"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.5c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.8zM14 5.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>Descargar la app</a>
   </nav>
 
   <main class="page-wrap">
 
     <div class="page-header">
-      <div class="label">Comparativa</div>
+      <div class="label">Comparativa · Alternativa a Day One</div>
       <h1>Una alternativa a Day One construida alrededor de la IA</h1>
       <p>Day One es la app de diario más pulida en iOS: una década de refinamiento, gran soporte multimedia, sincronización multiplataforma. Lo que no tiene es una base de IA. MirrorNotes sí: preguntas diarias personalizadas, análisis del estado de ánimo, resúmenes semanales y un diario al que puedes hacerle preguntas, todo funcionando en tu iPhone, nunca en la nube, y gratis para empezar: escribir es gratis para siempre, y las funciones de IA tienen una prueba gratuita de 7 días para nuevos suscriptores.</p>
     </div>
@@ -173,16 +195,16 @@
           <tr><th>Función</th><th>MirrorNotes</th><th>Day One</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>IA integrada</strong></td><td class="yes">Función principal: preguntas diarias, resúmenes, análisis del estado de ánimo, Pregunta</td><td class="no">Limitada; las funciones de inteligencia dependen de la nube o servicios de Apple</td></tr>
-          <tr><td><strong>Dónde se ejecuta la IA</strong></td><td class="yes">En tu iPhone (Foundation Models de Apple o Gemma 3), nunca en Private Cloud Compute de Apple</td><td class="warn">Asistida por la nube donde está presente</td></tr>
-          <tr><td><strong>Preguntar sobre tus entradas</strong></td><td class="yes">"¿Qué me estresa?" respondido en el dispositivo</td><td class="no">No</td></tr>
-          <tr><td><strong>Línea de estado de ánimo y alertas</strong></td><td class="yes">Sí</td><td class="no">Sin análisis de estado de ánimo</td></tr>
-          <tr><td><strong>Fotos, video y audio en las entradas</strong></td><td class="no">Texto y voz a texto, centrado en la escritura</td><td class="yes">Excelente soporte multimedia</td></tr>
-          <tr><td><strong>Plataformas</strong></td><td class="no">Solo iPhone</td><td class="yes">iOS, Mac, Android, web</td></tr>
-          <tr><td><strong>Cifrado de extremo a extremo</strong></td><td class="yes">Las entradas nunca salen del dispositivo; sincronización con tu propio Apple ID</td><td class="yes">Cifrado E2E disponible</td></tr>
-          <tr><td><strong>Nivel gratuito</strong></td><td class="yes">Escritura, historial, búsqueda y copia de seguridad en iCloud gratis para siempre; funciones de IA en Core desde $7.99/mes (EE. UU.), prueba gratuita de 7 días</td><td>Un diario, un dispositivo, fotos limitadas</td></tr>
-          <tr><td><strong>Precio</strong></td><td class="yes">Escritura gratis; IA desde $7.99/mes (EE. UU.)</td><td>Premium ~$34.99/año</td></tr>
-          <tr><td><strong>Cuenta requerida</strong></td><td class="yes">Sin cuenta, sin inicio de sesión</td><td>Cuenta para sincronizar</td></tr>
+          <tr><td><strong>IA integrada</strong></td><td class="yes" data-label="MirrorNotes"><span>Función principal: preguntas diarias, resúmenes, análisis del estado de ánimo, Pregunta</span></td><td class="no" data-label="Day One"><span>Limitada; las funciones de inteligencia dependen de la nube o servicios de Apple</span></td></tr>
+          <tr><td><strong>Dónde se ejecuta la IA</strong></td><td class="yes" data-label="MirrorNotes"><span>En tu iPhone (Foundation Models de Apple o Gemma 3), nunca en Private Cloud Compute de Apple</span></td><td class="warn" data-label="Day One"><span>Asistida por la nube donde está presente</span></td></tr>
+          <tr><td><strong>Preguntar sobre tus entradas</strong></td><td class="yes" data-label="MirrorNotes"><span>"¿Qué me estresa?" respondido en el dispositivo</span></td><td class="no" data-label="Day One"><span>No</span></td></tr>
+          <tr><td><strong>Línea de estado de ánimo y alertas</strong></td><td class="yes" data-label="MirrorNotes"><span>Sí</span></td><td class="no" data-label="Day One"><span>Sin análisis de estado de ánimo</span></td></tr>
+          <tr><td><strong>Fotos, video y audio en las entradas</strong></td><td class="no" data-label="MirrorNotes"><span>Texto y voz a texto, centrado en la escritura</span></td><td class="yes" data-label="Day One"><span>Excelente soporte multimedia</span></td></tr>
+          <tr><td><strong>Plataformas</strong></td><td class="no" data-label="MirrorNotes"><span>Solo iPhone</span></td><td class="yes" data-label="Day One"><span>iOS, Mac, Android, web</span></td></tr>
+          <tr><td><strong>Cifrado de extremo a extremo</strong></td><td class="yes" data-label="MirrorNotes"><span>Las entradas nunca salen del dispositivo; sincronización con tu propio Apple ID</span></td><td class="yes" data-label="Day One"><span>Cifrado E2E disponible</span></td></tr>
+          <tr><td><strong>Nivel gratuito</strong></td><td class="yes" data-label="MirrorNotes"><span>Escritura, historial, búsqueda y copia de seguridad en iCloud gratis para siempre; funciones de IA en Core desde $7.99/mes (EE. UU.), prueba gratuita de 7 días</span></td><td data-label="Day One"><span>Un diario, un dispositivo, fotos limitadas</span></td></tr>
+          <tr><td><strong>Precio</strong></td><td class="yes" data-label="MirrorNotes"><span>Escritura gratis; IA desde $7.99/mes (EE. UU.)</span></td><td data-label="Day One"><span>Premium ~$34.99/año</span></td></tr>
+          <tr><td><strong>Cuenta requerida</strong></td><td class="yes" data-label="MirrorNotes"><span>Sin cuenta, sin inicio de sesión</span></td><td data-label="Day One"><span>Cuenta para sincronizar</span></td></tr>
         </tbody>
       </table>
     </div>

@@ -13,7 +13,8 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 WEB = HERE.parent
-CSS = (HERE / "altpage.css").read_text()
+# the subpage chrome block (tools/subpage_chrome.py) rides along, so re-applying the stylesheet keeps it
+CSS = (HERE / "altpage.css").read_text().rstrip("\n") + "\n\n" + (HERE / "subpage-chrome.css").read_text()
 CJK_SERIF = {
     "ja": "ui-serif, 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'New York', Georgia, serif",
     "ko": "ui-serif, 'Apple SD Gothic Neo', 'Noto Serif KR', 'New York', Georgia, serif",
