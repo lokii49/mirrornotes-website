@@ -157,10 +157,10 @@
   "tryAgain": "Erneut versuchen",
   "head": {
    "lang": "de",
-   "title": "MirrorNotes: Kostenlose private KI-Tagebuch-App fürs iPhone",
-   "description": "MirrorNotes: KI-Journaling, das komplett auf deinem iPhone läuft. Deine Worte verlassen dein Gerät nie. On-Device Gemma 3, tägliche Impulse, Stimmungstracking. Kostenlos.",
+   "title": "MirrorNotes: Privates KI-Tagebuch fürs iPhone, Schreiben kostenlos",
+   "description": "MirrorNotes: KI-Journaling, das komplett auf deinem iPhone läuft. Deine Worte verlassen dein Gerät nie. On-Device-KI (Apple Foundation Models oder Gemma 3), tägliche Impulse, Stimmungstracking. Schreiben ist kostenlos.",
    "ogTitle": "MirrorNotes: Privates KI-Tagebuch",
-   "ogDesc": "KI-gestütztes Journaling, das komplett auf deinem iPhone läuft. Deine Worte verlassen dein Gerät nie. Kostenlos.",
+   "ogDesc": "KI-gestütztes Journaling, das komplett auf deinem iPhone läuft. Deine Worte verlassen dein Gerät nie. Schreiben ist kostenlos.",
    "twTitle": "MirrorNotes: Privates KI-Tagebuch",
    "twDesc": "KI-gestütztes Journaling, das komplett auf deinem iPhone läuft. Deine Worte verlassen dein Gerät nie."
   },
@@ -293,10 +293,10 @@
   "tryAgain": "Intentar de nuevo",
   "head": {
    "lang": "es",
-   "title": "MirrorNotes: Diario privado con IA gratis para iPhone",
-   "description": "MirrorNotes: diario con IA que funciona por completo en tu iPhone. Tus palabras nunca salen de tu dispositivo. Gemma 3 en el dispositivo, preguntas diarias, seguimiento del estado de ánimo. Gratis.",
+   "title": "MirrorNotes: Diario privado con IA para iPhone, gratis para escribir",
+   "description": "MirrorNotes: diario con IA que funciona por completo en tu iPhone. Tus palabras nunca salen de tu dispositivo. IA en el dispositivo (Apple Foundation Models o Gemma 3), preguntas diarias, seguimiento del estado de ánimo. Escribir es gratis.",
    "ogTitle": "MirrorNotes: Diario privado con IA",
-   "ogDesc": "Diario con IA que funciona por completo en tu iPhone. Tus palabras nunca salen de tu dispositivo. Gratis.",
+   "ogDesc": "Diario con IA que funciona por completo en tu iPhone. Tus palabras nunca salen de tu dispositivo. Escribir es gratis.",
    "twTitle": "MirrorNotes: Diario privado con IA",
    "twDesc": "Diario con IA que funciona por completo en tu iPhone. Tus palabras nunca salen de tu dispositivo."
   },
@@ -429,10 +429,10 @@
   "tryAgain": "Réessayer",
   "head": {
    "lang": "fr",
-   "title": "MirrorNotes : journal IA privé et gratuit pour iPhone",
-   "description": "MirrorNotes : le journal IA qui fonctionne entièrement sur votre iPhone. Vos mots ne quittent jamais votre appareil. Gemma 3 sur l'appareil, prompts quotidiens, suivi de l'humeur. Gratuit.",
+   "title": "MirrorNotes : journal IA privé pour iPhone, gratuit pour écrire",
+   "description": "MirrorNotes : le journal IA qui fonctionne entièrement sur votre iPhone. Vos mots ne quittent jamais votre appareil. IA sur l'appareil (Apple Foundation Models ou Gemma 3), prompts quotidiens, suivi de l'humeur. Écrire est gratuit.",
    "ogTitle": "MirrorNotes : journal IA privé",
-   "ogDesc": "Journal propulsé par l'IA qui fonctionne entièrement sur votre iPhone. Vos mots ne quittent jamais votre appareil. Gratuit.",
+   "ogDesc": "Journal propulsé par l'IA qui fonctionne entièrement sur votre iPhone. Vos mots ne quittent jamais votre appareil. Écrire est gratuit.",
    "twTitle": "MirrorNotes : journal IA privé",
    "twDesc": "Journal propulsé par l'IA qui fonctionne entièrement sur votre iPhone. Vos mots ne quittent jamais votre appareil."
   },
@@ -565,10 +565,10 @@
   "tryAgain": "Riprova",
   "head": {
    "lang": "it",
-   "title": "MirrorNotes: Diario IA Privato e Gratuito per iPhone",
-   "description": "MirrorNotes: il diario con IA che gira interamente sul tuo iPhone. Le tue parole non lasciano mai il dispositivo. Gemma 3 on-device, spunti quotidiani, monitoraggio dell'umore. Gratis.",
+   "title": "MirrorNotes: Diario IA Privato per iPhone, Scrivere è Gratis",
+   "description": "MirrorNotes: il diario con IA che gira interamente sul tuo iPhone. Le tue parole non lasciano mai il dispositivo. IA on-device (Apple Foundation Models o Gemma 3), spunti quotidiani, monitoraggio dell'umore. Scrivere è gratis.",
    "ogTitle": "MirrorNotes: Diario Privato con IA",
-   "ogDesc": "Un diario con IA che gira interamente sul tuo iPhone. Le tue parole non lasciano mai il dispositivo. Gratis.",
+   "ogDesc": "Un diario con IA che gira interamente sul tuo iPhone. Le tue parole non lasciano mai il dispositivo. Scrivere è gratis.",
    "twTitle": "MirrorNotes: Diario Privato con IA",
    "twDesc": "Un diario con intelligenza artificiale che gira interamente sul tuo iPhone. Le tue parole non lasciano mai il dispositivo."
   },
@@ -700,10 +700,10 @@
   "tryAgain": "Tentar novamente",
   "head": {
    "lang": "pt-BR",
-   "title": "MirrorNotes: Diário com IA Privado e Gratuito para iPhone",
-   "description": "MirrorNotes: diário com IA que roda inteiramente no seu iPhone. Suas palavras nunca saem do aparelho. Gemma 3 no dispositivo, prompts diários, registro de humor. Grátis.",
+   "title": "MirrorNotes: Diário com IA Privado para iPhone, Grátis para Escrever",
+   "description": "MirrorNotes: diário com IA que roda inteiramente no seu iPhone. Suas palavras nunca saem do aparelho. IA no dispositivo (Apple Foundation Models ou Gemma 3), prompts diários, registro de humor. Escrever é grátis.",
    "ogTitle": "MirrorNotes: Diário com IA Privado",
-   "ogDesc": "Diário com IA que roda inteiramente no seu iPhone. Suas palavras nunca saem do aparelho. Grátis.",
+   "ogDesc": "Diário com IA que roda inteiramente no seu iPhone. Suas palavras nunca saem do aparelho. Escrever é grátis.",
    "twTitle": "MirrorNotes: Diário com IA Privado",
    "twDesc": "Diário com IA que roda inteiramente no seu iPhone. Suas palavras nunca saem do aparelho."
   },
@@ -835,10 +835,10 @@
   "tryAgain": "再試行",
   "head": {
    "lang": "ja",
-   "title": "MirrorNotes:iPhone向け無料プライベートAI日記アプリ",
-   "description": "MirrorNotesは、あなたのiPhoneの中だけで完結するAI日記アプリです。書いた言葉が端末の外に出ることはありません。オンデバイスのGemma 3、毎日のプロンプト、気分トラッキング。無料。",
+   "title": "MirrorNotes:iPhone向けプライベートAI日記アプリ(書くのは無料)",
+   "description": "MirrorNotesは、あなたのiPhoneの中だけで完結するAI日記アプリです。書いた言葉が端末の外に出ることはありません。オンデバイスAI(Apple Foundation ModelsまたはGemma 3)、毎日のプロンプト、気分トラッキング。書くのは無料。",
    "ogTitle": "MirrorNotes:プライベートAI日記",
-   "ogDesc": "あなたのiPhoneの中だけで完結するAI日記アプリ。書いた言葉が端末の外に出ることはありません。無料。",
+   "ogDesc": "あなたのiPhoneの中だけで完結するAI日記アプリ。書いた言葉が端末の外に出ることはありません。書くのは無料。",
    "twTitle": "MirrorNotes:プライベートAI日記",
    "twDesc": "あなたのiPhoneの中だけで完結するAI日記アプリ。書いた言葉が端末の外に出ることはありません。"
   },
@@ -970,10 +970,10 @@
   "tryAgain": "다시 시도",
   "head": {
    "lang": "ko",
-   "title": "MirrorNotes: 아이폰을 위한 무료 프라이빗 AI 저널링",
-   "description": "MirrorNotes: 아이폰에서 완전히 실행되는 AI 저널링 앱. 당신의 글은 기기 밖으로 나가지 않습니다. 온디바이스 Gemma 3, 매일의 질문, 감정 기록. 무료.",
+   "title": "MirrorNotes: 아이폰을 위한 프라이빗 AI 저널링 (쓰기는 무료)",
+   "description": "MirrorNotes: 아이폰에서 완전히 실행되는 AI 저널링 앱. 당신의 글은 기기 밖으로 나가지 않습니다. 온디바이스 AI(Apple Foundation Models 또는 Gemma 3), 매일의 질문, 감정 기록. 쓰기는 무료.",
    "ogTitle": "MirrorNotes: 프라이빗 AI 저널링",
-   "ogDesc": "아이폰에서 완전히 실행되는 AI 저널링. 당신의 글은 기기 밖으로 나가지 않습니다. 무료.",
+   "ogDesc": "아이폰에서 완전히 실행되는 AI 저널링. 당신의 글은 기기 밖으로 나가지 않습니다. 쓰기는 무료.",
    "twTitle": "MirrorNotes: 프라이빗 AI 저널링",
    "twDesc": "아이폰에서 완전히 실행되는 AI 저널링. 당신의 글은 기기 밖으로 나가지 않습니다."
   },
@@ -1105,10 +1105,10 @@
   "tryAgain": "Повторить",
   "head": {
    "lang": "ru",
-   "title": "MirrorNotes: бесплатный приватный ИИ-дневник для iPhone",
-   "description": "MirrorNotes: ИИ-дневник, который работает полностью на вашем iPhone. Ваши слова никогда не покидают устройство. Gemma 3 на устройстве, ежедневные подсказки, отслеживание настроения. Бесплатно.",
+   "title": "MirrorNotes: приватный ИИ-дневник для iPhone, писать бесплатно",
+   "description": "MirrorNotes: ИИ-дневник, который работает полностью на вашем iPhone. Ваши слова никогда не покидают устройство. ИИ на устройстве (Apple Foundation Models или Gemma 3), ежедневные подсказки, отслеживание настроения. Писать — бесплатно.",
    "ogTitle": "MirrorNotes: приватный ИИ-дневник",
-   "ogDesc": "Дневник с ИИ, который работает полностью на вашем iPhone. Ваши слова никогда не покидают устройство. Бесплатно.",
+   "ogDesc": "Дневник с ИИ, который работает полностью на вашем iPhone. Ваши слова никогда не покидают устройство. Писать — бесплатно.",
    "twTitle": "MirrorNotes: приватный ИИ-дневник",
    "twDesc": "Дневник с ИИ, который работает полностью на вашем iPhone. Ваши слова никогда не покидают устройство."
   },
@@ -1240,8 +1240,8 @@
   "tryAgain": "重试",
   "head": {
    "lang": "zh-Hans",
-   "title": "MirrorNotes：iPhone 免费私密 AI 日记应用",
-   "description": "MirrorNotes：完全在你的 iPhone 上运行的 AI 日记应用。你的文字永远不会离开设备。设备端 Gemma 3、每日提示、情绪追踪。写日记免费。",
+   "title": "MirrorNotes：iPhone 私密 AI 日记应用，写日记免费",
+   "description": "MirrorNotes：完全在你的 iPhone 上运行的 AI 日记应用。你的文字永远不会离开设备。设备端 AI（Apple Foundation Models 或 Gemma 3）、每日提示、情绪追踪。写日记免费。",
    "ogTitle": "MirrorNotes：私密 AI 日记",
    "ogDesc": "由 AI 驱动、完全在你的 iPhone 上运行的日记应用。你的文字永远不会离开设备。写日记免费。",
    "twTitle": "MirrorNotes：私密 AI 日记",
