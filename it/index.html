@@ -443,14 +443,14 @@
     #privacy .plain-list b { color: #fff; font-size: 17px; } #privacy .plain-list p { color: rgba(255,255,255,.78); font-size: 15px; }
     /* journey timeline */
     .steps { position: relative; }
-    .steps::before { content: ''; position: absolute; left: 31px; right: calc((100% - 48px) / 4 - 31px); top: 31px; height: 2px; background: linear-gradient(90deg, var(--surface3), var(--accent)); z-index: 0; }
+    .steps::before { content: ''; position: absolute; left: 33px; right: calc((100% - 48px) / 4 - 33px); top: 33px; height: 2px; background: linear-gradient(90deg, var(--surface3), var(--accent)); z-index: 0; }
     .step { position: relative; z-index: 1; grid-template-columns: 1fr; gap: 16px; align-content: start; }
-    .step .day { width: 62px; height: 62px; border-radius: 50%; background: var(--surface3); color: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
-    .step .day span { opacity: 1; }
+    .step .day { width: 66px; height: 66px; border-radius: 50%; background: var(--surface3); color: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
+    .step .day span { opacity: 1; font-size: 9px; letter-spacing: .02em; }
     .step .day.lit { background: var(--accent-btn); color: #fff; }
     .step .day.full { background: #4E1B3C; color: #fff; }
     .step h3 { font-size: 18px; } .step p { font-size: 15px; line-height: 1.5; }
-    @media (max-width: 900px) { .steps::before { display: none; } .step { grid-template-columns: 62px 1fr; } }
+    @media (max-width: 900px) { .steps::before { display: none; } .step { grid-template-columns: 66px 1fr; } }
     /* final CTA card */
     #final .cta-card { position: relative; overflow: hidden; border-radius: 32px; padding: 64px 28px 60px; background: linear-gradient(150deg, #4E1B3C 0%, #6E2A55 55%, #9A4478 100%); color: #fff; box-shadow: 0 30px 60px -30px rgba(78,27,60,.6); }
     #final .cta-card::after { content: ''; position: absolute; width: 420px; height: 420px; right: -120px; top: -180px; border-radius: 50%; background: rgba(255,255,255,.06); pointer-events: none; }
@@ -631,15 +631,15 @@
 <section id="journey">
   <div class="wrap">
     <div class="intro">
-      <div class="kicker">La tua prima settimana</div>
+      <div class="kicker">Le tue prime voci</div>
       <h2>Un'IA che si guadagna la fiducia prima di parlare.</h2>
-      <p class="lede">Aspettiamo che MirrorNotes abbia letto abbastanza di te prima di mostrare spunti. Niente ipotesi deboli il primo giorno.</p>
+      <p class="lede">MirrorNotes aspetta di avere tre voci vere da leggere prima di dire qualcosa. Niente ipotesi deboli da un diario vuoto.</p>
     </div>
     <div class="steps" data-reveal>
-      <div class="step reveal" style="--i:0"><div class="day"><b>0</b><span>GIORNO</span></div><div><h3>Orientarsi</h3><p>Tre domande veloci. Scrivi la tua prima voce. Niente account, niente email, niente accesso.</p></div></div>
-      <div class="step reveal" style="--i:2"><div class="day"><b>1–3</b><span>GIORNI</span></div><div><h3>Mirror sta imparando</h3><p>Scrivi liberamente. Ancora niente IA: ci serve un segnale prima di offrire spunti. Vedi una barra di avanzamento discreta invece di ipotesi sbagliate.</p></div></div>
-      <div class="step reveal" style="--i:4"><div class="day lit"><b>4</b><span>GIORNO</span></div><div><h3>Prima riflessione</h3><p>Quando c'è abbastanza scrittura vera, compare la tua prima riflessione, citando ciò che hai davvero scritto. La prima è gratis.</p></div></div>
-      <div class="step reveal" style="--i:6"><div class="day full"><b>2+</b><span>SETTIMANA</span></div><div><h3>Esperienza completa</h3><p>Riflessioni quotidiane, domande, riepilogo settimanale, linea dell'umore. L'IA si affina man mano che il tuo archivio cresce.</p></div></div>
+      <div class="step reveal" style="--i:0"><div class="day"><b>1</b><span>VOCE</span></div><div><h3>Orientarsi</h3><p>Tre domande veloci. Scrivi la tua prima voce. Niente account, niente email, niente accesso.</p></div></div>
+      <div class="step reveal" style="--i:2"><div class="day"><b>2</b><span>VOCI</span></div><div><h3>Mirror sta imparando</h3><p>Scrivi liberamente, nei giorni che preferisci. Ancora niente IA: un piccolo contatore mostra quante voci mancano, invece di ipotesi sbagliate.</p></div></div>
+      <div class="step reveal" style="--i:4"><div class="day lit"><b>3</b><span>VOCI</span></div><div><h3>Prima riflessione</h3><p>Dopo la tua terza voce, in qualunque giorno, compare la tua prima riflessione, citando ciò che hai davvero scritto. La prima è gratis.</p></div></div>
+      <div class="step reveal" style="--i:6"><div class="day full"><b>7+</b><span>VOCI</span></div><div><h3>Esperienza completa</h3><p>Riflessioni quotidiane, riepilogo settimanale, linea dell'umore e domande dalle 7 voci. L'IA si affina man mano che il tuo archivio cresce.</p></div></div>
     </div>
   </div>
 </section>

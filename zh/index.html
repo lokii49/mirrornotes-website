@@ -443,14 +443,14 @@
     #privacy .plain-list b { color: #fff; font-size: 17px; } #privacy .plain-list p { color: rgba(255,255,255,.78); font-size: 15px; }
     /* journey timeline */
     .steps { position: relative; }
-    .steps::before { content: ''; position: absolute; left: 31px; right: calc((100% - 48px) / 4 - 31px); top: 31px; height: 2px; background: linear-gradient(90deg, var(--surface3), var(--accent)); z-index: 0; }
+    .steps::before { content: ''; position: absolute; left: 33px; right: calc((100% - 48px) / 4 - 33px); top: 33px; height: 2px; background: linear-gradient(90deg, var(--surface3), var(--accent)); z-index: 0; }
     .step { position: relative; z-index: 1; grid-template-columns: 1fr; gap: 16px; align-content: start; }
-    .step .day { width: 62px; height: 62px; border-radius: 50%; background: var(--surface3); color: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
-    .step .day span { opacity: 1; }
+    .step .day { width: 66px; height: 66px; border-radius: 50%; background: var(--surface3); color: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
+    .step .day span { opacity: 1; font-size: 9px; letter-spacing: .02em; }
     .step .day.lit { background: var(--accent-btn); color: #fff; }
     .step .day.full { background: #4E1B3C; color: #fff; }
     .step h3 { font-size: 18px; } .step p { font-size: 15px; line-height: 1.5; }
-    @media (max-width: 900px) { .steps::before { display: none; } .step { grid-template-columns: 62px 1fr; } }
+    @media (max-width: 900px) { .steps::before { display: none; } .step { grid-template-columns: 66px 1fr; } }
     /* final CTA card */
     #final .cta-card { position: relative; overflow: hidden; border-radius: 32px; padding: 64px 28px 60px; background: linear-gradient(150deg, #4E1B3C 0%, #6E2A55 55%, #9A4478 100%); color: #fff; box-shadow: 0 30px 60px -30px rgba(78,27,60,.6); }
     #final .cta-card::after { content: ''; position: absolute; width: 420px; height: 420px; right: -120px; top: -180px; border-radius: 50%; background: rgba(255,255,255,.06); pointer-events: none; }
@@ -631,15 +631,15 @@
 <section id="journey">
   <div class="wrap">
     <div class="intro">
-      <div class="kicker">你的第一周</div>
+      <div class="kicker">最初的几篇</div>
       <h2>先赢得信任，再开口的 AI。</h2>
-      <p class="lede">在 MirrorNotes 读够你的文字之前，它不会给出任何洞察。第一天不会有敷衍的猜测。</p>
+      <p class="lede">在读到三篇真实的日记之前，MirrorNotes 什么都不说。不会对着空白日记乱猜。</p>
     </div>
     <div class="steps" data-reveal>
-      <div class="step reveal" style="--i:0"><div class="day"><b>0</b><span>第 0 天</span></div><div><h3>熟悉一下</h3><p>三个简短的问题。写下第一篇日记。没有账号、没有邮箱、没有登录。</p></div></div>
-      <div class="step reveal" style="--i:2"><div class="day"><b>1–3</b><span>第 1–3 天</span></div><div><h3>Mirror 正在学习</h3><p>自由地写。此时还没有 AI：在给出洞察之前，我们需要足够的线索。你看到的是一条安静的进度条，而不是糟糕的猜测。</p></div></div>
-      <div class="step reveal" style="--i:4"><div class="day lit"><b>4</b><span>第 4 天</span></div><div><h3>第一次回看</h3><p>写得足够多之后，第一次回看就会出现，引用的是你真正写下的话。第一次免费。</p></div></div>
-      <div class="step reveal" style="--i:6"><div class="day full"><b>2+</b><span>第 2 周起</span></div><div><h3>完整体验</h3><p>每日回看、提问、每周摘要、心情曲线。随着记录增多，AI 也越来越敏锐。</p></div></div>
+      <div class="step reveal" style="--i:0"><div class="day"><b>1</b><span>篇</span></div><div><h3>熟悉一下</h3><p>三个简短的问题。写下第一篇日记。没有账号、没有邮箱、没有登录。</p></div></div>
+      <div class="step reveal" style="--i:2"><div class="day"><b>2</b><span>篇</span></div><div><h3>Mirror 正在学习</h3><p>想哪天写就哪天写，自由地写。此时还没有 AI：你看到的是一个小计数，告诉你还差几篇，而不是糟糕的猜测。</p></div></div>
+      <div class="step reveal" style="--i:4"><div class="day lit"><b>3</b><span>篇</span></div><div><h3>第一次回看</h3><p>写完第三篇之后，不论哪一天，第一次回看就会出现，引用的是你真正写下的话。第一次免费。</p></div></div>
+      <div class="step reveal" style="--i:6"><div class="day full"><b>7+</b><span>篇</span></div><div><h3>完整体验</h3><p>每日回看、每周摘要、心情曲线，写满 7 篇后还能提问。随着记录增多，AI 也越来越敏锐。</p></div></div>
     </div>
   </div>
 </section>

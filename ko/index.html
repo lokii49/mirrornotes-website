@@ -443,14 +443,14 @@
     #privacy .plain-list b { color: #fff; font-size: 17px; } #privacy .plain-list p { color: rgba(255,255,255,.78); font-size: 15px; }
     /* journey timeline */
     .steps { position: relative; }
-    .steps::before { content: ''; position: absolute; left: 31px; right: calc((100% - 48px) / 4 - 31px); top: 31px; height: 2px; background: linear-gradient(90deg, var(--surface3), var(--accent)); z-index: 0; }
+    .steps::before { content: ''; position: absolute; left: 33px; right: calc((100% - 48px) / 4 - 33px); top: 33px; height: 2px; background: linear-gradient(90deg, var(--surface3), var(--accent)); z-index: 0; }
     .step { position: relative; z-index: 1; grid-template-columns: 1fr; gap: 16px; align-content: start; }
-    .step .day { width: 62px; height: 62px; border-radius: 50%; background: var(--surface3); color: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
-    .step .day span { opacity: 1; }
+    .step .day { width: 66px; height: 66px; border-radius: 50%; background: var(--surface3); color: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
+    .step .day span { opacity: 1; font-size: 9px; letter-spacing: .02em; }
     .step .day.lit { background: var(--accent-btn); color: #fff; }
     .step .day.full { background: #4E1B3C; color: #fff; }
     .step h3 { font-size: 18px; } .step p { font-size: 15px; line-height: 1.5; }
-    @media (max-width: 900px) { .steps::before { display: none; } .step { grid-template-columns: 62px 1fr; } }
+    @media (max-width: 900px) { .steps::before { display: none; } .step { grid-template-columns: 66px 1fr; } }
     /* final CTA card */
     #final .cta-card { position: relative; overflow: hidden; border-radius: 32px; padding: 64px 28px 60px; background: linear-gradient(150deg, #4E1B3C 0%, #6E2A55 55%, #9A4478 100%); color: #fff; box-shadow: 0 30px 60px -30px rgba(78,27,60,.6); }
     #final .cta-card::after { content: ''; position: absolute; width: 420px; height: 420px; right: -120px; top: -180px; border-radius: 50%; background: rgba(255,255,255,.06); pointer-events: none; }
@@ -631,15 +631,15 @@
 <section id="journey">
   <div class="wrap">
     <div class="intro">
-      <div class="kicker">첫 일주일</div>
+      <div class="kicker">처음 쓰는 몇 편</div>
       <h2>말하기 전에 신뢰부터 얻는 AI.</h2>
-      <p class="lede">MirrorNotes가 당신의 글을 충분히 읽기 전에는 인사이트를 내놓지 않습니다. 첫날의 어설픈 추측은 없습니다.</p>
+      <p class="lede">MirrorNotes는 읽을 일기가 세 편 쌓이기 전에는 아무 말도 하지 않습니다. 빈 일기장에서 나온 어설픈 추측은 없습니다.</p>
     </div>
     <div class="steps" data-reveal>
-      <div class="step reveal" style="--i:0"><div class="day"><b>0</b><span>일차</span></div><div><h3>시작하기</h3><p>짧은 질문 세 개. 첫 일기를 씁니다. 계정도, 이메일도, 로그인도 없습니다.</p></div></div>
-      <div class="step reveal" style="--i:2"><div class="day"><b>1–3</b><span>일차</span></div><div><h3>Mirror가 배우는 중</h3><p>자유롭게 쓰세요. 아직 AI는 없습니다. 인사이트를 내놓기 전에 단서가 필요하니까요. 엉뚱한 추측 대신 조용한 진행 막대가 보입니다.</p></div></div>
-      <div class="step reveal" style="--i:4"><div class="day lit"><b>4</b><span>일차</span></div><div><h3>첫 돌아봄</h3><p>충분히 쓰고 나면, 실제로 쓴 글을 인용한 첫 돌아봄이 나타납니다. 첫 번째는 무료입니다.</p></div></div>
-      <div class="step reveal" style="--i:6"><div class="day full"><b>2+</b><span>주차</span></div><div><h3>전체 경험</h3><p>매일의 돌아봄, 질문, 주간 요약, 기분 그래프. 기록이 쌓일수록 AI는 더 날카로워집니다.</p></div></div>
+      <div class="step reveal" style="--i:0"><div class="day"><b>1</b><span>편</span></div><div><h3>시작하기</h3><p>짧은 질문 세 개. 첫 일기를 씁니다. 계정도, 이메일도, 로그인도 없습니다.</p></div></div>
+      <div class="step reveal" style="--i:2"><div class="day"><b>2</b><span>편</span></div><div><h3>Mirror가 배우는 중</h3><p>원하는 날에 자유롭게 쓰세요. 아직 AI는 없습니다. 엉뚱한 추측 대신 몇 편 남았는지 알려 주는 작은 카운터가 보입니다.</p></div></div>
+      <div class="step reveal" style="--i:4"><div class="day lit"><b>3</b><span>편</span></div><div><h3>첫 돌아봄</h3><p>세 번째 일기를 쓰고 나면, 며칠째든 실제로 쓴 글을 인용한 첫 돌아봄이 나타납니다. 첫 번째는 무료입니다.</p></div></div>
+      <div class="step reveal" style="--i:6"><div class="day full"><b>7+</b><span>편</span></div><div><h3>전체 경험</h3><p>매일의 돌아봄, 주간 요약, 기분 그래프, 그리고 일기 7편부터는 질문까지. 기록이 쌓일수록 AI는 더 날카로워집니다.</p></div></div>
     </div>
   </div>
 </section>

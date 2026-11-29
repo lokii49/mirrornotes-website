@@ -443,14 +443,14 @@
     #privacy .plain-list b { color: #fff; font-size: 17px; } #privacy .plain-list p { color: rgba(255,255,255,.78); font-size: 15px; }
     /* journey timeline */
     .steps { position: relative; }
-    .steps::before { content: ''; position: absolute; left: 31px; right: calc((100% - 48px) / 4 - 31px); top: 31px; height: 2px; background: linear-gradient(90deg, var(--surface3), var(--accent)); z-index: 0; }
+    .steps::before { content: ''; position: absolute; left: 33px; right: calc((100% - 48px) / 4 - 33px); top: 33px; height: 2px; background: linear-gradient(90deg, var(--surface3), var(--accent)); z-index: 0; }
     .step { position: relative; z-index: 1; grid-template-columns: 1fr; gap: 16px; align-content: start; }
-    .step .day { width: 62px; height: 62px; border-radius: 50%; background: var(--surface3); color: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
-    .step .day span { opacity: 1; }
+    .step .day { width: 66px; height: 66px; border-radius: 50%; background: var(--surface3); color: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
+    .step .day span { opacity: 1; font-size: 9px; letter-spacing: .02em; }
     .step .day.lit { background: var(--accent-btn); color: #fff; }
     .step .day.full { background: #4E1B3C; color: #fff; }
     .step h3 { font-size: 18px; } .step p { font-size: 15px; line-height: 1.5; }
-    @media (max-width: 900px) { .steps::before { display: none; } .step { grid-template-columns: 62px 1fr; } }
+    @media (max-width: 900px) { .steps::before { display: none; } .step { grid-template-columns: 66px 1fr; } }
     /* final CTA card */
     #final .cta-card { position: relative; overflow: hidden; border-radius: 32px; padding: 64px 28px 60px; background: linear-gradient(150deg, #4E1B3C 0%, #6E2A55 55%, #9A4478 100%); color: #fff; box-shadow: 0 30px 60px -30px rgba(78,27,60,.6); }
     #final .cta-card::after { content: ''; position: absolute; width: 420px; height: 420px; right: -120px; top: -180px; border-radius: 50%; background: rgba(255,255,255,.06); pointer-events: none; }
@@ -631,15 +631,15 @@
 <section id="journey">
   <div class="wrap">
     <div class="intro">
-      <div class="kicker">Ваша первая неделя</div>
+      <div class="kicker">Ваши первые записи</div>
       <h2>ИИ, который заслуживает доверие, прежде чем заговорить.</h2>
-      <p class="lede">Мы ждём, пока MirrorNotes прочитает достаточно ваших записей, прежде чем показывать выводы. Никаких слабых догадок в первый день.</p>
+      <p class="lede">MirrorNotes молчит, пока не прочитает три настоящие записи. Никаких слабых догадок по пустому дневнику.</p>
     </div>
     <div class="steps" data-reveal>
-      <div class="step reveal" style="--i:0"><div class="day"><b>0</b><span>ДЕНЬ</span></div><div><h3>Освоиться</h3><p>Три коротких вопроса. Напишите первую запись. Без аккаунта, без почты, без входа.</p></div></div>
-      <div class="step reveal" style="--i:2"><div class="day"><b>1–3</b><span>ДНИ</span></div><div><h3>Mirror учится</h3><p>Пишите свободно. ИИ пока молчит: нам нужен сигнал, прежде чем предлагать выводы. Вместо плохих догадок — тихая полоса прогресса.</p></div></div>
-      <div class="step reveal" style="--i:4"><div class="day lit"><b>4</b><span>ДЕНЬ</span></div><div><h3>Первое размышление</h3><p>Когда написано достаточно, появляется первое размышление с цитатой того, что вы действительно написали. Первое — бесплатно.</p></div></div>
-      <div class="step reveal" style="--i:6"><div class="day full"><b>2+</b><span>НЕДЕЛЯ</span></div><div><h3>Полный опыт</h3><p>Ежедневные размышления, вопросы, итоги недели, линия настроения. ИИ становится точнее по мере роста архива.</p></div></div>
+      <div class="step reveal" style="--i:0"><div class="day"><b>1</b><span>ЗАПИСЬ</span></div><div><h3>Освоиться</h3><p>Три коротких вопроса. Напишите первую запись. Без аккаунта, без почты, без входа.</p></div></div>
+      <div class="step reveal" style="--i:2"><div class="day"><b>2</b><span>ЗАПИСИ</span></div><div><h3>Mirror учится</h3><p>Пишите свободно, в любые дни. ИИ пока молчит: вместо плохих догадок — маленький счётчик, сколько записей осталось.</p></div></div>
+      <div class="step reveal" style="--i:4"><div class="day lit"><b>3</b><span>ЗАПИСИ</span></div><div><h3>Первое размышление</h3><p>После третьей записи, в какой бы день она ни была, появляется первое размышление с цитатой того, что вы действительно написали. Первое — бесплатно.</p></div></div>
+      <div class="step reveal" style="--i:6"><div class="day full"><b>7+</b><span>ЗАПИСЕЙ</span></div><div><h3>Полный опыт</h3><p>Ежедневные размышления, итоги недели, линия настроения, а с 7 записей — вопросы. ИИ становится точнее по мере роста архива.</p></div></div>
     </div>
   </div>
 </section>

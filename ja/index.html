@@ -443,14 +443,14 @@
     #privacy .plain-list b { color: #fff; font-size: 17px; } #privacy .plain-list p { color: rgba(255,255,255,.78); font-size: 15px; }
     /* journey timeline */
     .steps { position: relative; }
-    .steps::before { content: ''; position: absolute; left: 31px; right: calc((100% - 48px) / 4 - 31px); top: 31px; height: 2px; background: linear-gradient(90deg, var(--surface3), var(--accent)); z-index: 0; }
+    .steps::before { content: ''; position: absolute; left: 33px; right: calc((100% - 48px) / 4 - 33px); top: 33px; height: 2px; background: linear-gradient(90deg, var(--surface3), var(--accent)); z-index: 0; }
     .step { position: relative; z-index: 1; grid-template-columns: 1fr; gap: 16px; align-content: start; }
-    .step .day { width: 62px; height: 62px; border-radius: 50%; background: var(--surface3); color: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
-    .step .day span { opacity: 1; }
+    .step .day { width: 66px; height: 66px; border-radius: 50%; background: var(--surface3); color: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
+    .step .day span { opacity: 1; font-size: 9px; letter-spacing: .02em; }
     .step .day.lit { background: var(--accent-btn); color: #fff; }
     .step .day.full { background: #4E1B3C; color: #fff; }
     .step h3 { font-size: 18px; } .step p { font-size: 15px; line-height: 1.5; }
-    @media (max-width: 900px) { .steps::before { display: none; } .step { grid-template-columns: 62px 1fr; } }
+    @media (max-width: 900px) { .steps::before { display: none; } .step { grid-template-columns: 66px 1fr; } }
     /* final CTA card */
     #final .cta-card { position: relative; overflow: hidden; border-radius: 32px; padding: 64px 28px 60px; background: linear-gradient(150deg, #4E1B3C 0%, #6E2A55 55%, #9A4478 100%); color: #fff; box-shadow: 0 30px 60px -30px rgba(78,27,60,.6); }
     #final .cta-card::after { content: ''; position: absolute; width: 420px; height: 420px; right: -120px; top: -180px; border-radius: 50%; background: rgba(255,255,255,.06); pointer-events: none; }
@@ -631,15 +631,15 @@
 <section id="journey">
   <div class="wrap">
     <div class="intro">
-      <div class="kicker">最初の1週間</div>
+      <div class="kicker">最初の数件</div>
       <h2>話す前に、信頼を得るAI。</h2>
-      <p class="lede">MirrorNotesがあなたの文章を十分に読むまで、ひらめきは出しません。初日の弱い当てずっぽうはなし。</p>
+      <p class="lede">MirrorNotesは、実際の日記が3件たまるまで何も言いません。空っぽの日記からの弱い当てずっぽうはなし。</p>
     </div>
     <div class="steps" data-reveal>
-      <div class="step reveal" style="--i:0"><div class="day"><b>0</b><span>日目</span></div><div><h3>はじめに</h3><p>短い質問が三つ。最初の日記を書きます。アカウントも、メールも、ログインもなし。</p></div></div>
-      <div class="step reveal" style="--i:2"><div class="day"><b>1–3</b><span>日目</span></div><div><h3>Mirrorが学習中</h3><p>自由に書いてください。AIはまだ動きません。ひらめきを出す前に手がかりが必要だからです。見当違いの代わりに、静かな進捗バーが出ます。</p></div></div>
-      <div class="step reveal" style="--i:4"><div class="day lit"><b>4</b><span>日目</span></div><div><h3>最初のふり返り</h3><p>十分に書きためると、実際に書いた言葉を引用した、最初のふり返りが届きます。最初の一回は無料です。</p></div></div>
-      <div class="step reveal" style="--i:6"><div class="day full"><b>2+</b><span>週目</span></div><div><h3>すべての機能</h3><p>毎日のふり返り、質問、週間まとめ、気分の推移。日記が増えるほど、AIは鋭くなります。</p></div></div>
+      <div class="step reveal" style="--i:0"><div class="day"><b>1</b><span>件</span></div><div><h3>はじめに</h3><p>短い質問が三つ。最初の日記を書きます。アカウントも、メールも、ログインもなし。</p></div></div>
+      <div class="step reveal" style="--i:2"><div class="day"><b>2</b><span>件</span></div><div><h3>Mirrorが学習中</h3><p>好きな日に、自由に書いてください。AIはまだ動きません。見当違いの代わりに、あと何件かを示す小さなカウンターが出ます。</p></div></div>
+      <div class="step reveal" style="--i:4"><div class="day lit"><b>3</b><span>件</span></div><div><h3>最初のふり返り</h3><p>3件目を書いたら、何日目でも、実際に書いた言葉を引用した最初のふり返りが届きます。最初の一回は無料です。</p></div></div>
+      <div class="step reveal" style="--i:6"><div class="day full"><b>7+</b><span>件</span></div><div><h3>すべての機能</h3><p>毎日のふり返り、週間まとめ、気分の推移。7件からは質問も。日記が増えるほど、AIは鋭くなります。</p></div></div>
     </div>
   </div>
 </section>

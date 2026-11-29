@@ -443,14 +443,14 @@
     #privacy .plain-list b { color: #fff; font-size: 17px; } #privacy .plain-list p { color: rgba(255,255,255,.78); font-size: 15px; }
     /* journey timeline */
     .steps { position: relative; }
-    .steps::before { content: ''; position: absolute; left: 31px; right: calc((100% - 48px) / 4 - 31px); top: 31px; height: 2px; background: linear-gradient(90deg, var(--surface3), var(--accent)); z-index: 0; }
+    .steps::before { content: ''; position: absolute; left: 33px; right: calc((100% - 48px) / 4 - 33px); top: 33px; height: 2px; background: linear-gradient(90deg, var(--surface3), var(--accent)); z-index: 0; }
     .step { position: relative; z-index: 1; grid-template-columns: 1fr; gap: 16px; align-content: start; }
-    .step .day { width: 62px; height: 62px; border-radius: 50%; background: var(--surface3); color: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
-    .step .day span { opacity: 1; }
+    .step .day { width: 66px; height: 66px; border-radius: 50%; background: var(--surface3); color: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
+    .step .day span { opacity: 1; font-size: 9px; letter-spacing: .02em; }
     .step .day.lit { background: var(--accent-btn); color: #fff; }
     .step .day.full { background: #4E1B3C; color: #fff; }
     .step h3 { font-size: 18px; } .step p { font-size: 15px; line-height: 1.5; }
-    @media (max-width: 900px) { .steps::before { display: none; } .step { grid-template-columns: 62px 1fr; } }
+    @media (max-width: 900px) { .steps::before { display: none; } .step { grid-template-columns: 66px 1fr; } }
     /* final CTA card */
     #final .cta-card { position: relative; overflow: hidden; border-radius: 32px; padding: 64px 28px 60px; background: linear-gradient(150deg, #4E1B3C 0%, #6E2A55 55%, #9A4478 100%); color: #fff; box-shadow: 0 30px 60px -30px rgba(78,27,60,.6); }
     #final .cta-card::after { content: ''; position: absolute; width: 420px; height: 420px; right: -120px; top: -180px; border-radius: 50%; background: rgba(255,255,255,.06); pointer-events: none; }
@@ -631,15 +631,15 @@
 <section id="journey">
   <div class="wrap">
     <div class="intro">
-      <div class="kicker">Deine erste Woche</div>
+      <div class="kicker">Deine ersten Einträge</div>
       <h2>KI, die sich Vertrauen verdient, bevor sie spricht.</h2>
-      <p class="lede">Wir warten, bis MirrorNotes genug von dir gelesen hat, bevor es Einsichten zeigt. Keine schwachen Vermutungen am ersten Tag.</p>
+      <p class="lede">MirrorNotes wartet, bis es drei echte Einträge lesen kann, bevor es etwas sagt. Keine schwachen Vermutungen aus einem leeren Tagebuch.</p>
     </div>
     <div class="steps" data-reveal>
-      <div class="step reveal" style="--i:0"><div class="day"><b>0</b><span>TAG</span></div><div><h3>Ankommen</h3><p>Drei kurze Fragen. Schreib deinen ersten Eintrag. Kein Konto, keine E-Mail, keine Anmeldung.</p></div></div>
-      <div class="step reveal" style="--i:2"><div class="day"><b>1–3</b><span>TAGE</span></div><div><h3>Mirror lernt</h3><p>Schreib frei. Noch keine KI: Wir brauchen erst Signal, bevor wir Einsichten anbieten. Du siehst einen ruhigen Fortschrittsbalken statt schlechter Vermutungen.</p></div></div>
-      <div class="step reveal" style="--i:4"><div class="day lit"><b>4</b><span>TAG</span></div><div><h3>Erste Reflexion</h3><p>Sobald genug echtes Geschriebenes da ist, erscheint deine erste Reflexion und zitiert, was du wirklich geschrieben hast. Die erste ist kostenlos.</p></div></div>
-      <div class="step reveal" style="--i:6"><div class="day full"><b>2+</b><span>WOCHE</span></div><div><h3>Volles Erlebnis</h3><p>Tägliche Reflexionen, Fragen, Wochenrückblick, Stimmungsverlauf. Die KI wird schärfer, je größer dein Archiv wird.</p></div></div>
+      <div class="step reveal" style="--i:0"><div class="day"><b>1</b><span>EINTRAG</span></div><div><h3>Ankommen</h3><p>Drei kurze Fragen. Schreib deinen ersten Eintrag. Kein Konto, keine E-Mail, keine Anmeldung.</p></div></div>
+      <div class="step reveal" style="--i:2"><div class="day"><b>2</b><span>EINTRÄGE</span></div><div><h3>Mirror lernt</h3><p>Schreib frei, an welchen Tagen du willst. Noch keine KI: Ein kleiner Zähler zeigt, wie viele Einträge noch fehlen, statt schlechter Vermutungen.</p></div></div>
+      <div class="step reveal" style="--i:4"><div class="day lit"><b>3</b><span>EINTRÄGE</span></div><div><h3>Erste Reflexion</h3><p>Nach deinem dritten Eintrag, egal an welchem Tag, erscheint deine erste Reflexion und zitiert, was du wirklich geschrieben hast. Die erste ist kostenlos.</p></div></div>
+      <div class="step reveal" style="--i:6"><div class="day full"><b>7+</b><span>EINTRÄGE</span></div><div><h3>Volles Erlebnis</h3><p>Tägliche Reflexionen, Wochenrückblick, Stimmungsverlauf und ab 7 Einträgen Fragen. Die KI wird schärfer, je größer dein Archiv wird.</p></div></div>
     </div>
   </div>
 </section>
