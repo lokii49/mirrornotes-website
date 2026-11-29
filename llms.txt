@@ -18,7 +18,7 @@ MirrorNotes is an iOS journaling app where the AI model runs locally on the iPho
 
 ## AI features
 
-- **Daily Nudge**: personalized morning reflection prompt generated from recent journal entries — on-device
+- **Daily Reflection**: quotes a sentence from your own entry word for word, then one line about how the day reads — on-device
 - **Ask your journal**: natural language queries over all entries ("when was I most anxious?", "what am I avoiding?") — answered on-device
 - **Mood Timeline**: emotional pattern tracking across entries, full timeline visualization — on-device
 - **Mood Alerts**: notification when 3 consecutive entries have negative emotional tone — on-device detection
@@ -37,7 +37,7 @@ MirrorNotes is an iOS journaling app where the AI model runs locally on the iPho
 ## Pricing
 
 - Free: unlimited writing, full entry history, full-text search, iCloud backup
-- Core ($7.99/mo or $49.99/yr US): Daily Nudge, Ask (15x/month), Weekly Digest, home screen widget
+- Core ($7.99/mo or $49.99/yr US): Daily Reflection, Ask (15x/month), Weekly Digest, home screen widget
 - Deep ($11.99/mo or $69.99/yr US): everything in Core + Ask (unlimited), Monthly Deep Report, Mood Timeline, Mood Alerts
 
 ## MCP server for AI assistants

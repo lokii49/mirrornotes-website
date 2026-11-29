@@ -418,8 +418,8 @@
       <ul>
         <li>Il testo delle voci del diario è memorizzato in SwiftData sul suo dispositivo locale.</li>
         <li>La sincronizzazione iCloud tramite Apple CloudKit copia le sue voci sul suo account iCloud personale, accessibile solo con le sue credenziali Apple ID. Non abbiamo alcun accesso a questi dati.</li>
-        <li>L'analisi AI (Daily Nudge, Ask, Weekly Digest) avviene sul suo dispositivo: tramite il framework Foundation Models di Apple sul dispositivo negli iPhone compatibili con Apple Intelligence con iOS 26 o successivo, altrimenti tramite il modello Gemma 3 1B incluso. Il testo delle sue voci non viene mai inviato ad alcun server per l'elaborazione AI.</li>
-        <li>Gli insight generati (ad es. un Daily Nudge) vengono memorizzati nella cache sul dispositivo in SwiftData. Il testo degli insight non viene trasmesso ai nostri server.</li>
+        <li>L'analisi AI (Daily Reflection, Ask, Weekly Digest) avviene sul suo dispositivo: tramite il framework Foundation Models di Apple sul dispositivo negli iPhone compatibili con Apple Intelligence con iOS 26 o successivo, altrimenti tramite il modello Gemma 3 1B incluso. Il testo delle sue voci non viene mai inviato ad alcun server per l'elaborazione AI.</li>
+        <li>Gli insight generati (ad es. un Daily Reflection) vengono memorizzati nella cache sul dispositivo in SwiftData. Il testo degli insight non viene trasmesso ai nostri server.</li>
       </ul>
       <div class="callout">
         <strong>Testo massimo inviato al modello AI locale:</strong> 10.000 caratteri dalle sue voci più recenti. Questa elaborazione avviene interamente nella memoria del suo dispositivo e non viene trasmessa da nessuna parte.
@@ -524,7 +524,7 @@
     <!-- 5 -->
     <div class="policy-section">
       <h2>5. AI on-device ed elaborazione locale</h2>
-      <p>Tutte le funzionalità AI di MirrorNotes (Daily Nudge, Ask, Weekly Digest) funzionano interamente sul suo dispositivo. Negli iPhone compatibili con Apple Intelligence con iOS 26 o successivo, MirrorNotes usa il framework <strong>Foundation Models</strong> di Apple sul dispositivo. Su tutti gli altri iPhone supportati, o quando Apple Intelligence non è disponibile, MirrorNotes usa il proprio modello incluso, <strong>Gemma 3 1B</strong>.</p>
+      <p>Tutte le funzionalità AI di MirrorNotes (Daily Reflection, Ask, Weekly Digest) funzionano interamente sul suo dispositivo. Negli iPhone compatibili con Apple Intelligence con iOS 26 o successivo, MirrorNotes usa il framework <strong>Foundation Models</strong> di Apple sul dispositivo. Su tutti gli altri iPhone supportati, o quando Apple Intelligence non è disponibile, MirrorNotes usa il proprio modello incluso, <strong>Gemma 3 1B</strong>.</p>
       <ul>
         <li>Il framework Foundation Models di Apple è integrato in iOS; il file del modello Gemma 3 1B è incluso nell'app o scaricato dall'app e archiviato localmente.</li>
         <li>L'inferenza (la generazione delle risposte AI) avviene in memoria sul suo dispositivo, qualunque sia il modello usato.</li>
