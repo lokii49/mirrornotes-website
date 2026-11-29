@@ -416,16 +416,6 @@
     .nc .nc-tile b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .nc .nc-tile span { font-size: 13px; color: var(--text-2); }
     .nc .nc-moods { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    /* ───── coming in 3.1.8 ───── */
-    .new-kicker { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-    .new-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
-    .new-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-entry); padding: 22px 22px 20px; box-shadow: var(--shadow-card); }
-    .new-tile .new-t { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; color: var(--text); }
-    .new-tile .new-b { font-size: 15px; color: var(--text-2); line-height: 1.55; }
-    .new-more { display: inline-block; margin-top: 26px; font-weight: 600; color: var(--accent); }
-    .new-more:hover { text-decoration: underline; text-underline-offset: 3px; }
-    @media (max-width: 900px) { .new-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .new-grid { grid-template-columns: 1fr; } }
     /* ───── final + footer ───── */
 
     /* ── 2026-11-10 page pass ── */
@@ -516,18 +506,6 @@
       <div class="month-row"><b data-month></b><span data-month-count></span></div>
       <div data-feed><!-- static:feed --><article class="entry" style="--rail:#9575CD;--tint:#9575CD33;--i:0"><div class="tile"><b></b><span></span></div><div><p class="txt">Prima settimana alla guida del nuovo progetto. Stamattina ero nervosa, ma il kickoff è andato meglio del previsto. Giulia ha detto che il mio piano è il più chiaro che abbia mai visto.</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#9575CD"></span>Fiducioso</span></div></div></article><article class="entry" style="--rail:#66BB6A;--tint:#66BB6A33;--i:1"><div class="tile"><b></b><span></span></div><div><p class="txt">Dopo cena ho chiamato mia sorella e abbiamo riso dell'estate in cui ci siamo perse a Lisbona. Voglio andarla a trovare prima della fine dell'anno.</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#66BB6A"></span>Grato</span></div></div></article><article class="entry" style="--rail:#D4A84B;--tint:#D4A84B33;--i:2"><div class="tile"><b></b><span></span></div><div><p class="txt">Stasera non riuscivo a staccare. Continuo a ripassare in testa la presentazione di domani. Ho scritto tre inizi e li ho cancellati tutti.</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#D4A84B"></span>Ansioso</span></div></div></article><article class="entry" style="--rail:#FFD54F;--tint:#FFD54F33;--i:3"><div class="tile"><b></b><span></span></div><div><p class="txt">Stamattina ho corso dieci chilometri senza fermarmi. All'inizio avevo le gambe pesanti, poi è diventato tutto facile. Ho fatto i pancake per festeggiare.</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#FFD54F"></span>Gioioso</span></div></div></article><article class="entry" style="--rail:#9A96A3;--tint:#9A96A333;--i:4"><div class="tile"><b></b><span></span></div><div><p class="txt">Una lunga giornata di riunioni una dopo l'altra. Ho detto di sì ad altri due compiti per cui non ho tempo. Domani devo dire di no a qualcosa.</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#9A96A3"></span>Svuotato</span></div></div></article><!-- /static:feed --></div>
     </div>
-  </div>
-</section>
-
-<section id="new" aria-labelledby="new-h">
-  <div class="wrap">
-    <div class="intro">
-      <div class="new-kicker">Novità della 3.1.8</div>
-      <h2 id="new-h">Un nuovo aspetto e nuovi modi per prendere appunti.</h2>
-      <p class="lede new-lede">MirrorNotes 3.1.8 per iPhone e iPad, e 1.1.8 per Mac. Tutto continua a funzionare sui tuoi dispositivi: nessun account, nessun server.</p>
-    </div>
-    <div class="new-grid"><div class="new-tile"><h3 class="new-t">Paper &amp; Ink</h3><p class="new-b">Pagine calde come la carta, un accento prugna e titoli con grazie. Le voci mostrano titoli, foto e tag a colpo d’occhio.</p></div><div class="new-tile"><h3 class="new-t">Suggerimenti dalla tua giornata</h3><p class="new-b">Una passeggiata, una canzone o un luogo diventano l’inizio di una voce, con foto e mappa.</p></div><div class="new-tile"><h3 class="new-t">Appunti</h3><p class="new-b">Liste veloci, numeri e checklist con promemoria, tenuti fuori dalle tue riflessioni.</p></div><div class="new-tile"><h3 class="new-t">Ancora aperti</h3><p class="new-b">Tutte le voci di checklist non spuntate in un’unica lista. E le voci possono collegarsi tra loro.</p></div><div class="new-tile"><h3 class="new-t">Schemi · Anno in rassegna</h3><p class="new-b">Gli umori che accompagnano i tuoi giorni, orari e tag, e il tuo anno in numeri. Contati dall’app, con Deep.</p></div><div class="new-tile"><h3 class="new-t">Apple Watch · Apple Health</h3><p class="new-b">Note vocali e umori dal polso, e rilevazioni dell’umore salvate in Salute, se vuoi.</p></div></div>
-    <a class="new-more" href="/whats-new.html">Scopri tutte le novità della 3.1.8 →</a>
   </div>
 </section>
 

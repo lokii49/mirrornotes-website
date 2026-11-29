@@ -416,16 +416,6 @@
     .nc .nc-tile b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .nc .nc-tile span { font-size: 13px; color: var(--text-2); }
     .nc .nc-moods { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    /* ───── coming in 3.1.8 ───── */
-    .new-kicker { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-    .new-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
-    .new-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-entry); padding: 22px 22px 20px; box-shadow: var(--shadow-card); }
-    .new-tile .new-t { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; color: var(--text); }
-    .new-tile .new-b { font-size: 15px; color: var(--text-2); line-height: 1.55; }
-    .new-more { display: inline-block; margin-top: 26px; font-weight: 600; color: var(--accent); }
-    .new-more:hover { text-decoration: underline; text-underline-offset: 3px; }
-    @media (max-width: 900px) { .new-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .new-grid { grid-template-columns: 1fr; } }
     /* ───── final + footer ───── */
 
     /* ── 2026-11-10 page pass ── */
@@ -516,18 +506,6 @@
       <div class="month-row"><b data-month></b><span data-month-count></span></div>
       <div data-feed><!-- static:feed --><article class="entry" style="--rail:#9575CD;--tint:#9575CD33;--i:0"><div class="tile"><b></b><span></span></div><div><p class="txt">새 프로젝트를 맡고 맞은 첫 주. 오늘 아침엔 긴장했는데, 킥오프는 생각보다 훨씬 잘 끝났다. 지은 씨가 이렇게 명확한 계획은 처음 본다고 했다.</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#9575CD"></span>희망적</span></div></div></article><article class="entry" style="--rail:#66BB6A;--tint:#66BB6A33;--i:1"><div class="tile"><b></b><span></span></div><div><p class="txt">저녁을 먹고 언니에게 전화했고, 리스본에서 길을 잃었던 여름 이야기로 한참 웃었다. 올해가 가기 전에 언니를 보러 가고 싶다.</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#66BB6A"></span>감사</span></div></div></article><article class="entry" style="--rail:#D4A84B;--tint:#D4A84B33;--i:2"><div class="tile"><b></b><span></span></div><div><p class="txt">오늘 밤은 도무지 머리가 꺼지지 않았다. 내일 발표를 머릿속으로 계속 되풀이하고 있다. 첫 부분을 세 번이나 썼다가 전부 지웠다.</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#D4A84B"></span>불안</span></div></div></article><article class="entry" style="--rail:#FFD54F;--tint:#FFD54F33;--i:3"><div class="tile"><b></b><span></span></div><div><p class="txt">오늘 아침 10킬로미터를 쉬지 않고 달렸다. 처음엔 다리가 무거웠는데 어느 순간 다 가벼워졌다. 기념으로 팬케이크를 구웠다.</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#FFD54F"></span>즐거움</span></div></div></article><article class="entry" style="--rail:#9A96A3;--tint:#9A96A333;--i:4"><div class="tile"><b></b><span></span></div><div><p class="txt">회의가 쉴 틈 없이 이어진 긴 하루였다. 시간도 없는데 일을 두 개나 더 맡아 버렸다. 내일은 뭔가 하나는 거절해야 한다.</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#9A96A3"></span>지침</span></div></div></article><!-- /static:feed --></div>
     </div>
-  </div>
-</section>
-
-<section id="new" aria-labelledby="new-h">
-  <div class="wrap">
-    <div class="intro">
-      <div class="new-kicker">3.1.8의 새로운 기능</div>
-      <h2 id="new-h">새로운 모습, 그리고 메모를 남기는 새로운 방법.</h2>
-      <p class="lede new-lede">iPhone·iPad용 MirrorNotes 3.1.8, Mac용 1.1.8. 모든 것이 여전히 내 기기에서만 작동합니다. 계정도, 서버도 없습니다.</p>
-    </div>
-    <div class="new-grid"><div class="new-tile"><h3 class="new-t">Paper &amp; Ink</h3><p class="new-b">따뜻한 종이 같은 페이지, 플럼 색 포인트, 세리프 제목. 항목마다 제목, 사진, 태그가 한눈에 보입니다.</p></div><div class="new-tile"><h3 class="new-t">오늘의 제안</h3><p class="new-b">산책, 노래, 장소가 사진과 지도와 함께 항목의 시작이 됩니다.</p></div><div class="new-tile"><h3 class="new-t">메모</h3><p class="new-b">알림을 설정할 수 있는 빠른 목록, 숫자, 체크리스트. 회고에는 쓰이지 않습니다.</p></div><div class="new-tile"><h3 class="new-t">남은 항목</h3><p class="new-b">모든 항목에서 체크하지 않은 할 일을 한 목록에. 항목끼리 링크할 수도 있습니다.</p></div><div class="new-tile"><h3 class="new-t">패턴 · 올해 돌아보기</h3><p class="new-b">요일, 시간대, 태그와 함께 나타나는 기분, 그리고 숫자로 보는 한 해. 앱이 직접 셉니다. Deep에서 이용할 수 있습니다.</p></div><div class="new-tile"><h3 class="new-t">Apple Watch · Apple Health</h3><p class="new-b">손목에서 음성 메모와 기분을 기록하고, 원하면 기분 체크인을 건강 앱에 저장합니다.</p></div></div>
-    <a class="new-more" href="/whats-new.html">3.1.8의 새로운 기능 모두 보기 →</a>
   </div>
 </section>
 

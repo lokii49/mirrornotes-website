@@ -416,16 +416,6 @@
     .nc .nc-tile b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
     .nc .nc-tile span { font-size: 13px; color: var(--text-2); }
     .nc .nc-moods { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    /* ───── coming in 3.1.8 ───── */
-    .new-kicker { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-    .new-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
-    .new-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-entry); padding: 22px 22px 20px; box-shadow: var(--shadow-card); }
-    .new-tile .new-t { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; color: var(--text); }
-    .new-tile .new-b { font-size: 15px; color: var(--text-2); line-height: 1.55; }
-    .new-more { display: inline-block; margin-top: 26px; font-weight: 600; color: var(--accent); }
-    .new-more:hover { text-decoration: underline; text-underline-offset: 3px; }
-    @media (max-width: 900px) { .new-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .new-grid { grid-template-columns: 1fr; } }
     /* ───── final + footer ───── */
 
     /* ── 2026-11-10 page pass ── */
@@ -516,18 +506,6 @@
       <div class="month-row"><b data-month></b><span data-month-count></span></div>
       <div data-feed><!-- static:feed --><article class="entry" style="--rail:#9575CD;--tint:#9575CD33;--i:0"><div class="tile"><b></b><span></span></div><div><p class="txt">新しいプロジェクトのリーダーになって最初の週。今朝は緊張していたけれど、キックオフは思っていたよりうまくいった。美咲さんが、こんなに分かりやすい計画は初めてだと言ってくれた。</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#9575CD"></span>希望がある</span></div></div></article><article class="entry" style="--rail:#66BB6A;--tint:#66BB6A33;--i:1"><div class="tile"><b></b><span></span></div><div><p class="txt">夕食のあと姉に電話して、リスボンで迷子になった夏の話で笑った。年内に姉に会いに行きたい。</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#66BB6A"></span>感謝</span></div></div></article><article class="entry" style="--rail:#D4A84B;--tint:#D4A84B33;--i:2"><div class="tile"><b></b><span></span></div><div><p class="txt">今夜は頭を切り替えられなかった。明日のプレゼンを何度も頭の中でなぞっている。冒頭を三回書いて、全部消した。</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#D4A84B"></span>不安</span></div></div></article><article class="entry" style="--rail:#FFD54F;--tint:#FFD54F33;--i:3"><div class="tile"><b></b><span></span></div><div><p class="txt">今朝は十キロを止まらずに走った。最初は脚が重かったけれど、途中から楽になった。お祝いにパンケーキを焼いた。</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#FFD54F"></span>楽しい</span></div></div></article><article class="entry" style="--rail:#9A96A3;--tint:#9A96A333;--i:4"><div class="tile"><b></b><span></span></div><div><p class="txt">会議が続いた長い一日だった。時間がないのに、また二つの仕事を引き受けてしまった。明日は何かを断らないといけない。</p><div class="meta"><span></span><span class="mood-pill"><span class="dot" style="--c:#9A96A3"></span>消耗している</span></div></div></article><!-- /static:feed --></div>
     </div>
-  </div>
-</section>
-
-<section id="new" aria-labelledby="new-h">
-  <div class="wrap">
-    <div class="intro">
-      <div class="new-kicker">3.1.8の新機能</div>
-      <h2 id="new-h">新しい見た目と、メモの新しい残し方。</h2>
-      <p class="lede new-lede">iPhone・iPad向けのMirrorNotes 3.1.8と、Mac向けの1.1.8。すべてはこれまでどおりあなたのデバイスの中で動きます。アカウントもサーバーもありません。</p>
-    </div>
-    <div class="new-grid"><div class="new-tile"><h3 class="new-t">Paper &amp; Ink</h3><p class="new-b">紙のように温かいページ、プラムのアクセント、明朝体のタイトル。エントリーはタイトル、写真、タグがひと目でわかります。</p></div><div class="new-tile"><h3 class="new-t">今日の提案</h3><p class="new-b">散歩や曲、訪れた場所が、写真と地図つきでエントリーの書き出しになります。</p></div><div class="new-tile"><h3 class="new-t">メモ</h3><p class="new-b">リマインダーつきの手早いリスト、数字、チェックリスト。振り返りには使われません。</p></div><div class="new-tile"><h3 class="new-t">未完了</h3><p class="new-b">すべてのエントリーから、チェックしていない項目を1つのリストに。エントリー同士をリンクすることもできます。</p></div><div class="new-tile"><h3 class="new-t">パターン · 1年の振り返り</h3><p class="new-b">曜日、時間帯、タグと気分の関係、そして1年を数字で。アプリが数えます。Deepで利用できます。</p></div><div class="new-tile"><h3 class="new-t">Apple Watch · Apple Health</h3><p class="new-b">手首からボイスメモや気分を記録。気分のチェックインは、希望すればヘルスケアに保存されます。</p></div></div>
-    <a class="new-more" href="/whats-new.html">3.1.8の新機能をすべて見る →</a>
   </div>
 </section>
 
