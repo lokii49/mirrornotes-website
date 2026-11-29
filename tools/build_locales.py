@@ -30,9 +30,9 @@ LANG = {"de": "de-DE", "es": "es-ES", "fr": "fr-FR", "it": "it-IT", "pt": "pt-BR
 OG_LOCALE = {"de": "de_DE", "es": "es_ES", "fr": "fr_FR", "it": "it_IT", "pt": "pt_BR", "ja": "ja_JP", "ko": "ko_KR", "ru": "ru_RU", "zh": "zh_CN"}
 # Nav breakpoints (px) per language, measured: below PHONE the bar shows only logo and button, below TABLET it shows the
 # four page sections. Each is the narrowest width (Mac fonts) where every visible label stays on one line with 18px
-# to spare, plus 40px for wider fallback fonts.
+# to spare, plus 40px for wider fallback fonts (German phone: 20px, so its four links fit an upright iPad mini at 820px).
 # Russian never fits all six links, so it keeps four at every width (TABLET None). Re-measure after renaming a nav label.
-NAV_PHONE = {"de": 840, "es": 880, "fr": 908, "it": 824, "pt": 880, "ru": 956}
+NAV_PHONE = {"de": 816, "es": 880, "fr": 908, "it": 824, "pt": 880, "ru": 956}
 NAV_TABLET = {"de": 1056, "es": 1076, "fr": 1136, "pt": 1080, "ru": None}
 WEEK_START = {"de": 1, "es": 1, "fr": 1, "it": 1, "pt": 0, "ja": 0, "ko": 0, "ru": 1, "zh": 1}
 DATE = {"de": "15. November 2026", "es": "15 de noviembre de 2026", "fr": "15 novembre 2026", "it": "15 novembre 2026", "pt": "15 de novembro de 2026",
