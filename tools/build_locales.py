@@ -28,6 +28,11 @@ CODES = ["de", "es", "fr", "it", "pt", "ja", "ko", "ru", "zh"]
 
 LANG = {"de": "de-DE", "es": "es-ES", "fr": "fr-FR", "it": "it-IT", "pt": "pt-BR", "ja": "ja-JP", "ko": "ko-KR", "ru": "ru-RU", "zh": "zh-CN"}
 OG_LOCALE = {"de": "de_DE", "es": "es_ES", "fr": "fr_FR", "it": "it_IT", "pt": "pt_BR", "ja": "ja_JP", "ko": "ko_KR", "ru": "ru_RU", "zh": "zh_CN"}
+# Nav breakpoints (px) per language, measured: below PHONE the bar shows only logo and button, below TABLET it shows the
+# four page sections. Each is the narrowest width where every visible label stays on one line with 18px to spare.
+# Russian never fits all six links, so it keeps four at every width (TABLET None). Re-measure after renaming a nav label.
+NAV_PHONE = {"de": 800, "es": 840, "fr": 868, "it": 784, "pt": 840, "ru": 916}
+NAV_TABLET = {"de": 1016, "es": 1036, "fr": 1096, "pt": 1040, "ru": None}
 WEEK_START = {"de": 1, "es": 1, "fr": 1, "it": 1, "pt": 0, "ja": 0, "ko": 0, "ru": 1, "zh": 1}
 DATE = {"de": "15. November 2026", "es": "15 de noviembre de 2026", "fr": "15 novembre 2026", "it": "15 novembre 2026", "pt": "15 de novembro de 2026",
         "ja": "2026年11月15日", "ko": "2026년 11월 15일", "ru": "15 ноября 2026 г.", "zh": "2026年11月15日"}
@@ -1639,6 +1644,13 @@ def build(code, base):
     href = f'href="/{code}/"'
     s = re.sub(r'<a ' + re.escape(href) + r' hreflang="([^"]+)">', lambda m: f'<a {href} hreflang="{m.group(1)}" aria-current="true">', s, count=1)
     assert 'aria-current="true"' in s
+    if code in NAV_PHONE:
+        assert s.count("    @media (max-width: 760px) { .nav-links { display: none; } }") == 1
+        s = s.replace("    @media (max-width: 760px) { .nav-links { display: none; } }", f"    @media (max-width: {NAV_PHONE[code]}px) {{ .nav-links {{ display: none; }} }}")
+    if code in NAV_TABLET:
+        tablet = '    @media (max-width: 980px) { .nav-links a[href$="whats-new.html"], .nav-links a[href$="privacy.html"] { display: none; } }'
+        assert s.count(tablet) == 1
+        s = s.replace(tablet, tablet.replace("@media (max-width: 980px)", f"@media (max-width: {NAV_TABLET[code]}px)" if NAV_TABLET[code] else "@media all"))
     if code in CJK:
         s = s.replace("--serif: ui-serif, 'New York', 'Iowan Old Style', Georgia, serif;", f"--serif: {SERIF[code]};")
         s = s.replace("h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; line-height: 1.06;", "h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: 0; line-height: 1.25;")

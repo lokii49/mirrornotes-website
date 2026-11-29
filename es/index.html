@@ -149,7 +149,10 @@
     .wordmark img { width: 28px; height: 28px; border-radius: 7px; }
     .nav-links { display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: var(--text-2); }
     .nav-links a:hover { color: var(--text); }
-    @media (max-width: 760px) { .nav-links { display: none; } }
+    .nav-links a { white-space: nowrap; } @media (min-width: 420px) { nav .btn { white-space: nowrap; } }
+    /* tablet: the four page sections only; What’s new and Privacy are in the footer */
+    @media (max-width: 1036px) { .nav-links a[href$="whats-new.html"], .nav-links a[href$="privacy.html"] { display: none; } }
+    @media (max-width: 840px) { .nav-links { display: none; } }
 
     /* ───── app components (seed journal only) ───── */
     .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
@@ -351,6 +354,8 @@
     .prompt-nav { display: flex; align-items: center; gap: 14px; margin-top: 22px; font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; }
     .prompt-nav .arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-2); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text-2); background: var(--surface); }
     .prompt-nav .btn { margin-left: auto; }
+    [data-prompt-idx] { white-space: nowrap; }
+    @media (max-width: 520px) { .prompt-nav { flex-wrap: wrap; } .prompt-nav .btn { flex: 1 1 100%; margin-left: 0; } }
 
     /* ───── pricing ───── */
     .price-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; margin-bottom: 30px; }
@@ -830,8 +835,8 @@
   $("[data-today]").textContent = fmt(now, { weekday: "long", day: "numeric", month: "long" });
   $("[data-today-upper]").textContent = `${fmt(now, { weekday: "long" })} · ${fmt(now, { day: "numeric", month: "long" })} · ${fTime(new Date(now.getFullYear(), now.getMonth(), now.getDate(), 20, 5))}`.toUpperCase();
 
-  // hero: week strip (Sunday-first, like the app's US screenshots)
-  const start = new Date(today); start.setDate(start.getDate() - ((start.getDay() - L10N.weekStart + 7) % 7));
+  // hero: week strip, the seven days ending today, so the sample week is full on any day in any locale
+  const start = new Date(today); start.setDate(start.getDate() - 6);
   const end = new Date(start); end.setDate(end.getDate() + 6);
   const inWeek = entries.filter(e => e.date >= start && e.date <= new Date(end.getTime() + 86399999));
   $("[data-week-title]").textContent = `${fmt(start, { day: "numeric", month: "short" })} – ${fmt(end, { day: "numeric", month: "short", year: "numeric" })}`;
