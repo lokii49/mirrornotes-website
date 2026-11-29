@@ -47,7 +47,7 @@ MULTI = {'</svg>Daily Reflection</span>': 2, '<span class="tt free">Free</span>'
 KEYS = [
     NAV,
     'Get the app</a>',
-    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>The journal that listens in private.</h1>',
+    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>Your words, reflected back.<br> Never sent anywhere.</h1>',
     "Write anything. The AI that reflects it back lives on your iPhone. Not on someone's server. Not in a data center. Not anywhere your words can travel.",
     'Download free on the App Store</a>',
     '>See how it works<',
@@ -189,7 +189,7 @@ T = {}
 T["de"] = [
     '<div class="nav-links"><a href="#reflection">So funktioniert es</a><a href="#features">Funktionen</a><a href="#prompts">Frage ausprobieren</a><a href="#pricing">Preise</a><a href="/whats-new.html">Neuigkeiten</a><a href="/de/privacy.html">Datenschutz</a></div>',
     'App laden</a>',
-    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>Das Tagebuch, das privat zuhört.</h1>',
+    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>Deine Worte, gespiegelt.<br> Nirgendwohin gesendet.</h1>',
     'Schreib, was du willst. Die KI, die es dir zurückspiegelt, lebt auf deinem iPhone. Nicht auf einem fremden Server. Nicht in einem Rechenzentrum. Nirgendwo, wohin deine Worte reisen könnten.',
     'Kostenlos im App Store laden</a>',
     '>So funktioniert es<',
@@ -329,7 +329,7 @@ T["de"] = [
 T["es"] = [
     '<div class="nav-links"><a href="#reflection">Cómo funciona</a><a href="#features">Funciones</a><a href="#prompts">Prueba una pregunta</a><a href="#pricing">Precios</a><a href="/whats-new.html">Novedades</a><a href="/es/privacy.html">Privacidad</a></div>',
     'Descargar la app</a>',
-    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>El diario que escucha en privado.</h1>',
+    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>Tus palabras, reflejadas.<br> Nunca enviadas a ninguna parte.</h1>',
     'Escribe lo que quieras. La IA que te lo devuelve vive en tu iPhone. No en el servidor de alguien. No en un centro de datos. En ningún sitio al que puedan viajar tus palabras.',
     'Descargar gratis en el App Store</a>',
     '>Ver cómo funciona<',
@@ -469,7 +469,7 @@ T["es"] = [
 T["fr"] = [
     '<div class="nav-links"><a href="#reflection">Comment ça marche</a><a href="#features">Fonctions</a><a href="#prompts">Essayer une question</a><a href="#pricing">Tarifs</a><a href="/whats-new.html">Nouveautés</a><a href="/fr/privacy.html">Confidentialité</a></div>',
     "Télécharger l'app</a>",
-    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>Le journal qui écoute en privé.</h1>',
+    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>Vos mots, reflétés.<br> Jamais envoyés nulle part.</h1>',
     "Écrivez ce que vous voulez. L'IA qui vous le reflète vit sur votre iPhone. Pas sur le serveur de quelqu'un. Pas dans un centre de données. Nulle part où vos mots pourraient voyager.",
     "Télécharger gratuitement sur l'App Store</a>",
     '>Voir comment ça marche<',
@@ -609,7 +609,7 @@ T["fr"] = [
 T["it"] = [
     '<div class="nav-links"><a href="#reflection">Come funziona</a><a href="#features">Funzioni</a><a href="#prompts">Prova una domanda</a><a href="#pricing">Prezzi</a><a href="/whats-new.html">Novità</a><a href="/it/privacy.html">Privacy</a></div>',
     "Scarica l'app</a>",
-    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>Il diario che ascolta in privato.</h1>',
+    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>Le tue parole, riflesse.<br> Mai inviate da nessuna parte.</h1>',
     "Scrivi qualsiasi cosa. L'IA che te la riflette vive sul tuo iPhone. Non sul server di qualcuno. Non in un data center. In nessun posto dove le tue parole possano viaggiare.",
     "Scarica gratis dall'App Store</a>",
     '>Guarda come funziona<',
@@ -749,7 +749,7 @@ T["it"] = [
 T["pt"] = [
     '<div class="nav-links"><a href="#reflection">Como funciona</a><a href="#features">Recursos</a><a href="#prompts">Experimente uma pergunta</a><a href="#pricing">Preços</a><a href="/whats-new.html">Novidades</a><a href="/pt/privacy.html">Privacidade</a></div>',
     'Baixar o app</a>',
-    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>O diário que escuta em privado.</h1>',
+    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>Suas palavras, refletidas.<br> Nunca enviadas a lugar nenhum.</h1>',
     'Escreva o que quiser. A IA que devolve a reflexão vive no seu iPhone. Não no servidor de alguém. Não em um data center. Em lugar nenhum para onde suas palavras possam viajar.',
     'Baixar grátis na App Store</a>',
     '>Veja como funciona<',
@@ -889,7 +889,7 @@ T["pt"] = [
 T["ja"] = [
     '<div class="nav-links"><a href="#reflection">仕組み</a><a href="#features">機能</a><a href="#prompts">質問を試す</a><a href="#pricing">料金</a><a href="/whats-new.html">新機能</a><a href="/ja/privacy.html">プライバシー</a></div>',
     'アプリを入手</a>',
-    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>ひとりで静かに聞いてくれる日記。</h1>',
+    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>あなたの言葉を、あなたに映す。<br>どこにも送らない。</h1>',
     '何でも書いてください。それを映し返すAIは、あなたのiPhoneの中に住んでいます。誰かのサーバーではなく、データセンターでもなく、あなたの言葉が旅をする場所はどこにもありません。',
     'App Storeで無料ダウンロード</a>',
     '>仕組みを見る<',
@@ -1029,7 +1029,7 @@ T["ja"] = [
 T["ko"] = [
     '<div class="nav-links"><a href="#reflection">작동 방식</a><a href="#features">기능</a><a href="#prompts">질문 써 보기</a><a href="#pricing">가격</a><a href="/whats-new.html">새로운 기능</a><a href="/ko/privacy.html">개인정보</a></div>',
     '앱 받기</a>',
-    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>혼자 조용히 들어주는 일기.</h1>',
+    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>당신의 말을 그대로 비춥니다.<br> 어디에도 보내지 않습니다.</h1>',
     '무엇이든 쓰세요. 그것을 비춰 주는 AI는 당신의 아이폰 안에 삽니다. 누군가의 서버도, 데이터 센터도 아닙니다. 당신의 글이 어디로도 떠나지 않습니다.',
     'App Store에서 무료로 받기</a>',
     '>작동 방식 보기<',
@@ -1169,7 +1169,7 @@ T["ko"] = [
 T["ru"] = [
     '<div class="nav-links"><a href="#reflection">Как это работает</a><a href="#features">Возможности</a><a href="#prompts">Попробовать вопрос</a><a href="#pricing">Цены</a><a href="/whats-new.html">Что нового</a><a href="/ru/privacy.html">Приватность</a></div>',
     'Скачать приложение</a>',
-    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>Дневник, который слушает наедине.</h1>',
+    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>Ваши слова отражаются.<br> И никуда не уходят.</h1>',
     'Пишите что угодно. ИИ, который отражает написанное, живёт на вашем iPhone. Не на чужом сервере. Не в дата-центре. Нигде, куда могли бы уйти ваши слова.',
     'Скачать бесплатно в App Store</a>',
     '>Посмотреть, как это работает<',
@@ -1309,7 +1309,7 @@ T["ru"] = [
 T["zh"] = [
     '<div class="nav-links"><a href="#reflection">工作原理</a><a href="#features">功能</a><a href="#prompts">试一个问题</a><a href="#pricing">价格</a><a href="/whats-new.html">新功能</a><a href="/zh/privacy.html">隐私</a></div>',
     '获取应用</a>',
-    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>一本只在你手中倾听的日记。</h1>',
+    '<h1><span class="h1-brand">MirrorNotes<span class="vh">: </span></span>你的文字，映照回你。<br>从不发往任何地方。</h1>',
     '想写什么就写什么。把它映照回来的 AI 就住在你的 iPhone 里。不在别人的服务器上，不在数据中心里，你的文字哪儿也去不了。',
     '在 App Store 免费下载</a>',
     '>看看它如何工作<',
@@ -1600,7 +1600,7 @@ THEMES = {
 }
 
 # Distinctive English fragments that must not survive in a built page (copy, not data).
-ENGLISH_TELLS = ["The journal that listens", "Write anything.", "Every reflection begins", "Your journal text cannot", "AI that knows you", "AI that earns trust",
+ENGLISH_TELLS = ["Your words, reflected back", "Write anything.", "Every reflection begins", "Your journal text cannot", "AI that knows you", "AI that earns trust",
                  "30 questions that", "Free to write, forever", "Your most honest thoughts", "Made with intention", "Sample journal", "A sample entry", "Get the app",
                  "Download free", "Weekly Digest</h3>", "Ask your journal</h3>", "Mood timeline</h3>", "Write freely", "No account, ever", "Works in airplane mode",
                  "Get oriented", "And when nothing in the entry", "Type anything here", "Mirror is learning", "Full experience", "Why pay for the AI", "We can't sell your data", "Journal and on-device AI", "In the app from 15 November"]
@@ -1642,6 +1642,9 @@ def build(code, base):
     if code in CJK:
         s = s.replace("--serif: ui-serif, 'New York', 'Iowan Old Style', Georgia, serif;", f"--serif: {SERIF[code]};")
         s = s.replace("h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; line-height: 1.06;", "h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: 0; line-height: 1.25;")
+        # CJK headlines have no spaces to break at: a smaller size keeps the second line whole on a phone
+        assert s.count("    h1 { font-size: clamp(42px, 6.6vw, 76px); }") == 1
+        s = s.replace("    h1 { font-size: clamp(42px, 6.6vw, 76px); }", "    h1 { font-size: clamp(34px, 6vw, 68px); }" + (" h1 { word-break: keep-all; }" if code == "ko" else ""))
         s = s.replace(".reflection { font-family: var(--serif); font-size: clamp(20px, 2vw, 24px); line-height: 1.45; }", ".reflection { font-family: var(--serif); font-size: clamp(19px, 2vw, 22px); line-height: 1.7; }")
     # 3. data: entries, reflection, digest, ask, composer, prompts, themes, L10N
     m = re.search(r"  const TEXT = \[\n(.*?)\n  \];\n", s, re.S)
