@@ -151,7 +151,7 @@
       <ul>
         <li><strong>iPhones with Apple Intelligence (iOS 26+):</strong> Apple's on-device Foundation Models framework.</li>
         <li><strong>Every other supported iPhone:</strong> Gemma 3 1B, run through llama.cpp. The model file is downloaded once; generating a reflection never uses the network.</li>
-        <li>What the app does contact: models.mirrornotes.org, once, to download model files; Apple and RevenueCat for subscriptions; and your own iCloud account if you turn on sync. None of them receives journal text from the AI, and no AI step uses the network.</li>
+        <li>What the app does contact: models.mirrornotes.org, once, to download model files; Apple and RevenueCat for subscriptions; and your own iCloud account if you turn on sync. Your entries go only to your own iCloud, and only if sync is on; the others never receive journal text. No AI step uses the network.</li>
         <li>There is no cloud fallback. If the on-device model can't do the job, the app shows an honest card saying it couldn't make one.</li>
       </ul>
 
