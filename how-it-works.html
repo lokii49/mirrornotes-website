@@ -143,7 +143,7 @@
     </div>
 
     <article>
-      <p>MirrorNotes is an iPhone journal. After you write, it gives you a short daily reflection, made by an AI model that runs on the phone. MirrorNotes has no server, and making a reflection sends nothing anywhere. This page is about one narrow question: <strong>does the reflection say only things you actually wrote?</strong> Small models are bad at that by default. Below is what went wrong, what fixed it, how it was measured, and where it still falls short. Every number comes from a public test rig you can read and run.</p>
+      <p>MirrorNotes is an iPhone journal. After you write, it gives you a short daily reflection, made by an AI model that runs on the phone. Making a reflection sends nothing anywhere. This page is about one narrow question: <strong>does the reflection say only things you actually wrote?</strong> Small models are bad at that by default. Below is what went wrong, what fixed it, how it was measured, and where it still falls short. Every number comes from a public test rig you can read and run.</p>
 
       <p>Scope: this page covers the daily reflection. The weekly digest, monthly report and Ask have their own rules and are not covered by these numbers.</p>
 
@@ -151,7 +151,7 @@
       <ul>
         <li><strong>iPhones with Apple Intelligence (iOS 26+):</strong> Apple's on-device Foundation Models framework.</li>
         <li><strong>Every other supported iPhone:</strong> Gemma 3 1B, run through llama.cpp. The model file is downloaded once; generating a reflection never uses the network.</li>
-        <li>Entries sync between your devices only through your own iCloud account, if you turn that on. No AI step uses it.</li>
+        <li>What the app does contact: models.mirrornotes.org, once, to download model files; Apple and RevenueCat for subscriptions; and your own iCloud account if you turn on sync. None of them receives journal text from the AI, and no AI step uses the network.</li>
         <li>There is no cloud fallback. If the on-device model can't do the job, the app shows an honest card saying it couldn't make one.</li>
       </ul>
 
