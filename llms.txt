@@ -21,7 +21,7 @@ MirrorNotes is an iOS journaling app where the AI model runs locally on the iPho
 - **Daily Reflection**: quotes a sentence from your own entry word for word, then one line about how the day reads — on-device
 - **Ask your journal**: natural language queries over all entries ("when was I most anxious?", "what am I avoiding?") — answered on-device
 - **Mood Timeline**: emotional pattern tracking across entries, full timeline visualization — on-device
-- **Mood Alerts**: notification when 3 consecutive entries have negative emotional tone — on-device detection
+- **Mood Alerts**: notification when your 3 most recent days with a mood reading (entry moods and mood check-ins) are all negative, the newest within the last 2 days — on-device detection
 - **Weekly Digest**: every Sunday, structured 7-day reflection of themes, energy, and mood — on-device
 - **Monthly Deep Report**: full monthly analysis in the last week of each month — on-device
 

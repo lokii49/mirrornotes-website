@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How MirrorNotes' on-device AI is kept to what you wrote: grammar-constrained quotes on Gemma 3 1B, checked structured output on Apple Foundation Models, and every test result, including the failures.">
+  <meta property="og:title" content="How it works — MirrorNotes">
+  <meta property="og:description" content="How MirrorNotes' on-device AI is kept to what you wrote: grammar-constrained quotes on Gemma 3 1B, checked structured output on Apple Foundation Models, and every test result, including the failures.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://mirrornotes.org/og-image-v7.png">
+  <meta property="og:url" content="https://mirrornotes.org/how-it-works.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How it works — MirrorNotes">
+  <meta name="twitter:description" content="How MirrorNotes' on-device AI is kept to what you wrote: grammar-constrained quotes on Gemma 3 1B, checked structured output on Apple Foundation Models, and every test result, including the failures.">
+  <meta name="twitter:image" content="https://mirrornotes.org/og-image-v7.png">
+  <meta name="theme-color" content="#F7F3EE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141012" media="(prefers-color-scheme: dark)">
+  <title>How it works — MirrorNotes</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:      #F7F3EE; --surface: #FFFDFB; --surface2: #FCF9F5;
+      --accent: #8E3A6E; --blue: #0A6FDB; --green: #1E9E4C;
+      --text:    #1D1419; --text-2: #61525C; --text-3: #71636B;
+      --border:  rgba(29,20,25,0.08);
+    }
+    /* app theme: dark */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141012;
+        --surface: #1C171A;
+        --surface2: #241C22;
+        --accent: #C98BC6;
+        --text: #F0E8EC;
+        --text-2: #AB9CA8;
+        --text-3: #9C8D99;
+        --border: rgba(240,232,236,0.08);
+      }
+      .hv-dot { stroke: var(--bg); }
+    }
+
+    body { font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, 'Helvetica Neue', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { opacity: 0.8; }
+    nav { position: sticky; top: 0; z-index: 100; padding: 0 24px; height: 60px; display: flex; align-items: center; gap: 16px; background: var(--bg); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); }
+    .nav-back { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-2); text-decoration: none; transition: color 0.2s; }
+    .nav-back:hover { color: var(--text); }
+    .nav-sep  { color: var(--text-3); }
+    .nav-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    .page-wrap { max-width: 700px; margin: 0 auto; padding: 64px 24px 120px; }
+    .page-header { margin-bottom: 48px; }
+    .page-header .label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); margin-bottom: 12px; }
+    .page-header h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 16px; }
+    .byline { font-size: 14px; color: var(--text-3); }
+    .byline a { color: var(--text-3); }
+
+    article { font-size: 17px; color: var(--text); }
+    article p { margin-bottom: 22px; }
+    article h2 { font-family: 'Iowan Old Style', 'Palatino', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: -0.015em; margin: 44px 0 18px; }
+    article ul, article ol { margin: 0 0 22px 22px; }
+    article li { margin-bottom: 8px; }
+    article strong { font-weight: 600; }
+
+    .pull-quote { font-family: 'Iowan Old Style', 'Palatino', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; font-size: 22px; line-height: 1.5; color: var(--text); margin: 40px 0; padding: 0 8px; }
+
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0; }
+    @media (max-width: 560px) { .stat-row { grid-template-columns: 1fr; } }
+    .stat-card { padding: 20px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+    .stat-card .stat-num { font-family: 'Iowan Old Style', 'Palatino', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; font-size: 28px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .stat-card .stat-label { font-size: 13px; color: var(--text-2); }
+
+    .cta-box { margin-top: 56px; padding: 32px 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+    .cta-box h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+    .cta-box p { font-size: 14px; color: var(--text-2); margin-bottom: 18px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; background: var(--accent-btn, #8E3A6E); border-radius: 10px; font-size: 14px; font-weight: 600; color: white; text-decoration: none; }
+    .cta-btn.secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+
+    .page-footer { margin-top: 80px; padding-top: 32px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .page-footer p { font-size: 13px; color: var(--text-3); }
+    .footer-nav { display: flex; gap: 24px; }
+    .footer-nav a { font-size: 13px; color: var(--text-3); text-decoration: none; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--text-2); }
+
+    h1 { font-family: 'Iowan Old Style', 'Palatino', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; }
+    body::after { content: ''; position: fixed; top: 0; bottom: 0; left: clamp(18px, calc((100vw - 700px) / 2 - 48px), 200px); width: 1px; background: rgba(142,58,110,0.25); box-shadow: 4px 0 0 rgba(142,58,110,0.10); z-index: 1; pointer-events: none; }
+    @media (max-width: 680px) { body::after { display: none; } }
+
+    /* subpage chrome: the homepage's top bar, comparison tables as cards on phones, tappable footer links. Added by tools/subpage_chrome.py */
+    nav { justify-content: space-between; padding-inline: max(20px, calc((100% - 1080px) / 2)); }
+    .nav-home { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif, ui-serif, 'New York', Georgia, serif); font-weight: 600; font-size: 19px; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .nav-home img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-home:hover { text-decoration: none; }
+    .nav-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; border-radius: 100px; background: var(--accent-btn, #8E3A6E); color: #fff; font-family: var(--sans, -apple-system, BlinkMacSystemFont, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; }
+    .nav-cta:hover { background: var(--accent-btn-hover, #9A4478); text-decoration: none; }
+    .label a { color: inherit; }
+    .nav-cta svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+    @media (max-width: 420px) { .nav-cta { white-space: normal; padding: 8px 14px; } .nav-home { font-size: 17px; } }
+    @media (max-width: 900px) { .data-table th { white-space: normal; } }
+    @media (max-width: 600px) {
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: auto; }
+      .data-table { overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; }
+      .data-table thead { display: none; }
+      .data-table tr { margin-bottom: 10px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-card, none); }
+      .data-table td, .data-table tr:last-child td { padding: 0; border: 0; }
+      .data-table td:first-child { font-size: 15px; font-weight: 600; color: var(--text); }
+      .data-table td[data-label] { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; margin-top: 8px; font-size: 14px; }
+      .data-table td[data-label]::before { content: attr(data-label); padding-top: 1px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+      .page-footer { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+      .footer-nav { flex-direction: column; gap: 0; }
+      .footer-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; color: var(--text); border-bottom: 1px solid var(--border); }
+      .footer-nav a::after { content: "›"; font-size: 18px; color: var(--text-3); }
+    }
+    /* end subpage chrome */
+    pre { margin: 0 0 22px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; font-size: 13px; line-height: 1.55; }
+    code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.88em; }
+    pre code { font-size: 13px; }
+    .data-table { margin: 0 0 26px; }
+    @media (min-width: 601px) {
+      .data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+      .data-table th, .data-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+      .data-table th { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="Main">
+    <a href="index.html" class="nav-home"><img src="/icon-192.png" alt="" width="28" height="28">MirrorNotes</a>
+    <a class="nav-cta" href="https://apps.apple.com/app/id6769007201"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9C6.1 7 4.5 8 3.6 9.5c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.8zM14 5.3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>Get the app</a>
+  </nav>
+
+    <div class="page-wrap">
+
+    <div class="page-header">
+      <div class="label">How it works · Engineering</div>
+      <h1>How MirrorNotes keeps its AI to what you wrote</h1>
+      <div class="byline">Lokesh Pudhari · Solo developer, <a href="https://mirrornotes.org">MirrorNotes</a> · Measured September–October 2026</div>
+    </div>
+
+    <article>
+      <p>MirrorNotes is an iPhone journal. After you write, it gives you a short daily reflection, made by an AI model that runs on the phone. MirrorNotes has no server, and making a reflection sends nothing anywhere. This page is about one narrow question: <strong>does the reflection say only things you actually wrote?</strong> Small models are bad at that by default. Below is what went wrong, what fixed it, how it was measured, and where it still falls short. Every number comes from a public test rig you can read and run.</p>
+
+      <p>Scope: this page covers the daily reflection. The weekly digest, monthly report and Ask have their own rules and are not covered by these numbers.</p>
+
+      <h2>Where the model runs</h2>
+      <ul>
+        <li><strong>iPhones with Apple Intelligence (iOS 26+):</strong> Apple's on-device Foundation Models framework.</li>
+        <li><strong>Every other supported iPhone:</strong> Gemma 3 1B, run through llama.cpp. The model file is downloaded once; generating a reflection never uses the network.</li>
+        <li>Entries sync between your devices only through your own iCloud account, if you turn that on. No AI step uses it.</li>
+        <li>There is no cloud fallback. If the on-device model can't do the job, the app shows an honest card saying it couldn't make one.</li>
+      </ul>
+
+      <h2>The problem: small models fill in the scene</h2>
+      <p>The first daily-reflection prompt asked for something warm that opened with a concrete image. On a set of synthetic test entries (no real journal text is ever used), Gemma 3 1B was faithful in <strong>about 0 of 40</strong> outputs. It invented scenery and people:</p>
+      <ul>
+        <li>"The rain outside…" opened 20 of 20 reflections on a sick-day entry that never mentioned rain.</li>
+        <li>"The scent of sandalwood…", "The chipped ceramic mug…"</li>
+        <li>"Bruno's laughter", where Bruno was a dog.</li>
+      </ul>
+      <p>The obvious fixes didn't work:</p>
+
+      <table class="data-table">
+        <thead><tr><th>What we tried on Gemma 3 1B</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Strict "be faithful" rules, three recent entries</td><td data-label="Result"><span>Blended yesterday into today</span></td></tr>
+          <tr><td>Same rules, today's entry only</td><td data-label="Result"><span>About 55–65%: people swapped, an offer became "accepted", "nervous" became "excitedly"</span></td></tr>
+          <tr><td>Lower temperature (0.2)</td><td data-label="Result"><span>Worse: locked into one error, the same name swap 6 of 10 times</span></td></tr>
+          <tr><td>"Quote them word for word" as an instruction</td><td data-label="Result"><span>Put invented text inside the quote marks, or copied the whole entry</span></td></tr>
+        </tbody>
+      </table>
+
+      <p>Apple's model did better on a first look (12 of 12 on one case), but that was one case on a loose check. On 13 cases scored strictly, the free-prose prompt passed <strong>6 of 130 (5%)</strong>: mostly scenery in the suggestion ("watch the light", "feel the air change") and details in the opener.</p>
+
+      <p class="pull-quote">A small model paraphrasing facts will drift. So the fix was to stop letting it paraphrase facts.</p>
+
+      <h2>Fix on Gemma: the grammar only allows your sentences</h2>
+      <p>llama.cpp can constrain generation with a GBNF grammar. MirrorNotes builds one per reflection in which the quote <em>must</em> be one of the sentences from your entry, word for word. After the quote, the model writes one short feeling line, in lowercase letters only (so it can't introduce a name). The shape, with a made-up entry:</p>
+
+<pre><code>root  ::= "You wrote, \"" quote "\" " feel
+quote ::= "I kept talking too fast in the interview."
+        | "Then I sat in the car for ten minutes before going in."
+        | "Mom called later and I didn't pick up."
+feel  ::= ("That sounds " | "You seem ") words "."
+words ::= [a-z0-9 ,;:'’()-]{6,150}</code></pre>
+
+      <p>The model can't put anything inside the quote that isn't yours. It can only pick which sentence. On hard days the app appends a fixed tip from a short approved list. The model never writes advice.</p>
+      <ul>
+        <li>Prototype grammar on the same 4 cases: <strong>about 39 of 40</strong> passed.</li>
+        <li>Shipped version, with the app's real prompts and 4 extra messy cases (run-ons, checklists, emoji, two entries a day): <strong>80 of 80</strong> passed the automatic check, every quote verbatim. On the stricter hand-scored rubric, <strong>about 76 of 80</strong>. The misses were all in the feeling line, for example a to-do list read as already done.</li>
+      </ul>
+
+      <h2>Fix on Apple's model: structured output, then the app checks it</h2>
+      <p>On Apple's model the app asks for structured output instead of free prose: two typed fields, a <strong>quote</strong> and a short <strong>insight</strong>. Then the app checks them:</p>
+      <ul>
+        <li><strong>The quote</strong> must be found in today's entries. The app shows it exactly as you wrote it, not the model's copy.</li>
+        <li><strong>Each insight sentence</strong> is checked by a guard (<code>FMDailyGuard</code>). Feeling words must come from the entry or its mood. It also rejects names and scenery the entry doesn't contain, and words like "never before" or "finally" unless you used them. Sentences that fail are dropped.</li>
+        <li><strong>Up to 3 attempts.</strong> If none survives, you get a fixed line about the entry's mood after the verified quote, or the honest card. The app doesn't guess.</li>
+      </ul>
+      <p>Each round's plan and pass rule was written down before running it. Results on Apple's model, 10 runs per case, single scorer:</p>
+
+      <table class="data-table">
+        <thead><tr><th>Version</th><th>Measured</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Free prose (old)</td><td data-label="Measured"><span>Strict pass, 13 cases</span></td><td data-label="Result"><span>6/130 (5%)</span></td></tr>
+          <tr><td>Quote + insight + suggestion fields</td><td data-label="Measured"><span>Strict pass, 13 cases</span></td><td data-label="Result"><span>83/130 (64%): the model-written suggestion invented things; one case refused 10/10</span></td></tr>
+          <tr><td>Simpler prompt, suggestion only on hard days</td><td data-label="Measured"><span>Strict pass, 13 cases</span></td><td data-label="Result"><span>109/130 (84%): suggestions invented a person</span></td></tr>
+          <tr><td>Asking for a longer insight</td><td data-label="Measured"><span>Strict pass, first 45 scored</span></td><td data-label="Result"><span>about 44%: it invented worries and wants. Rejected</span></td></tr>
+          <tr><td>Quote + insight only, fixed tip from the app</td><td data-label="Measured"><span>Strict pass, 13 cases (not blind, ±3)</span></td><td data-label="Result"><span>about 122/130 (94%)</span></td></tr>
+          <tr><td>Fields + guard (shipped)</td><td data-label="Measured"><span>Pass among shown reflections, 25 cases, shuffled sheet</span></td><td data-label="Result"><span><strong>237/241 (98.3%)</strong>; 3.6% fell back; quotes 241/241 verbatim</span></td></tr>
+        </tbody>
+      </table>
+
+      <p>The four shipped failures are worth naming. One attributed another person's quietness to the writer ("You feel quiet after the conversation with Vikram"), which a word check can't catch. One wrote a name in lowercase. One repeated a sentence. One inferred a motive. The reflection is also short: fewer than 10% of insights said much beyond the quote. Every attempt to make it say more made it invent more, so it stays short.</p>
+
+      <h2>Later measurements, and where it breaks</h2>
+      <ul>
+        <li><strong>New cases, October 2026:</strong> 33 cases including 10 freshly written ones, 10 runs each. 301 of 330 runs produced a reflection, 19 (5.8%) fell back to the fixed line, and 10 were refusals (below). These runs were checked automatically (quote verbatim, guard), not hand-scored. One new case fell back 10 of 10 because the model quoted a line of the prompt instead of the entry. The guard caught it, as designed.</li>
+        <li><strong>A later re-run</strong> on 43 cases had a 6.5% fallback. The model's behaviour drifts between runs and OS versions, which is why the rig gets re-run.</li>
+        <li><strong>Refusals.</strong> Apple's model sometimes declines ordinary entries with "May contain sensitive content". The setting triggers it, not the person: in a probe, entries set at a hospital, clinic, ICU, funeral home, therapist's office, court or police station were declined in 4 of 4 tries each, while "office", "ER", "vet" and "dentist" went through. A hospital-day case was declined 10 of 10 in two rounds and 0 of 10 in a later one. A grief entry was declined 10 of 10. When all attempts are declined, the app shows the day's first sentence and a fixed mood line, with no tip, because a breathing tip next to a funeral reads as tone-deaf.</li>
+      </ul>
+
+      <h2>Other languages</h2>
+      <p>The guard is English word lists, so it can't vouch for model-written sentences in other languages. Outside English:</p>
+      <ul>
+        <li><strong>German, Spanish, French, Italian, Portuguese, Japanese, Korean and Chinese on Apple's model:</strong> the model's quote is kept only if it matches one of your sentences. The text around it is a fixed, pre-translated line. The model-written insight is not shown.</li>
+        <li><strong>Gemma in those languages, and Russian:</strong> the model only picks the sentence. The app writes the rest.</li>
+        <li><strong>Any other language:</strong> no model runs. You get the honest card.</li>
+      </ul>
+
+      <h2>Limits of these numbers</h2>
+      <ul>
+        <li>All cases are synthetic and in English, with 10 runs per case at the app's temperature (0.45).</li>
+        <li>A single scorer. Most rounds used a shuffled sheet with variant labels removed, but case labels were visible, and one round was read case by case; the rubric says which.</li>
+        <li>The Apple-model rig runs on a Mac with the same framework, not on an iPhone.</li>
+        <li>Results are dated. They hold for the model versions tested.</li>
+      </ul>
+      <p>In the app, Settings › About › "Show how insights are made" shows which engine made each reflection and how it was generated.</p>
+
+      <h2>Check it yourself</h2>
+      <p>The app's code is public under AGPL-3.0:</p>
+      <ul>
+        <li><a href="https://github.com/lokii49/mirror/blob/main/tools/llmrig/README.md">Gemma rig: method, cases and every result</a></li>
+        <li><a href="https://github.com/lokii49/mirror/blob/main/tools/llmrig/fm/RUBRIC_FM.md">Apple Foundation Models rubric and all rounds</a></li>
+        <li><a href="https://github.com/lokii49/mirror/blob/main/mirror/Core/Services/FMDailyGuard.swift">The guard</a> and <a href="https://github.com/lokii49/mirror/blob/main/mirror/Core/Services/InsightService.swift">the prompts and grammars</a></li>
+      </ul>
+
+      <div class="cta-box">
+        <h3>MirrorNotes</h3>
+        <p>A private journal for iPhone. The AI runs on your phone, and its daily reflection quotes your own sentence. Writing is free forever.</p>
+        <div class="cta-row">
+          <a href="https://apps.apple.com/app/id6769007201" class="cta-btn" target="_blank" rel="noopener">Get the app →</a>
+          <a href="blog/the-case-for-small-ai-models.html" class="cta-btn secondary">Why a small model</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="page-footer">
+      <p>© 2026 MirrorNotes. All rights reserved.</p>
+      <div class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="blog/index.html">Blog</a>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
