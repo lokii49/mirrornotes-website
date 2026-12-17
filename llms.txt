@@ -36,8 +36,8 @@ MirrorNotes is an iOS journaling app where the AI model runs locally on the iPho
 
 ## Pricing
 
-- Free: unlimited writing, full entry history, full-text search, iCloud backup
-- Core ($7.99/mo or $49.99/yr US): Daily Reflection, Ask (15x/month), Weekly Digest, home screen widget
+- Free: unlimited writing, full entry history, full-text search, iCloud backup, one Daily Reflection a week (the first after 3 entries)
+- Core ($7.99/mo or $49.99/yr US): Daily Reflection (every day you write), Ask (15x/month), Weekly Digest, home screen widget
 - Deep ($11.99/mo or $69.99/yr US): everything in Core + Ask (unlimited), Monthly Deep Report, Mood Timeline, Mood Alerts
 
 ## MCP server for AI assistants
