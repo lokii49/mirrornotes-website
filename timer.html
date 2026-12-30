@@ -219,10 +219,11 @@
     document.body.style.background = `linear-gradient(180deg, ${s[0]}, ${s[1]} 55%, ${s[2]} 100%)`;
   }
 
-  // A celebration from zero on: the app's CelebrationSky, sunrise colours from below.
+  // A celebration from zero on: the app's CelebrationSky, sunrise colours from below,
+  // reaching higher than on the phone so a big screen stays bright.
   function paintMoment() {
     document.body.style.background =
-      "radial-gradient(120% 70% at 50% 100%, #FFB36B, #E0577A 30%, #5B2A86 62%, #140F35)";
+      "radial-gradient(130% 96% at 50% 100%, #FFB36B, #E0577A 30%, #5B2A86 66%, #2A1A5E)";
   }
 
   function paintSky(family, drain) {
@@ -881,9 +882,9 @@
         if (p < 0 || p > 1) continue;
         const cx = (0.1 + r(b, 7) * 0.8) * w, cy = (0.1 + r(b, 8) * 0.4) * h, reach = unit * (0.2 + r(b, 9) * 0.12);
         for (let ring = 0; ring < 2; ring++) {
-          const sparks = ring ? 14 : 26, far = reach * (ring ? 0.55 : 1);
+          const sparks = ring ? 18 : 36, far = reach * (ring ? 0.55 : 1);
           ctx.strokeStyle = colors[(b + ring * 2) % colors.length];
-          ctx.lineWidth = Math.max(2, unit * 0.007) * (1 - p * 0.5);
+          ctx.lineWidth = Math.max(1.5, unit * 0.0055) * (1 - p * 0.5);
           ctx.globalAlpha = 1 - p * p;
           ctx.beginPath();
           for (let k = 0; k < sparks; k++) {
