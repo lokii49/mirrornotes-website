@@ -59,8 +59,8 @@
   body.moment { justify-content: center; align-items: center; }
   body.moment .label { order: -2; position: relative; z-index: 1; opacity: 0.9; }
   body.moment .celebrate { order: -1; position: relative; z-index: 1; width: 100%; max-width: none; margin: 0; }
-  body.moment .celebrate .cmsg { font-size: var(--msize, clamp(34px, 11vw, 96px)); font-weight: 600; line-height: 1.08;
-                                 letter-spacing: -0.02em; text-wrap: balance; text-shadow: 0 0.03em 0.35em rgba(20, 15, 53, 0.45); }
+  body.moment .celebrate .cmsg { font-size: var(--msize, clamp(34px, 11vw, 96px)); font-weight: 600; line-height: 1.14;
+                                 text-wrap: balance; text-shadow: 0 0.03em 0.35em rgba(20, 15, 53, 0.45); }
   body.moment .celebrate .cemoji { margin-top: 0.3em; font-size: calc(var(--msize, 60px) * 0.62); line-height: 1.15; }
   body.moment .dcaption, body.moment #phase, body.moment:not(.next) .clock, body.moment:not(.next) .sub,
   body.moment:not(.next) .calendar { display: none; }
@@ -137,7 +137,7 @@
   /* A celebration's moment on a big screen: centred in the room the QR card leaves
      (fitMoment() measures the card), whichever way the screen is turned. */
   body.display.moment { align-items: center; justify-content: center; gap: 2.4vmin; padding: 6vh var(--mright, 6vw) var(--mbottom, 6vh) 6vw; }
-  body.display.moment .label { text-align: center; font-size: clamp(16px, 3.6vmin, 64px); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+  body.display.moment .label { text-align: center; font-size: clamp(18px, 4.4vmin, 80px); font-weight: 500; }
   body.display.moment .celebrate .cfrom { font-size: clamp(15px, 3vmin, 48px); }
   body.display.moment.next .clock { margin-top: 1vh; font-size: clamp(22px, 6vmin, 96px) !important; font-weight: 300; text-align: center; }
   body.display.moment.next .clock .d { display: inline; font-size: 1em; line-height: 1; letter-spacing: inherit; }
@@ -150,7 +150,7 @@
   <p class="clock" id="clock">--:--</p>
   <p class="sub" id="status">loading&hellip;</p>
   <p class="sub" id="phase" hidden></p>
-  <div class="celebrate" id="celebrate" hidden><p class="cmsg" id="cmsg"></p><p class="cemoji" id="cemoji"></p><p class="cfrom" id="cfrom" hidden></p></div>
+  <div class="celebrate" id="celebrate" hidden><p class="cmsg" id="cmsg" dir="auto"></p><p class="cemoji" id="cemoji"></p><p class="cfrom" id="cfrom" hidden></p></div>
   <div class="confetti" id="confetti" aria-hidden="true"></div>
   <a class="calendar" id="calendar" hidden download="countdown.ics">Add to Calendar</a>
   <a class="open" id="open" hidden>Open in Timer</a>
